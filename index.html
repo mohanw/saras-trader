@@ -387,6 +387,7 @@ var sgLast="";function sgPV(id,title){if(id===sgLast)return;sgLast=id;gtag("even
 <h2 class="sec">What this site collects</h2>
 <dl>
 <dt>No accounts or advertising on this site</dt><dd>You do not need to register to read this site, and it uses no advertising trackers.</dd>
+<dt>Visit counter</dt><dd>The visit count at the bottom of each page goes up once per browser session. It stores no personal data: only a running total on our server, and a note in your browser for that session so you are not counted twice.</dd>
 <dt>Analytics</dt><dd>We use Google Analytics to count visits and see which sections are read, where visitors come from, and what device and country they use. Google receives this data and its privacy policy applies. Advertising features are switched off.</dd>
 <dt>Cookies</dt><dd>Google Analytics sets cookies only if you choose “Accept analytics”. If you choose “Essential only” or make no choice, no analytics cookies are set; Google may still receive basic, cookie-free signals that a page was viewed. Your choice is remembered in your browser, and you can change it any time with “Cookie settings” at the bottom of every page.</dd>
 <dt>Fonts</dt><dd>The site loads fonts from Google Fonts, so your browser contacts Google when a page loads. Google’s privacy policy applies to that request.</dd>
@@ -410,7 +411,7 @@ var sgLast="";function sgPV(id,title){if(id===sgLast)return;sgLast=id;gtag("even
 <p>Models can fail through data errors, overfitting, regime change and wrong assumptions. This site does not verify the performance of any published script.</p></div></section>
 </main>
 <footer><div class="fw2"><div><b>Saras-Trader</b><a href="mailto:support@saras-trader.com">support@saras-trader.com</a><a href="#contact" style="margin-top:12px">Contact page</a></div><div><b>Indicators</b><a href="#frameworks">Indicator library</a><a href="#markets">Instrument</a><a href="#observatory">Observatory</a><a href="#faq">FAQ and glossary</a></div><div><b>Saras Trader Suite</b><a href="#suite">Overview and plans</a><a href="#simulator">MagixSimulator</a><a href="#trader">MagixTrader</a><a href="#prism">MagixPrism</a></div><div><b>Your account</b><a href="https://app.saras-global.com/register" target="_blank" rel="noopener">Start your free trial</a><a href="https://app.saras-global.com/login" target="_blank" rel="noopener">Sign in</a><a href="https://app.saras-global.com/support" target="_blank" rel="noopener">App support</a></div><div><b>Legal</b><a href="#risk">Risk disclosure</a><a href="#privacy">Privacy and cookies</a><button type="button" class="lnk" id="ck-open" style="display:block;color:#b9c6d4;font-size:14.5px;padding:3px 0">Cookie settings</button><a href="https://in.tradingview.com/u/Saras-Trader/#published-scripts" target="_blank" rel="noopener">Saras-Trader on TradingView</a></div></div>
-<div class="fine"><p>© <span id="cy">2026</span> Saras-Trader. All rights reserved.</p><script>(function(){var y=new Date().getFullYear(),e=document.getElementById("cy");if(e&&y>2026)e.textContent="2026–"+y})()</script><p>Informational content only. Nothing on this site is an offer, solicitation, investment advice or a representation of performance. Trading involves substantial risk of loss.</p></div></footer>
+<div class="fine"><p class="vc" id="vc" hidden><span class="vc-n" id="vc-n"></span> visits since December 2026</p><p>© <span id="cy">2026</span> Saras-Trader. All rights reserved.</p><script>(function(){var y=new Date().getFullYear(),e=document.getElementById("cy");if(e&&y>2026)e.textContent="2026–"+y})()</script><p>Informational content only. Nothing on this site is an offer, solicitation, investment advice or a representation of performance. Trading involves substantial risk of loss.</p></div></footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -525,4 +526,10 @@ route();
 function set(v){try{localStorage.setItem("sg_consent",v)}catch(e){}gtag("consent","update",{analytics_storage:v});b.hidden=true}
 document.getElementById("ck-yes").onclick=function(){set("granted")};document.getElementById("ck-no").onclick=function(){set("denied")};
 document.getElementById("ck-open").onclick=function(){b.hidden=false};if(!get())setTimeout(function(){b.hidden=false},1200)})()</script>
+<script>(function(){var u="https://app.saras-global.com/api/visits",seen=false;
+try{seen=sessionStorage.getItem("sg_v")==="1"}catch(e){}
+fetch(u,{method:seen?"GET":"POST",headers:seen?{}:{"Content-Type":"application/json"},body:seen?undefined:"{}"})
+.then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.ok||typeof d.visits!=="number"||d.visits<1)return;
+try{sessionStorage.setItem("sg_v","1")}catch(e){}
+document.getElementById("vc-n").textContent=d.visits.toLocaleString("en-US");document.getElementById("vc").hidden=false}).catch(function(){})})()</script>
 </body></html>
