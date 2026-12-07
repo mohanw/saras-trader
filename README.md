@@ -54,6 +54,9 @@ split out of `mohanw/saras-global-site` on 7 December 2026, with that repository
 - **Analytics:** Google Analytics 4 (`G-XQ0J9GGQZE`, shared with saras-global.com) with Consent Mode;
   default denied, banner `#sgck` stores the choice in `localStorage` `sg_consent`; `route()` sends one
   `page_view` per section (`sgPV`).
+- **Visit counter:** footer `#vc`; POSTs once per session (`sessionStorage` `sg_v`) to
+  `https://app.saras-global.com/api/visits`, otherwise GETs; hidden if the call fails. The app keeps a
+  separate count for each site, picked from the request's Origin.
 - **Contact:** email only for now. The app's contact endpoint accepts saras-global.com only
   (`CONTACT_ALLOWED_ORIGINS`) and replies from info@saras-global.com.
 - **Indicator library:** `LIB`, `IMG` (screenshots) and `CAP` in the script; quiz, Instrument picker,
