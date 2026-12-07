@@ -1,9 +1,10 @@
 # saras-trader.com
 
-Website of Saras-Trader: the open indicator library and the Saras Trader Suite, from Saras Fintech.
+Website of Saras-Trader: the open indicator library and the Saras Trader Suite.
 
-Company identity: show only "Saras Fintech" (no LLC/LLP) and contact@sarasfintech.com. No
-address or location.
+Identity (Mohan, 7 Dec 2026): every page shows "Saras-Trader" as the name, support@saras-trader.com
+as the email and "© 2026 Saras-Trader. All rights reserved." in the footer. No other company
+name, email, address or location.
 
 ### Visual identity (shared by website and app)
 
