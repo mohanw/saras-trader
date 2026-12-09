@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
+<!-- Security (fix 11, 9 Dec 2026). GitHub Pages cannot send headers, so the policy is set here.
+     Add any new outside script, font, frame or API host to this list, or the browser will block it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://app.saras-global.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.tradingview.com https://*.tradingview-widget.com https://www.google.com https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://app.saras-global.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.replace(window.location.href)}catch(e){}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saras-Trader · Open indicators and the Saras Trader Suite</title>
 <meta name="description" content="Saras-Trader publishes open indicators on TradingView (RADIX, Momentify, MSC, TPPQ, GJH and more) and the Saras Trader Suite: MagixSimulator, MagixTrader and MagixPrism. 14-day free trial.">
