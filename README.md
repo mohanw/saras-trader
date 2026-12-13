@@ -80,6 +80,11 @@ in its own currency; the "Country ETFs in USD" group shows the main markets in d
 hand (never refreshed by the job). Closes are carried over up to 5 missing sessions so markets with different
 holidays compare the same dates.
 
+**Crypto 50** (fourth market tab, 13 Dec 2026): 50 large crypto assets by market value, without stablecoins,
+in `data/universe-crypto.csv` (chosen by hand, Yahoo `XXX-USD` tickers, TradingView `CRYPTO:XXXUSD`). Only
+weekday closes are kept, so look-backs count the same sessions as the other markets. Prices below 1 keep 4
+significant digits.
+
 **Consolidation (`#consolidation`) and Smart Trigger (`#trigger`):** the same job also writes
 `data/setups.json` (`scripts/setups.py`, same India 200 / US 200 prices). Consolidation is Mohan's
 "SP500 Consolidated Breakout Strategy" sheet as it is: 52-week low after the 52-week high, all five

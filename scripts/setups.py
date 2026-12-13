@@ -45,6 +45,14 @@ def _r(x, nd=2):
     return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(float(x), nd)
 
 
+def _p(x):
+    """A price: 2 decimals, or 4 significant digits below 1 (small coins)."""
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return None
+    x = float(x)
+    return round(x, 2) if abs(x) >= 1 else float(f"{x:.4g}")
+
+
 def consolidating(close: pd.Series) -> pd.Series:
     """True on each session where all five averages are within 5% of the close."""
     ok = pd.Series(True, index=close.index)
@@ -85,8 +93,8 @@ def analyse(bars: pd.DataFrame) -> dict | None:
         days += 1
 
     out = {
-        "px": _r(px), "sma": [_r(a) for a in smas],
-        "hi": _r(hi), "hiD": hi_d.date().isoformat(), "lo": _r(lw), "loD": lw_d.date().isoformat(),
+        "px": _p(px), "sma": [_p(a) for a in smas],
+        "hi": _p(hi), "hiD": hi_d.date().isoformat(), "lo": _p(lw), "loD": lw_d.date().isoformat(),
         "boh": boh, "cons": now, "dma": dma, "score": (int(boh) + dma) if now else None,
         "off": _r((px / hi - 1) * 100, 1), "days": days,
         "trig": None,
@@ -108,7 +116,7 @@ def analyse(bars: pd.DataFrame) -> dict | None:
         out["trig"] = {
             "kind": "breakout" if px > level else "failed",
             "date": c.index[d].date().isoformat(),
-            "level": _r(level), "baseLow": _r(base_low),
+            "level": _p(level), "baseLow": _p(base_low),
             "vol": _r(v.iloc[d] / vol_avg, 1) if vol_avg and not math.isnan(vol_avg) and vol_avg > 0 else None,
             "dist": _r((px / level - 1) * 100, 1),
         }
@@ -117,7 +125,7 @@ def analyse(bars: pd.DataFrame) -> dict | None:
     level = float(h.iloc[win].max())
     if now and int(cons.iloc[win].sum()) >= BASE_MIN_DAYS and (level / px - 1) * 100 <= NEAR_PCT:
         out["trig"] = {
-            "kind": "near", "date": None, "level": _r(level), "baseLow": _r(float(lo.iloc[win].min())),
+            "kind": "near", "date": None, "level": _p(level), "baseLow": _p(float(lo.iloc[win].min())),
             "vol": None, "dist": _r((px / level - 1) * 100, 1),
         }
     return out

@@ -85,3 +85,11 @@ def test_build_setups_states_and_order():
     assert {r["s"] for r in cons} >= {"BASE", "BASE2"}
     keys = [(-r["score"], r["off"], r["px"]) for r in cons]
     assert keys == sorted(keys)  # score, then largest fall, then price
+
+
+def test_small_prices_keep_significant_digits():
+    assert su._p(0.0000123456) == 0.00001235 and su._p(12.3456) == 12.35 and su._p(float("nan")) is None
+    b = make()
+    b[["Close", "High", "Low"]] *= 1e-6  # a small coin
+    a = su.analyse(b)
+    assert a["cons"] and 0 < a["px"] < 1e-3 and all(x > 0 for x in a["sma"])
