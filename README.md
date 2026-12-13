@@ -44,7 +44,7 @@ Push to `main` = live in about a minute once Pages is switched on.
 split out of `mohanw/saras-global-site` on 7 December 2026, with that repository's history kept.
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
   time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#rank` (Stock Rank), `#consolidation`, `#trigger` (Smart Trigger), `#suite` (Trader Suite overview and plans), `#simulator`, `#trader`, `#prism`, `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
-- Sub-menus: Indicators (`#sub`: frameworks, markets, observatory, rank, consolidation, trigger) and Trader Suite (`#sub2`: suite, simulator, trader, prism). The `G` list in the script says which pages belong to which sub-menu.
+- Sub-menus: Indicators (`#sub`: frameworks, markets, observatory, rank, consolidation, trigger; the menu shows one "Asset Ranking" link to `#rank`, and the three pages share a view tab bar `.ar-views` and remember the chosen market in `sessionStorage` `sr_mkt`) and Trader Suite (`#sub2`: suite, simulator, trader, prism). The `G` list in the script says which pages belong to which sub-menu.
 - Each page except home gets a dark "band" header automatically; its eyebrow text comes from the
   `labels` map in the script.
 - Sign-in, sign-up and the products themselves are on the app at `https://app.saras-global.com`.
@@ -79,6 +79,11 @@ symbol in `tv`). Yahoo index tickers where they exist, otherwise an ETF that tra
 in its own currency; the "Country ETFs in USD" group shows the main markets in dollars. The list is edited by
 hand (never refreshed by the job). Closes are carried over up to 5 missing sessions so markets with different
 holidays compare the same dates.
+
+**Crypto 50** (fourth market tab, 13 Dec 2026): 50 large crypto assets by market value, without stablecoins,
+in `data/universe-crypto.csv` (chosen by hand, Yahoo `XXX-USD` tickers, TradingView `CRYPTO:XXXUSD`). Only
+weekday closes are kept, so look-backs count the same sessions as the other markets. Prices below 1 keep 4
+significant digits.
 
 **Consolidation (`#consolidation`) and Smart Trigger (`#trigger`):** the same job also writes
 `data/setups.json` (`scripts/setups.py`, same India 200 / US 200 prices). Consolidation is Mohan's

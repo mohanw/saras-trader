@@ -77,6 +77,17 @@ MARKETS = {
         # the list is chosen by hand, never downloaded
         "curated": True,
     },
+    "crypto": {
+        "name": "Crypto 50",
+        "index": "50 large crypto assets by market value, without stablecoins (chosen by hand, in US dollars)",
+        "universe": DATA / "universe-crypto.csv",
+        "yahoo_suffix": "",
+        "tv_prefix": "",
+        "curated": True,
+        # crypto trades every day: keep weekday closes so look-backs count
+        # the same sessions (and months) as the other markets
+        "weekdays": True,
+    },
 }
 
 
@@ -349,7 +360,7 @@ def download_bars(symbols: list[str], suffix: str) -> dict[str, pd.DataFrame]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh-universe", action="store_true")
-    ap.add_argument("--markets", default="india,us,global")
+    ap.add_argument("--markets", default="india,us,global,crypto")
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--setups-out", default=str(SETUPS_OUT))
     args = ap.parse_args(argv)
@@ -369,6 +380,8 @@ def main(argv=None) -> int:
             uni.to_csv(path, index=False)
         uni = pd.read_csv(path)
         bars = download_bars(uni["symbol"].tolist(), cfg["yahoo_suffix"])
+        if cfg.get("weekdays"):
+            bars = {s: b[b.index.dayofweek < 5] for s, b in bars.items()}
         if len(bars) < 0.8 * len(uni):
             raise RuntimeError(f"{key}: only {len(bars)} of {len(uni)} symbols downloaded")
         result["markets"][key] = build_market(key, uni, bars)
