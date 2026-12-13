@@ -43,8 +43,8 @@ Push to `main` = live in about a minute once Pages is switched on.
 **Structure:** one self-contained `index.html` (includes base64 images), no build step. It was
 split out of `mohanw/saras-global-site` on 7 December 2026, with that repository's history kept.
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
-  time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#suite` (Trader Suite overview and plans), `#simulator`, `#trader`, `#prism`, `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
-- Sub-menus: Indicators (`#sub`: frameworks, markets, observatory) and Trader Suite (`#sub2`: suite, simulator, trader, prism). The `G` list in the script says which pages belong to which sub-menu.
+  time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#rank` (Stock Rank), `#suite` (Trader Suite overview and plans), `#simulator`, `#trader`, `#prism`, `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
+- Sub-menus: Indicators (`#sub`: frameworks, markets, observatory, rank) and Trader Suite (`#sub2`: suite, simulator, trader, prism). The `G` list in the script says which pages belong to which sub-menu.
 - Each page except home gets a dark "band" header automatically; its eyebrow text comes from the
   `labels` map in the script.
 - Sign-in, sign-up and the products themselves are on the app at `https://app.saras-global.com`.
@@ -61,6 +61,17 @@ split out of `mohanw/saras-global-site` on 7 December 2026, with that repository
   (`CONTACT_ALLOWED_ORIGINS`) and replies from info@saras-global.com.
 - **Indicator library:** `LIB`, `IMG` (screenshots) and `CAP` in the script; quiz, Instrument picker,
   position size calculator and Observatory are drawn by the script too.
+
+**Stock Rank (`#rank`):** momentum ranking of the India 200 (Nifty 200) and US 200 (largest S&P 500
+companies), ported from Mohan's "Research Ranking v7" sheets: returns over 4 look-backs blended 40/20/20/20,
+percentile rank 1–99, rank above 80 now and at the last two week ends = "Leading". `scripts/stock_rank.py`
+builds `data/stock-rank.json` (prices from Yahoo Finance via `yfinance`); the "Stock Rank data" workflow
+(`.github/workflows/stock-rank.yml`) runs it after the NSE and US closes and commits the file, and refreshes
+the stock lists (`data/universe-*.csv`) on the 1st of each month. The page itself lives in
+`scripts/stock-rank-page.html`; `python scripts/build_rank_page.py index.html --site saras-trader` copies it in
+(and `--site saras-global` into saras-global.com, which reads `https://saras-trader.com/data/stock-rank.json`).
+Tests: `python -m pytest scripts/tests` (the rank is checked against the sheet's own numbers).
+Labels stay neutral (Leading, Emerging, Fading): no buy or sell wording.
 
 **Security tags:** the `<head>` starts with a Content-Security-Policy meta tag, a referrer policy and a
 small script that hides the page when another site puts it in a frame (GitHub Pages can't send headers).
