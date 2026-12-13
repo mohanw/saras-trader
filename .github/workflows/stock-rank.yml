@@ -1,8 +1,10 @@
 name: Stock Rank data
 
 # Rebuilds data/stock-rank.json (India 200 and US 200 momentum ranking)
-# after each market closes (and on a pull request, onto its branch). The page on saras-trader.com and
-# saras-global.com reads that file.
+# after each market closes and commits it on main. The page on
+# saras-trader.com and saras-global.com reads that file. On a pull
+# request it only checks that the build works (a data commit pushed from
+# a PR run would wait for approval).
 on:
   schedule:
     - cron: "30 11 * * 1-5"   # 17:00 IST, after the NSE close
@@ -31,10 +33,6 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with:
-          # on a pull request, build on the PR branch itself so the
-          # fresh data can be pushed there for the page to be checked
-          ref: ${{ github.head_ref || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -57,7 +55,7 @@ jobs:
           name: stock-rank
           path: data/
       - name: Publish
-        if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "saras-trader-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
