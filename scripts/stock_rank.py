@@ -287,7 +287,9 @@ def refresh_universe_us() -> pd.DataFrame:
         except Exception:  # noqa: BLE001
             caps[s] = 0.0
     df["cap"] = df["symbol"].map(caps)
-    df = df.sort_values("cap", ascending=False).head(200)
+    # one row per company: Alphabet A and C, Fox A and B ... count once
+    df["company"] = df["Security"].str.replace(r"\s*\(Class [A-Z]\)", "", regex=True)
+    df = df.sort_values("cap", ascending=False).drop_duplicates("company").head(200)
     return pd.DataFrame({"symbol": df["symbol"], "name": df["Security"], "sector": df["GICS Sector"]})
 
 
