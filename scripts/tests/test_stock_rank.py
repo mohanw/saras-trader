@@ -1,0 +1,70 @@
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import stock_rank as sr  # noqa: E402
+
+FIX = Path(__file__).parent / "fixtures" / "sheet_rs_rank.txt"
+
+
+def load_sheet():
+    rows = [l.split() for l in FIX.read_text().splitlines() if l and not l.startswith("#")]
+    return pd.Series([float(a) for a, _ in rows]), [int(b) for _, b in rows]
+
+
+def test_rs_rank_matches_the_sheet():
+    weighted, expected = load_sheet()
+    got = sr.sheet_percentrank(weighted).astype(int).tolist()
+    diff = [(w, e, g) for w, e, g in zip(weighted, expected, got) if e != g]
+    # the fixture holds the weighted return to 2 decimals only, so a few
+    # near-ties may land one point apart; nothing may be further out
+    assert all(abs(e - g) <= 1 for _, e, g in diff), diff
+    assert len(diff) <= len(expected) * 0.02, diff
+
+
+def test_rank_is_clamped_and_skips_missing():
+    r = sr.sheet_percentrank(pd.Series([1.0, 2.0, np.nan, 3.0]))
+    assert r.tolist()[:2] == [1, 50] and np.isnan(r[2]) and r[3] == 99
+
+
+def test_weighted_return_uses_sessions():
+    idx = pd.bdate_range("2024-01-01", periods=20)
+    close = pd.DataFrame({"A": np.arange(100, 120, dtype=float)}, index=idx)
+    w = sr.weighted_returns(close, 19, (2, 5, 10, 15))["A"]
+    want = 0.4 * (119 / 117 - 1) + 0.2 * (119 / 114 - 1) + 0.2 * (119 / 109 - 1) + 0.2 * (119 / 104 - 1)
+    assert abs(w - want) < 1e-12
+
+
+def test_status():
+    assert sr.status_for([90, 85, 81, 10]) == ("Leading", 3)
+    assert sr.status_for([90, 85, 70]) == ("Emerging", 2)
+    assert sr.status_for([60, 85, 90]) == ("Fading", 0)
+    assert sr.status_for([80, 80, 90]) == ("", 0)  # 80 is not above 80
+
+
+def test_week_ends():
+    idx = pd.bdate_range("2024-06-03", "2024-06-26")  # Mon .. Wed
+    pos = sr.week_end_positions(idx, 4)
+    assert [idx[p].strftime("%a %d") for p in pos] == ["Wed 26", "Fri 21", "Fri 14", "Fri 07"]
+
+
+def test_build_market_end_to_end():
+    rng = np.random.default_rng(7)
+    idx = pd.bdate_range("2023-01-02", periods=400)
+    syms = [f"S{i:02d}" for i in range(30)]
+    bars = {}
+    for i, s in enumerate(syms):
+        drift = (i - 15) / 4000
+        c = 100 * np.exp(np.cumsum(drift + rng.normal(0, 0.002, len(idx))))
+        bars[s] = pd.DataFrame({"Close": c, "High": c * 1.01, "Low": c * 0.99, "Volume": 1e5}, index=idx)
+    uni = pd.DataFrame({"symbol": syms, "name": syms, "sector": ["A", "B", "C"] * 10})
+    m = sr.build_market("india", uni, bars)
+    med = m["horizons"]["medium"]
+    assert m["count"] == 30 and len(med["dates"]) == sr.HISTORY_WEEKS
+    top = med["rows"][0]
+    assert top["s"] == "S29" and top["rank"] == 99 and top["status"] == "Leading"
+    assert top["tv"] == "NSE:S29"
+    assert {s["sec"] for s in med["sectors"]} == {"A", "B", "C"}

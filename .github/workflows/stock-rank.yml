@@ -1,0 +1,63 @@
+name: Stock Rank data
+
+# Rebuilds data/stock-rank.json (India 200 and US 200 momentum ranking)
+# after each market closes. The page on saras-trader.com and
+# saras-global.com reads that file.
+on:
+  schedule:
+    - cron: "30 11 * * 1-5"   # 17:00 IST, after the NSE close
+    - cron: "30 22 * * 1-5"   # after the US close (04:00 IST next day)
+  workflow_dispatch:
+    inputs:
+      refresh_universe:
+        description: "Download the Nifty 200 and US top 200 lists again"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - "scripts/**"
+      - ".github/workflows/stock-rank.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stock-rank
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: pip install -r scripts/requirements.txt
+      - name: Tests
+        run: python -m pytest -q scripts/tests
+      - name: Build the ranking
+        run: |
+          args=""
+          # new index lists on the first run of each month, or when asked
+          if [ "${{ inputs.refresh_universe }}" = "true" ] || [ "$(date -u +%d)" = "01" ]; then
+            args="--refresh-universe"
+          fi
+          python scripts/stock_rank.py $args
+      - name: Keep a copy of the result
+        uses: actions/upload-artifact@v4
+        with:
+          name: stock-rank
+          path: data/
+      - name: Publish
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "saras-trader-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Stock Rank data $(date -u +%Y-%m-%d)"
+          git push
