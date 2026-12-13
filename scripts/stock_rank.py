@@ -46,6 +46,7 @@ HORIZONS = {
 }
 LEADING_ABOVE = 80
 HISTORY_WEEKS = 8
+MIN_SESSIONS = 60
 
 MARKETS = {
     "india": {
@@ -301,8 +302,19 @@ def download_bars(symbols: list[str], suffix: str) -> dict[str, pd.DataFrame]:
         try:
             b = raw[t].dropna(how="all")
         except KeyError:
-            continue
-        if len(b) >= 260:
+            b = pd.DataFrame()
+        if b.empty:
+            # a batch download can drop a symbol (e.g. yfinance's cache
+            # "database is locked"): try it once more on its own
+            try:
+                b = yf.download(t, period="2y", interval="1d", auto_adjust=True,
+                                progress=False, multi_level_index=False).dropna(how="all")
+            except Exception as e:  # noqa: BLE001
+                print(f"retry {t} failed: {e}", file=sys.stderr)
+                continue
+        # recent listings still get a short-term rank; the medium-term
+        # rank needs a year of prices and is left empty until then
+        if len(b) >= MIN_SESSIONS:
             out[s] = b
         else:
             print(f"skip {t}: {len(b)} sessions", file=sys.stderr)
