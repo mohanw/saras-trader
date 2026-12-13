@@ -73,6 +73,13 @@ the stock lists (`data/universe-*.csv`) on the 1st of each month. The page itsel
 Tests: `python -m pytest scripts/tests` (the rank is checked against the sheet's own numbers).
 Labels stay neutral (Leading, Emerging, Fading): no buy or sell wording.
 
+**Global 200** (third market tab on all three pages, 13 Dec 2026): about 200 hand-picked world, sector,
+industry and theme indices in `data/universe-global.csv` (columns symbol, name, group in `sector`, TradingView
+symbol in `tv`). Yahoo index tickers where they exist, otherwise an ETF that tracks the index. Each is measured
+in its own currency; the "Country ETFs in USD" group shows the main markets in dollars. The list is edited by
+hand (never refreshed by the job). Closes are carried over up to 5 missing sessions so markets with different
+holidays compare the same dates.
+
 **Consolidation (`#consolidation`) and Smart Trigger (`#trigger`):** the same job also writes
 `data/setups.json` (`scripts/setups.py`, same India 200 / US 200 prices). Consolidation is Mohan's
 "SP500 Consolidated Breakout Strategy" sheet as it is: 52-week low after the 52-week high, all five

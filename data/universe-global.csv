@@ -1,0 +1,205 @@
+symbol,name,sector,tv
+^GSPC,S&P 500,Americas,SP:SPX
+^DJI,Dow Jones Industrial Average,Americas,DJ:DJI
+^IXIC,Nasdaq Composite,Americas,NASDAQ:IXIC
+^NDX,Nasdaq 100,Americas,NASDAQ:NDX
+^RUT,Russell 2000,Americas,TVC:RUT
+^SP400,S&P MidCap 400,Americas,SP:MID
+^NYA,NYSE Composite,Americas,NYSE:NYA
+^GSPTSE,S&P/TSX Composite (Canada),Americas,TSX:TSX
+^BVSP,Ibovespa (Brazil),Americas,BMFBOVESPA:IBOV
+^MXX,S&P/BMV IPC (Mexico),Americas,BMV:ME
+^MERV,S&P Merval (Argentina),Americas,BCBA:IMV
+^IPSA,S&P IPSA (Chile),Americas,BCS:SP_IPSA
+GXG,MSCI Colombia (ETF),Americas,AMEX:GXG
+EPU,MSCI Peru (ETF),Americas,AMEX:EPU
+^FTSE,FTSE 100 (UK),Europe,TVC:UKX
+^FTMC,FTSE 250 (UK),Europe,FTSE:MCX
+^GDAXI,DAX (Germany),Europe,XETR:DAX
+^MDAXI,MDAX (Germany),Europe,XETR:MDAX
+^TECDAX,TecDAX (Germany),Europe,XETR:TDXP
+^FCHI,CAC 40 (France),Europe,EURONEXT:PX1
+^STOXX50E,Euro Stoxx 50,Europe,TVC:SX5E
+^STOXX,Stoxx Europe 600,Europe,TVC:SXXP
+^AEX,AEX (Netherlands),Europe,EURONEXT:AEX
+^IBEX,IBEX 35 (Spain),Europe,BME:IBC
+FTSEMIB.MI,FTSE MIB (Italy),Europe,INDEX:FTSEMIB
+^SSMI,SMI (Switzerland),Europe,SIX:SMI
+^OMX,OMX Stockholm 30 (Sweden),Europe,OMXSTO:OMXS30
+^OMXC25,OMX Copenhagen 25 (Denmark),Europe,OMXCOP:OMXC25
+^OMXH25,OMX Helsinki 25 (Finland),Europe,OMXHEX:OMXH25
+OBX.OL,OBX (Norway),Europe,OSL:OBX
+^BFX,BEL 20 (Belgium),Europe,EURONEXT:BEL20
+^ATX,ATX (Austria),Europe,VIE:ATX
+PSI20.LS,PSI (Portugal),Europe,EURONEXT:PSI20
+^ISEQ,ISEQ All Share (Ireland),Europe,EURONEXT:ISEQ
+WIG20.WA,WIG20 (Poland),Europe,GPW:WIG20
+XU100.IS,BIST 100 (Turkey),Europe,BIST:XU100
+GD.AT,Athens General (Greece),Europe,ATHEX:GD
+^N225,Nikkei 225 (Japan),Asia Pacific,TVC:NI225
+1306.T,TOPIX (ETF),Asia Pacific,TSE:1306
+^HSI,Hang Seng (Hong Kong),Asia Pacific,TVC:HSI
+^HSCE,Hang Seng China Enterprises,Asia Pacific,HSI:HSCEI
+^HSTECH,Hang Seng Tech,Asia Pacific,HSI:HSTECH
+000001.SS,Shanghai Composite,Asia Pacific,SSE:000001
+399001.SZ,Shenzhen Component,Asia Pacific,SZSE:399001
+000300.SS,CSI 300 (China),Asia Pacific,SSE:000300
+399006.SZ,ChiNext (China),Asia Pacific,SZSE:399006
+000688.SS,STAR 50 (China),Asia Pacific,SSE:000688
+^TWII,TAIEX (Taiwan),Asia Pacific,TWSE:TAIEX
+^KS11,KOSPI (South Korea),Asia Pacific,KRX:KOSPI
+^KQ11,KOSDAQ (South Korea),Asia Pacific,KRX:KOSDAQ
+^AXJO,S&P/ASX 200 (Australia),Asia Pacific,ASX:XJO
+^NZ50,S&P/NZX 50 (New Zealand),Asia Pacific,NZX:NZ50G
+^STI,Straits Times (Singapore),Asia Pacific,TVC:STI
+^KLSE,FTSE Bursa Malaysia KLCI,Asia Pacific,MYX:FBMKLCI
+^JKSE,Jakarta Composite (Indonesia),Asia Pacific,IDX:COMPOSITE
+^SET.BK,SET (Thailand),Asia Pacific,SET:SET
+PSEI.PS,PSEi (Philippines),Asia Pacific,PSE:PSEI
+VNM,Vietnam (ETF),Asia Pacific,AMEX:VNM
+^NSEI,Nifty 50 (India),Asia Pacific,NSE:NIFTY
+^BSESN,Sensex (India),Asia Pacific,BSE:SENSEX
+^CRSLDX,Nifty 500 (India),Asia Pacific,NSE:CNX500
+^NSEMDCP50,Nifty Midcap 50 (India),Asia Pacific,NSE:NIFTYMIDCAP50
+^TA125.TA,TA-125 (Israel),Middle East & Africa,TASE:TA125
+^TASI.SR,Tadawul All Share (Saudi Arabia),Middle East & Africa,TADAWUL:TASI
+UAE,MSCI UAE (ETF),Middle East & Africa,NASDAQ:UAE
+QAT,MSCI Qatar (ETF),Middle East & Africa,NASDAQ:QAT
+^CASE30,EGX 30 (Egypt),Middle East & Africa,EGX:EGX30
+EZA,MSCI South Africa (ETF),Middle East & Africa,AMEX:EZA
+NGE,MSCI Nigeria (ETF),Middle East & Africa,AMEX:NGE
+ACWI,MSCI All Country World (ETF),Global and regional,NASDAQ:ACWI
+URTH,MSCI World (ETF),Global and regional,AMEX:URTH
+EEM,MSCI Emerging Markets (ETF),Global and regional,AMEX:EEM
+EFA,MSCI EAFE developed ex-US (ETF),Global and regional,AMEX:EFA
+VGK,FTSE Developed Europe (ETF),Global and regional,AMEX:VGK
+AAXJ,MSCI Asia ex-Japan (ETF),Global and regional,NASDAQ:AAXJ
+ILF,S&P Latin America 40 (ETF),Global and regional,AMEX:ILF
+FM,MSCI Frontier and select EM (ETF),Global and regional,AMEX:FM
+XLK,US Technology,US sectors,AMEX:XLK
+XLF,US Financials,US sectors,AMEX:XLF
+XLV,US Health Care,US sectors,AMEX:XLV
+XLE,US Energy,US sectors,AMEX:XLE
+XLI,US Industrials,US sectors,AMEX:XLI
+XLY,US Consumer Discretionary,US sectors,AMEX:XLY
+XLP,US Consumer Staples,US sectors,AMEX:XLP
+XLU,US Utilities,US sectors,AMEX:XLU
+XLB,US Materials,US sectors,AMEX:XLB
+XLRE,US Real Estate,US sectors,AMEX:XLRE
+XLC,US Communication Services,US sectors,AMEX:XLC
+SMH,Semiconductors,US industries,NASDAQ:SMH
+IGV,Software,US industries,AMEX:IGV
+XBI,Biotech,US industries,AMEX:XBI
+IHI,Medical devices,US industries,AMEX:IHI
+XPH,Pharmaceuticals,US industries,AMEX:XPH
+KRE,Regional banks,US industries,AMEX:KRE
+KBE,Banks,US industries,AMEX:KBE
+IAI,Brokers and exchanges,US industries,AMEX:IAI
+KIE,Insurance,US industries,AMEX:KIE
+ITB,Homebuilders,US industries,AMEX:ITB
+XRT,Retail,US industries,AMEX:XRT
+IYT,Transportation,US industries,AMEX:IYT
+JETS,Airlines,US industries,AMEX:JETS
+ITA,Aerospace and defence,US industries,AMEX:ITA
+XOP,Oil and gas exploration,US industries,AMEX:XOP
+OIH,Oil services,US industries,NASDAQ:OIH
+XME,Metals and mining,US industries,AMEX:XME
+PAVE,US infrastructure,US industries,AMEX:PAVE
+FDN,Internet,US industries,AMEX:FDN
+PEJ,Leisure and entertainment,US industries,AMEX:PEJ
+MOO,Agribusiness,US industries,AMEX:MOO
+PHO,Water,US industries,NASDAQ:PHO
+VNQ,US REITs,US industries,AMEX:VNQ
+BOTZ,Robotics and AI,Themes,NASDAQ:BOTZ
+AIQ,Artificial intelligence and big data,Themes,NASDAQ:AIQ
+CIBR,Cybersecurity,Themes,NASDAQ:CIBR
+SKYY,Cloud computing,Themes,NASDAQ:SKYY
+ARKK,Disruptive innovation,Themes,AMEX:ARKK
+ARKG,Genomics,Themes,AMEX:ARKG
+FINX,Fintech,Themes,NASDAQ:FINX
+BLOK,Blockchain,Themes,AMEX:BLOK
+ESPO,Video games and esports,Themes,NASDAQ:ESPO
+SOCL,Social media,Themes,NASDAQ:SOCL
+DRIV,Electric and autonomous vehicles,Themes,NASDAQ:DRIV
+LIT,Lithium and batteries,Themes,AMEX:LIT
+TAN,Solar,Themes,NASDAQ:TAN
+ICLN,Clean energy,Themes,NASDAQ:ICLN
+GRID,Smart grid,Themes,NASDAQ:GRID
+URA,Uranium,Themes,AMEX:URA
+NLR,Nuclear energy,Themes,AMEX:NLR
+COPX,Copper miners,Themes,AMEX:COPX
+REMX,Rare earths and strategic metals,Themes,AMEX:REMX
+GDX,Gold miners,Themes,AMEX:GDX
+SIL,Silver miners,Themes,AMEX:SIL
+UFO,Space,Themes,AMEX:UFO
+KWEB,China internet,Themes,AMEX:KWEB
+IPO,Recent IPOs,Themes,AMEX:IPO
+MTUM,US momentum factor,Factors and size,AMEX:MTUM
+QUAL,US quality factor,Factors and size,AMEX:QUAL
+USMV,US minimum volatility,Factors and size,AMEX:USMV
+IWF,Russell 1000 Growth,Factors and size,AMEX:IWF
+IWD,Russell 1000 Value,Factors and size,AMEX:IWD
+RSP,S&P 500 equal weight,Factors and size,AMEX:RSP
+SPHB,S&P 500 high beta,Factors and size,AMEX:SPHB
+SPLV,S&P 500 low volatility,Factors and size,AMEX:SPLV
+NOBL,S&P 500 dividend aristocrats,Factors and size,AMEX:NOBL
+^NSEBANK,Nifty Bank,India sectors,NSE:BANKNIFTY
+NIFTY_FIN_SERVICE.NS,Nifty Financial Services,India sectors,NSE:CNXFINANCE
+^CNXIT,Nifty IT,India sectors,NSE:CNXIT
+^CNXAUTO,Nifty Auto,India sectors,NSE:CNXAUTO
+^CNXPHARMA,Nifty Pharma,India sectors,NSE:CNXPHARMA
+^CNXFMCG,Nifty FMCG,India sectors,NSE:CNXFMCG
+^CNXMETAL,Nifty Metal,India sectors,NSE:CNXMETAL
+^CNXREALTY,Nifty Realty,India sectors,NSE:CNXREALTY
+^CNXENERGY,Nifty Energy,India sectors,NSE:CNXENERGY
+^CNXPSUBANK,Nifty PSU Bank,India sectors,NSE:CNXPSUBANK
+^CNXMEDIA,Nifty Media,India sectors,NSE:CNXMEDIA
+^CNXINFRA,Nifty Infrastructure,India sectors,NSE:CNXINFRA
+^CNXPSE,Nifty PSE,India sectors,NSE:CNXPSE
+^CNXCONSUM,Nifty India Consumption,India sectors,NSE:CNXCONSUMPTION
+^CNXSC,Nifty Smallcap 100,India sectors,NSE:CNXSMALLCAP
+EXV1.DE,Stoxx Europe 600 Banks (ETF),Europe sectors,XETR:EXV1
+EXV3.DE,Stoxx Europe 600 Technology (ETF),Europe sectors,XETR:EXV3
+EXV4.DE,Stoxx Europe 600 Health Care (ETF),Europe sectors,XETR:EXV4
+EXH1.DE,Stoxx Europe 600 Oil and Gas (ETF),Europe sectors,XETR:EXH1
+EXV6.DE,Stoxx Europe 600 Basic Resources (ETF),Europe sectors,XETR:EXV6
+EXH4.DE,Stoxx Europe 600 Industrials (ETF),Europe sectors,XETR:EXH4
+EXH9.DE,Stoxx Europe 600 Utilities (ETF),Europe sectors,XETR:EXH9
+EXH5.DE,Stoxx Europe 600 Insurance (ETF),Europe sectors,XETR:EXH5
+EXV5.DE,Stoxx Europe 600 Automobiles (ETF),Europe sectors,XETR:EXV5
+EXH7.DE,Stoxx Europe 600 Personal and Household Goods (ETF),Europe sectors,XETR:EXH7
+EXV2.DE,Stoxx Europe 600 Telecoms (ETF),Europe sectors,XETR:EXV2
+EXH3.DE,Stoxx Europe 600 Food and Beverage (ETF),Europe sectors,XETR:EXH3
+1615.T,TOPIX Banks (ETF),Japan and China sectors,TSE:1615
+1617.T,TOPIX-17 Foods (ETF),Japan and China sectors,TSE:1617
+1625.T,TOPIX-17 Electric and Precision (ETF),Japan and China sectors,TSE:1625
+1622.T,TOPIX-17 Automobiles (ETF),Japan and China sectors,TSE:1622
+1624.T,TOPIX-17 Machinery (ETF),Japan and China sectors,TSE:1624
+1621.T,TOPIX-17 Pharmaceuticals (ETF),Japan and China sectors,TSE:1621
+1633.T,TOPIX-17 Real Estate (ETF),Japan and China sectors,TSE:1633
+1626.T,TOPIX-17 IT and Services (ETF),Japan and China sectors,TSE:1626
+CQQQ,China technology (ETF),Japan and China sectors,AMEX:CQQQ
+CHIQ,China consumer (ETF),Japan and China sectors,AMEX:CHIQ
+KBA,China A-shares (ETF),Japan and China sectors,AMEX:KBA
+EWJ,MSCI Japan (USD),Country ETFs in USD,AMEX:EWJ
+EWG,MSCI Germany (USD),Country ETFs in USD,AMEX:EWG
+EWU,MSCI United Kingdom (USD),Country ETFs in USD,AMEX:EWU
+EWQ,MSCI France (USD),Country ETFs in USD,AMEX:EWQ
+EWZ,MSCI Brazil (USD),Country ETFs in USD,AMEX:EWZ
+INDA,MSCI India (USD),Country ETFs in USD,BATS:INDA
+FXI,China large cap (USD),Country ETFs in USD,AMEX:FXI
+MCHI,MSCI China (USD),Country ETFs in USD,NASDAQ:MCHI
+EWT,MSCI Taiwan (USD),Country ETFs in USD,AMEX:EWT
+EWY,MSCI South Korea (USD),Country ETFs in USD,AMEX:EWY
+EWA,MSCI Australia (USD),Country ETFs in USD,AMEX:EWA
+EWC,MSCI Canada (USD),Country ETFs in USD,AMEX:EWC
+EWW,MSCI Mexico (USD),Country ETFs in USD,AMEX:EWW
+EWL,MSCI Switzerland (USD),Country ETFs in USD,AMEX:EWL
+EWP,MSCI Spain (USD),Country ETFs in USD,AMEX:EWP
+EWI,MSCI Italy (USD),Country ETFs in USD,AMEX:EWI
+EWS,MSCI Singapore (USD),Country ETFs in USD,AMEX:EWS
+EIDO,MSCI Indonesia (USD),Country ETFs in USD,AMEX:EIDO
+TUR,MSCI Turkey (USD),Country ETFs in USD,NASDAQ:TUR
+KSA,MSCI Saudi Arabia (USD),Country ETFs in USD,AMEX:KSA
+ARGT,MSCI Argentina (USD),Country ETFs in USD,AMEX:ARGT
+EPOL,MSCI Poland (USD),Country ETFs in USD,AMEX:EPOL

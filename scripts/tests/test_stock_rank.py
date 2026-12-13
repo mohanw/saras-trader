@@ -68,3 +68,22 @@ def test_build_market_end_to_end():
     assert top["s"] == "S29" and top["rank"] == 99 and top["status"] == "Leading"
     assert top["tv"] == "NSE:S29"
     assert {s["sec"] for s in med["sectors"]} == {"A", "B", "C"}
+
+
+def test_global_market_fills_holidays_and_uses_tv_column():
+    rng = np.random.default_rng(3)
+    idx = pd.bdate_range("2023-01-02", periods=400)
+    syms = [f"^I{i:02d}" for i in range(12)]
+    bars = {}
+    for i, s in enumerate(syms):
+        c = 100 * np.exp(np.cumsum((i - 6) / 3000 + rng.normal(0, 0.002, len(idx))))
+        b = pd.DataFrame({"Close": c, "High": c * 1.01, "Low": c * 0.99, "Volume": 0.0}, index=idx)
+        if i % 3 == 0:  # a market with its own holidays, closed on the last day too
+            b = b.drop(idx[[100, 250, -1]])
+        bars[s] = b
+    uni = pd.DataFrame({"symbol": syms, "name": syms, "sector": ["Europe", "Asia"] * 6,
+                        "tv": [f"TVC:X{i}" for i in range(12)]})
+    m = sr.build_market("global", uni, bars)
+    assert m["count"] == 12  # nobody dropped for a holiday
+    rows = {r["s"]: r for r in m["horizons"]["medium"]["rows"]}
+    assert rows["^I11"]["rank"] == 99 and rows["^I05"]["tv"] == "TVC:X5"
