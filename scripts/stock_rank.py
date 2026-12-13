@@ -47,6 +47,8 @@ HORIZONS = {
     "medium": {"label": "Medium term", "lookbacks": (63, 126, 189, 252)},
 }
 LEADING_ABOVE = 80
+LAGGING_BELOW = 20
+FNO = DATA / "fno-india.csv"
 HISTORY_WEEKS = 8
 MIN_SESSIONS = 60
 
@@ -149,6 +151,29 @@ def week_end_positions(index: pd.DatetimeIndex, weeks: int) -> list[int]:
     return pos
 
 
+def down_status_for(hist: list, above200) -> tuple[str, int]:
+    """The Down side of status_for: "Lagging" = rank below 20 now and at the
+    two previous week ends, and price below the 200-day average;
+    "Weakening" = below 20 now for less than that; "Recovering" = below 20
+    last week, not now."""
+    def cold(x):
+        return x is not None and not (isinstance(x, float) and math.isnan(x)) and x < LAGGING_BELOW
+
+    weeks = 0
+    for x in hist:
+        if cold(x):
+            weeks += 1
+        else:
+            break
+    if weeks >= 3 and above200 is not True:
+        return "Lagging", weeks
+    if weeks >= 1:
+        return "Weakening", weeks
+    if len(hist) > 1 and cold(hist[1]):
+        return "Recovering", 0
+    return "", 0
+
+
 def status_for(hist: list) -> tuple[str, int]:
     """hist[0] is the current rank, hist[1] last week end, ..."""
     def hot(x):
@@ -235,6 +260,7 @@ def build_market(key: str, universe: pd.DataFrame, bars: dict[str, pd.DataFrame]
             if hist[0] is None:
                 continue
             status, weeks = status_for(hist)
+            dstatus, dweeks = down_status_for(hist, extras[s]["above200"])
             prev = hist[1] if len(hist) > 1 else None
             rows.append({
                 "s": s,
@@ -244,8 +270,11 @@ def build_market(key: str, universe: pd.DataFrame, bars: dict[str, pd.DataFrame]
                 "chg": None if prev is None else hist[0] - prev,
                 "hist": hist,
                 "status": status,
+                "dstatus": dstatus,
+                "dweeks": dweeks,
                 "weeks": weeks,
                 "tv": tv_symbol(cfg, info, s),
+                **({"fno": bool(info.at[s, "fno"])} if "fno" in info.columns else {}),
                 **extras[s],
             })
         rows.sort(key=lambda r: (-r["rank"], r["s"]))
@@ -258,6 +287,11 @@ def build_market(key: str, universe: pd.DataFrame, bars: dict[str, pd.DataFrame]
         prev_leading = {r["s"] for r in rows if len(r["hist"]) > 3 and all(
             x is not None and x > LEADING_ABOVE for x in r["hist"][1:4])}
         now_leading = {r["s"] for r in rows if r["status"] == "Leading"}
+        # Down side: below 20 at the three week ends before (200-day check left
+        # out for past weeks, which only the latest bar has)
+        prev_lagging = {r["s"] for r in rows if len(r["hist"]) > 3 and all(
+            x is not None and x < LAGGING_BELOW for x in r["hist"][1:4])}
+        now_lagging = {r["s"] for r in rows if r["dstatus"] == "Lagging"}
         horizons[hk] = {
             "label": h["label"],
             "lookbacks": list(h["lookbacks"]),
@@ -269,6 +303,8 @@ def build_market(key: str, universe: pd.DataFrame, bars: dict[str, pd.DataFrame]
             ],
             "entered": sorted(now_leading - prev_leading),
             "exited": sorted(prev_leading - now_leading),
+            "dentered": sorted(now_lagging - prev_lagging),
+            "dexited": sorted(prev_lagging - now_lagging),
         }
     return {
         "name": cfg["name"],
@@ -285,6 +321,28 @@ def fetch(url: str) -> bytes:
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
+
+
+def fno_symbols() -> set[str]:
+    """NSE stocks with futures and options (the Down side in India lists only
+    these, since a stock can be sold short overnight only through F&O). Tries
+    NSE's lot-size file on every run and keeps data/fno-india.csv as the
+    fallback."""
+    try:
+        raw = fetch("https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv").decode("utf-8", "replace")
+        syms = set()
+        for line in raw.splitlines()[1:]:
+            cells = [c.strip() for c in line.split(",")]
+            if len(cells) > 1 and cells[1] and cells[1].upper() != "SYMBOL":
+                syms.add(cells[1])
+        syms -= {"NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "NIFTYNXT50"}
+        if len(syms) > 100:
+            pd.DataFrame({"symbol": sorted(syms)}).to_csv(FNO, index=False)
+            return syms
+        print(f"fno list: only {len(syms)} symbols, keeping the saved list", file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print(f"fno list: download failed ({e}), keeping the saved list", file=sys.stderr)
+    return set(pd.read_csv(FNO)["symbol"]) if FNO.exists() else set()
 
 
 def refresh_universe_india() -> pd.DataFrame:
@@ -379,6 +437,10 @@ def main(argv=None) -> int:
             uni = refresh_universe_india() if key == "india" else refresh_universe_us()
             uni.to_csv(path, index=False)
         uni = pd.read_csv(path)
+        if key == "india":
+            fno = fno_symbols()
+            uni["fno"] = uni["symbol"].isin(fno)
+            print(f"india: {int(uni['fno'].sum())} of {len(uni)} stocks have F&O")
         bars = download_bars(uni["symbol"].tolist(), cfg["yahoo_suffix"])
         if cfg.get("weekdays"):
             bars = {s: b[b.index.dayofweek < 5] for s, b in bars.items()}

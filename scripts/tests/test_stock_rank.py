@@ -87,3 +87,11 @@ def test_global_market_fills_holidays_and_uses_tv_column():
     assert m["count"] == 12  # nobody dropped for a holiday
     rows = {r["s"]: r for r in m["horizons"]["medium"]["rows"]}
     assert rows["^I11"]["rank"] == 99 and rows["^I05"]["tv"] == "TVC:X5"
+
+
+def test_down_status():
+    assert sr.down_status_for([10, 15, 5, 30], False) == ("Lagging", 3)
+    assert sr.down_status_for([10, 15, 5, 30], True) == ("Weakening", 3)  # above the 200-day
+    assert sr.down_status_for([10, 50], False) == ("Weakening", 1)
+    assert sr.down_status_for([40, 10], False) == ("Recovering", 0)
+    assert sr.down_status_for([40, 60], False) == ("", 0)

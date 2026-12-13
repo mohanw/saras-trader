@@ -73,6 +73,14 @@ the stock lists (`data/universe-*.csv`) on the 1st of each month. The page itsel
 Tests: `python -m pytest scripts/tests` (the rank is checked against the sheet's own numbers).
 Labels stay neutral (Leading, Emerging, Fading): no buy or sell wording.
 
+**Up / Down switch** (13 Dec 2026, Mohan's name for it): each Asset Ranking view has an Up / Down choice, kept in
+`sessionStorage` `sr_dir` across views and markets. Down mirrors each screen: Stock Rank "Lagging" (rank below 20
+at three week ends in a row and price below the 200-day average; also Weakening and Recovering), Consolidation
+"Topping" (52-week high after the low, all five averages within 5%; `topping` in setups.json) and Smart Trigger
+"Breakdown" (a close below the base low in the last 5 sessions, medium rank <= 50 and falling or short rank < 20;
+`breakdown`). In India 200 the Down side lists only F&O stocks: the job reads NSE's lot-size file each run and keeps
+`data/fno-india.csv` as the fallback (rows carry `fno`). Labels stay neutral: no sell or short wording.
+
 **Global 200** (third market tab on all three pages, 13 Dec 2026): about 200 (198 on 13 Dec) hand-picked world, sector,
 industry and theme indices in `data/universe-global.csv` (columns symbol, name, group in `sector`, TradingView
 symbol in `tv`). Yahoo index tickers where they exist, otherwise an ETF that tracks the index. Each is measured

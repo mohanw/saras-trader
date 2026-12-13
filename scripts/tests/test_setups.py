@@ -93,3 +93,35 @@ def test_small_prices_keep_significant_digits():
     b[["Close", "High", "Low"]] *= 1e-6  # a small coin
     a = su.analyse(b)
     assert a["cons"] and 0 < a["px"] < 1e-3 and all(x > 0 for x in a["sma"])
+
+
+def mirrored(tail=()):
+    """make() turned upside down: a dip to the 52-week low first, then a
+    spike to the 52-week high, then flat (a topping base)."""
+    b = make()
+    c = 160 - b["Close"].to_numpy()
+    c = np.concatenate([c, np.array(tail, dtype=float)])
+    idx = pd.bdate_range("2024-01-01", periods=len(c))
+    return pd.DataFrame({"Close": c, "High": c * 1.004, "Low": c * 0.996, "Volume": 1e6}, index=idx)
+
+
+def test_topping_is_the_mirror_of_fell_first():
+    a = su.analyse(mirrored())
+    assert a["cons"] and a["rose"] and not a["boh"]
+    assert a["dscore"] == 1 + a["dma_above"] and a["up"] > 8
+    assert a["trig"] is None
+
+
+def test_breakdown_below_the_base_low():
+    a = su.analyse(mirrored(tail=[77.4, 77.0, 76.6]))
+    t = a["dtrig"]
+    assert t["kind"] == "breakout"  # crossed the line; the page calls it Breakdown
+    assert 77.4 < t["level"] < 80 and t["fail"] > 80 and t["dist"] < 0
+    assert su.analyse(mirrored(tail=[77.4, 80.0]))["dtrig"]["kind"] == "failed"
+
+
+def test_rank_confirms_down():
+    assert su.rank_confirms_down(40, -3, 50)
+    assert not su.rank_confirms_down(40, 2, 50)
+    assert not su.rank_confirms_down(60, -3, 50)
+    assert su.rank_confirms_down(70, 4, 12)
