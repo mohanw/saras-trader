@@ -9,9 +9,8 @@ symbol,name,sector,tv
 ^GSPTSE,S&P/TSX Composite (Canada),Americas,TSX:TSX
 ^BVSP,Ibovespa (Brazil),Americas,BMFBOVESPA:IBOV
 ^MXX,S&P/BMV IPC (Mexico),Americas,BMV:ME
-^MERV,S&P Merval (Argentina),Americas,BCBA:IMV
-^IPSA,S&P IPSA (Chile),Americas,BCS:SP_IPSA
-GXG,MSCI Colombia (ETF),Americas,AMEX:GXG
+ECH,MSCI Chile (ETF),Americas,BATS:ECH
+COLO,MSCI Colombia (ETF),Americas,AMEX:COLO
 EPU,MSCI Peru (ETF),Americas,AMEX:EPU
 ^FTSE,FTSE 100 (UK),Europe,TVC:UKX
 ^FTMC,FTSE 250 (UK),Europe,FTSE:MCX
@@ -33,19 +32,18 @@ OBX.OL,OBX (Norway),Europe,OSL:OBX
 ^ATX,ATX (Austria),Europe,VIE:ATX
 PSI20.LS,PSI (Portugal),Europe,EURONEXT:PSI20
 ^ISEQ,ISEQ All Share (Ireland),Europe,EURONEXT:ISEQ
-WIG20.WA,WIG20 (Poland),Europe,GPW:WIG20
 XU100.IS,BIST 100 (Turkey),Europe,BIST:XU100
 GD.AT,Athens General (Greece),Europe,ATHEX:GD
 ^N225,Nikkei 225 (Japan),Asia Pacific,TVC:NI225
 1306.T,TOPIX (ETF),Asia Pacific,TSE:1306
 ^HSI,Hang Seng (Hong Kong),Asia Pacific,TVC:HSI
 ^HSCE,Hang Seng China Enterprises,Asia Pacific,HSI:HSCEI
-^HSTECH,Hang Seng Tech,Asia Pacific,HSI:HSTECH
+3033.HK,Hang Seng Tech (ETF),Asia Pacific,HKEX:3033
 000001.SS,Shanghai Composite,Asia Pacific,SSE:000001
 399001.SZ,Shenzhen Component,Asia Pacific,SZSE:399001
-000300.SS,CSI 300 (China),Asia Pacific,SSE:000300
-399006.SZ,ChiNext (China),Asia Pacific,SZSE:399006
-000688.SS,STAR 50 (China),Asia Pacific,SSE:000688
+ASHR,"CSI 300 China (ETF, USD)",Asia Pacific,AMEX:ASHR
+CNXT,"ChiNext China (ETF, USD)",Asia Pacific,AMEX:CNXT
+KSTR,"STAR 50 China (ETF, USD)",Asia Pacific,AMEX:KSTR
 ^TWII,TAIEX (Taiwan),Asia Pacific,TWSE:TAIEX
 ^KS11,KOSPI (South Korea),Asia Pacific,KRX:KOSPI
 ^KQ11,KOSDAQ (South Korea),Asia Pacific,KRX:KOSDAQ
@@ -54,20 +52,19 @@ GD.AT,Athens General (Greece),Europe,ATHEX:GD
 ^STI,Straits Times (Singapore),Asia Pacific,TVC:STI
 ^KLSE,FTSE Bursa Malaysia KLCI,Asia Pacific,MYX:FBMKLCI
 ^JKSE,Jakarta Composite (Indonesia),Asia Pacific,IDX:COMPOSITE
-^SET.BK,SET (Thailand),Asia Pacific,SET:SET
-PSEI.PS,PSEi (Philippines),Asia Pacific,PSE:PSEI
+THD,MSCI Thailand (ETF),Asia Pacific,AMEX:THD
+EPHE,MSCI Philippines (ETF),Asia Pacific,AMEX:EPHE
 VNM,Vietnam (ETF),Asia Pacific,AMEX:VNM
 ^NSEI,Nifty 50 (India),Asia Pacific,NSE:NIFTY
 ^BSESN,Sensex (India),Asia Pacific,BSE:SENSEX
 ^CRSLDX,Nifty 500 (India),Asia Pacific,NSE:CNX500
 ^NSEMDCP50,Nifty Midcap 50 (India),Asia Pacific,NSE:NIFTYMIDCAP50
 ^TA125.TA,TA-125 (Israel),Middle East & Africa,TASE:TA125
-^TASI.SR,Tadawul All Share (Saudi Arabia),Middle East & Africa,TADAWUL:TASI
 UAE,MSCI UAE (ETF),Middle East & Africa,NASDAQ:UAE
 QAT,MSCI Qatar (ETF),Middle East & Africa,NASDAQ:QAT
-^CASE30,EGX 30 (Egypt),Middle East & Africa,EGX:EGX30
+EGPT,Egypt (ETF),Middle East & Africa,AMEX:EGPT
 EZA,MSCI South Africa (ETF),Middle East & Africa,AMEX:EZA
-NGE,MSCI Nigeria (ETF),Middle East & Africa,AMEX:NGE
+AFK,Africa (ETF),Middle East & Africa,AMEX:AFK
 ACWI,MSCI All Country World (ETF),Global and regional,NASDAQ:ACWI
 URTH,MSCI World (ETF),Global and regional,AMEX:URTH
 EEM,MSCI Emerging Markets (ETF),Global and regional,AMEX:EEM
@@ -75,7 +72,7 @@ EFA,MSCI EAFE developed ex-US (ETF),Global and regional,AMEX:EFA
 VGK,FTSE Developed Europe (ETF),Global and regional,AMEX:VGK
 AAXJ,MSCI Asia ex-Japan (ETF),Global and regional,NASDAQ:AAXJ
 ILF,S&P Latin America 40 (ETF),Global and regional,AMEX:ILF
-FM,MSCI Frontier and select EM (ETF),Global and regional,AMEX:FM
+EMXC,MSCI Emerging Markets ex China (ETF),Global and regional,NASDAQ:EMXC
 XLK,US Technology,US sectors,AMEX:XLK
 XLF,US Financials,US sectors,AMEX:XLF
 XLV,US Health Care,US sectors,AMEX:XLV
@@ -153,11 +150,9 @@ NIFTY_FIN_SERVICE.NS,Nifty Financial Services,India sectors,NSE:CNXFINANCE
 ^CNXREALTY,Nifty Realty,India sectors,NSE:CNXREALTY
 ^CNXENERGY,Nifty Energy,India sectors,NSE:CNXENERGY
 ^CNXPSUBANK,Nifty PSU Bank,India sectors,NSE:CNXPSUBANK
-^CNXMEDIA,Nifty Media,India sectors,NSE:CNXMEDIA
 ^CNXINFRA,Nifty Infrastructure,India sectors,NSE:CNXINFRA
 ^CNXPSE,Nifty PSE,India sectors,NSE:CNXPSE
 ^CNXCONSUM,Nifty India Consumption,India sectors,NSE:CNXCONSUMPTION
-^CNXSC,Nifty Smallcap 100,India sectors,NSE:CNXSMALLCAP
 EXV1.DE,Stoxx Europe 600 Banks (ETF),Europe sectors,XETR:EXV1
 EXV3.DE,Stoxx Europe 600 Technology (ETF),Europe sectors,XETR:EXV3
 EXV4.DE,Stoxx Europe 600 Health Care (ETF),Europe sectors,XETR:EXV4
