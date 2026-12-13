@@ -99,36 +99,59 @@ def analyse(bars: pd.DataFrame) -> dict | None:
         "off": _r((px / hi - 1) * 100, 1), "days": days,
         "trig": None,
     }
-    if not boh:
-        return out
+    rose = bool(hi_d > lw_d)
+    above = sum(a > px for a in smas)
+    out.update({"rose": rose, "dma_above": above, "dscore": (int(rose) + above) if now else None,
+                "up": _r((px / lw - 1) * 100, 1), "dtrig": None})
+    if boh:
+        out["trig"] = trigger(c, h, lo, v, cons, now, up=True)
+    if rose:
+        out["dtrig"] = trigger(c, h, lo, v, cons, now, up=False)
+    return out
 
+
+def trigger(c, h, lo, v, cons, now: bool, up: bool) -> dict | None:
+    """Smart Trigger on one side. Up: a close above the base top. Down: a
+    close below the base low. `level` is the line crossed, `fail` the other
+    side of the base (where the setup fails)."""
     t = len(c) - 1
     found = None
-    for d in range(t - FRESH_DAYS + 1, t + 1):  # earliest breakout in the fresh window
+    for d in range(t - FRESH_DAYS + 1, t + 1):  # earliest crossing in the fresh window
         win = slice(d - BASE_WINDOW, d)
-        level = float(h.iloc[win].max())
-        if int(cons.iloc[win].sum()) >= BASE_MIN_DAYS and float(c.iloc[d]) > level:
-            found = (d, level, float(lo.iloc[win].min()))
+        top, bottom = float(h.iloc[win].max()), float(lo.iloc[win].min())
+        level = top if up else bottom
+        crossed = float(c.iloc[d]) > level if up else float(c.iloc[d]) < level
+        if int(cons.iloc[win].sum()) >= BASE_MIN_DAYS and crossed:
+            found = (d, level, bottom if up else top)
             break
+    px = float(c.iloc[-1])
     if found:
-        d, level, base_low = found
+        d, level, fail = found
         vol_avg = v.iloc[max(0, d - 50):d].mean()
-        out["trig"] = {
-            "kind": "breakout" if px > level else "failed",
+        still = px > level if up else px < level
+        return {
+            "kind": "breakout" if still else "failed",
             "date": c.index[d].date().isoformat(),
-            "level": _p(level), "baseLow": _p(base_low),
+            "level": _p(level), "fail": _p(fail), **({"baseLow": _p(fail)} if up else {}),
             "vol": _r(v.iloc[d] / vol_avg, 1) if vol_avg and not math.isnan(vol_avg) and vol_avg > 0 else None,
             "dist": _r((px / level - 1) * 100, 1),
         }
-        return out
     win = slice(t - BASE_WINDOW + 1, t + 1)
-    level = float(h.iloc[win].max())
-    if now and int(cons.iloc[win].sum()) >= BASE_MIN_DAYS and (level / px - 1) * 100 <= NEAR_PCT:
-        out["trig"] = {
-            "kind": "near", "date": None, "level": _p(level), "baseLow": _p(float(lo.iloc[win].min())),
-            "vol": None, "dist": _r((px / level - 1) * 100, 1),
-        }
-    return out
+    top, bottom = float(h.iloc[win].max()), float(lo.iloc[win].min())
+    level, fail = (top, bottom) if up else (bottom, top)
+    gap = (level / px - 1) * 100 if up else (px / level - 1) * 100
+    if now and int(cons.iloc[win].sum()) >= BASE_MIN_DAYS and gap <= NEAR_PCT:
+        return {"kind": "near", "date": None, "level": _p(level), "fail": _p(fail),
+                **({"baseLow": _p(fail)} if up else {}), "vol": None, "dist": _r((px / level - 1) * 100, 1)}
+    return None
+
+
+def rank_confirms_down(m_rank, m_chg, s_rank) -> bool:
+    """Down side: medium-term rank at most 50 and lower than last week, or the
+    short-term rank below 20."""
+    if s_rank is not None and s_rank < 100 - SHORT_RANK_ABOVE:
+        return True
+    return m_rank is not None and m_rank <= RANK_MIN and m_chg is not None and m_chg < 0
 
 
 def rank_confirms(m_rank, m_chg, s_rank) -> bool:
@@ -143,7 +166,7 @@ def build_setups(universe: pd.DataFrame, bars: dict[str, pd.DataFrame], ranked: 
     info = universe.set_index("symbol")
     med = {r["s"]: r for r in ranked["horizons"]["medium"]["rows"]}
     sho = {r["s"]: r for r in ranked["horizons"]["short"]["rows"]}
-    cons_rows, trig_rows = [], []
+    cons_rows, trig_rows, top_rows, down_rows = [], [], [], []
     for s, b in bars.items():
         if s not in med and s not in sho:
             continue  # not in today's ranking (stale price)
@@ -151,12 +174,16 @@ def build_setups(universe: pd.DataFrame, bars: dict[str, pd.DataFrame], ranked: 
         if a is None:
             continue
         base = {"s": s, "n": str(info.at[s, "name"]), "sec": str(info.at[s, "sector"]),
-                "tv": tv(s, info) if callable(tv) else tv + s.replace("-", "."), "px": a["px"], "off": a["off"]}
+                "tv": tv(s, info) if callable(tv) else tv + s.replace("-", "."), "px": a["px"], "off": a["off"],
+                **({"fno": bool(info.at[s, "fno"])} if "fno" in info.columns else {})}
         m, sh = med.get(s, {}), sho.get(s, {})
         if a["cons"]:
             cons_rows.append({**base, "sma": a["sma"], "hi": a["hi"], "hiD": a["hiD"], "lo": a["lo"],
                               "loD": a["loD"], "boh": a["boh"], "dma": a["dma"], "score": a["score"],
                               "days": a["days"], "rank": m.get("rank")})
+            top_rows.append({**base, "sma": a["sma"], "hi": a["hi"], "hiD": a["hiD"], "lo": a["lo"],
+                             "loD": a["loD"], "rose": a["rose"], "dma": a["dma_above"], "score": a["dscore"],
+                             "up": a["up"], "days": a["days"], "rank": m.get("rank")})
         tg = a["trig"]
         if tg:
             ok = rank_confirms(m.get("rank"), m.get("chg"), sh.get("rank"))
@@ -164,13 +191,27 @@ def build_setups(universe: pd.DataFrame, bars: dict[str, pd.DataFrame], ranked: 
                      "near": "Near trigger"}[tg["kind"]]
             trig_rows.append({**base, **tg, "state": state, "rank": m.get("rank"), "chg": m.get("chg"),
                               "srank": sh.get("rank"), "confirm": ok, "score": a["score"]})
+        tg = a["dtrig"]
+        if tg:
+            ok = rank_confirms_down(m.get("rank"), m.get("chg"), sh.get("rank"))
+            state = {"breakout": "Breakdown" if ok else "Unconfirmed", "failed": "Back in base",
+                     "near": "Near breakdown"}[tg["kind"]]
+            down_rows.append({**base, **tg, "state": state, "rank": m.get("rank"), "chg": m.get("chg"),
+                              "srank": sh.get("rank"), "confirm": ok, "score": a["dscore"]})
     cons_rows.sort(key=lambda r: (-r["score"], r["off"], r["px"]))
     order = {"Triggered": 0, "Unconfirmed": 1, "Near trigger": 2, "Back in base": 3}
     trig_rows.sort(key=lambda r: (order[r["state"]], -(r["rank"] or 0), r["s"]))
-    return {"consolidation": cons_rows, "trigger": trig_rows}
+    # Topping: rose first, sorted by score, then the largest rise from the low
+    top_rows.sort(key=lambda r: (-r["score"], -r["up"], r["px"]))
+    dorder = {"Breakdown": 0, "Unconfirmed": 1, "Near breakdown": 2, "Back in base": 3}
+    down_rows.sort(key=lambda r: (dorder[r["state"]], r["rank"] if r["rank"] is not None else 100, r["s"]))
+    return {"consolidation": cons_rows, "trigger": trig_rows, "topping": top_rows, "breakdown": down_rows}
 
 
 METHOD = {
     "smas": list(SMAS), "band": BAND, "baseWindow": BASE_WINDOW, "baseMinDays": BASE_MIN_DAYS,
     "freshDays": FRESH_DAYS, "nearPct": NEAR_PCT, "rankMin": RANK_MIN, "shortRankAbove": SHORT_RANK_ABOVE,
+    "down": {"lagging": "rank below 20 at three week ends and below the 200-day average",
+             "topping": "52-week high after the low, all five averages within 5%",
+             "breakdown": "base, then a close below the base low; rank <= 50 and falling, or short rank < 20"},
 }

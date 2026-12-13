@@ -47,6 +47,11 @@ into each site's index.html. Edit here, then run the builder. -->
 #rank .st.Leading{background:var(--sage);border-color:var(--sage);color:var(--bg)}
 #rank .st.Emerging{color:var(--sage);border-color:var(--sage)}
 #rank .st.Fading{color:var(--mute)}
+#rank .st.Lagging{background:var(--mute);border-color:var(--mute);color:var(--bg)}
+#rank .st.Weakening{color:var(--ink);border-color:var(--mute)}
+#rank .st.Recovering{color:var(--mute)}
+[data-dir=up] .down-only,[data-dir=down] .up-only{display:none!important}
+#rank .rk-fno{margin:-4px 0 14px}
 #rank .lv{font:500 11px "IBM Plex Mono",monospace;color:var(--mute);margin-left:6px}
 #rank svg.sp{width:84px;height:24px;display:block}
 #rank .ok{color:var(--sage)}#rank .no{color:var(--mute)}
@@ -69,22 +74,24 @@ into each site's index.html. Edit here, then run the builder. -->
 </style>
 <!--/CSS-->
 <!--SECTION-->
-<section class="pg" id="rank">
+<section class="pg" id="rank" data-dir="up">
 <h1>Asset Ranking</h1>
 <p class="lead">Momentum ranking of the 200 largest Indian and US stocks, 200 world, sector and theme indices, and 50 large crypto assets. Each one’s recent returns are compared with every other in its market and given a relative strength rank from 1 to 99.</p>
 <nav class="ar-views" aria-label="Asset Ranking views"><a href="#rank" aria-current="page">Stock Rank</a><a href="#consolidation">Consolidation</a><a href="#trigger">Smart Trigger</a></nav>
 <div class="rk-bar">
 <div class="seg" role="group" aria-label="Market" id="rk-mkt"><button data-v="india" aria-pressed="true">India 200</button><button data-v="us" aria-pressed="false">US 200</button><button data-v="global" aria-pressed="false">Global 200</button><button data-v="crypto" aria-pressed="false">Crypto 50</button></div>
+<div class="seg" role="group" aria-label="Direction" id="rk-dir"><button data-v="up" aria-pressed="true">Up</button><button data-v="down" aria-pressed="false">Down</button></div>
 <div class="seg" role="group" aria-label="Time frame" id="rk-hz"><button data-v="short" aria-pressed="false">Short term</button><button data-v="medium" aria-pressed="true">Medium term</button></div>
 </div>
+<p class="note rk-fno" id="rk-fno" hidden></p>
 <div class="rk-sum" id="rk-sum"></div>
-<div class="rk-moves"><div class="panel"><h3>New in Leading this week</h3><div class="chips" id="rk-in"></div></div><div class="panel"><h3>Left Leading this week</h3><div class="chips" id="rk-out"></div></div></div>
-<div class="rk-sec panel"><h3><span id="rk-sec-h">Sector</span> strength <span class="note">· average rank, select one to filter</span></h3><div id="rk-secs"></div></div>
+<div class="rk-moves"><div class="panel"><h3><span class="up-only">New in Leading this week</span><span class="down-only">New in Lagging this week</span></h3><div class="chips" id="rk-in"></div></div><div class="panel"><h3><span class="up-only">Left Leading this week</span><span class="down-only">Left Lagging this week</span></h3><div class="chips" id="rk-out"></div></div></div>
+<div class="rk-sec panel"><h3><span id="rk-sec-h">Sector</span> strength <span class="note">· average rank<span class="down-only">, weakest first</span>, select one to filter</span></h3><div id="rk-secs"></div></div>
 <div class="rk-tools">
 <select id="rk-st" aria-label="Status"><option value="">Any status</option><option value="Leading">Leading</option><option value="Emerging">Emerging</option><option value="Fading">Fading</option><option value="lv">Long View setups</option></select>
 <select id="rk-sector" aria-label="Sector"><option value="">All sectors</option></select>
 <input type="search" id="rk-q" placeholder="Search symbol or name" aria-label="Search symbol or name">
-<label><input type="checkbox" id="rk-200"> Above 200-day average</label>
+<label><input type="checkbox" id="rk-200"> <span class="up-only">Above</span><span class="down-only">Below</span>&nbsp;200-day average</label>
 </div>
 <div class="rk-wrap"><table><thead><tr>
 <th class="num">#</th><th data-k="s"><button id="rk-th-s">Stock</button></th><th data-k="sec"><button id="rk-th-sec">Sector</button></th><th data-k="rank" aria-sort="descending"><button>RS Rank</button></th><th data-k="chg" class="num"><button>Week</button></th><th>8 weeks</th><th data-k="st"><button>Status</button></th><th data-k="above200"><button>200-day</button></th><th>Chart</th>
@@ -96,8 +103,10 @@ into each site's index.html. Edit here, then run the builder. -->
 <li>For each stock we take its return over four look-back periods: 2, 5, 10 and 15 sessions for short term, or about 3, 6, 9 and 12 months for medium term.</li>
 <li>The four returns are blended 40 / 20 / 20 / 20, so the most recent period counts most.</li>
 <li>The blend is compared with every other stock in the same market and turned into a percentile rank from 1 (weakest) to 99 (strongest).</li>
-<li><b>Leading</b>: rank above 80 now and at each of the last two week ends. <b>Emerging</b>: above 80 now, for less than three weeks. <b>Fading</b>: was above 80 last week, not now.</li>
-<li><b>Long View</b>: the stock’s 52-week low came after its 52-week high, and the price is within 5% of its 5, 20, 50, 100 and 200-day averages: a quiet base after a fall.</li>
+<li class="up-only"><b>Leading</b>: rank above 80 now and at each of the last two week ends. <b>Emerging</b>: above 80 now, for less than three weeks. <b>Fading</b>: was above 80 last week, not now.</li>
+<li class="down-only"><b>Lagging</b>: rank below 20 now and at each of the last two week ends, and the price is below its 200-day average. <b>Weakening</b>: below 20 now, for less than three weeks or while still above the 200-day average. <b>Recovering</b>: was below 20 last week, not now. The list starts with the weakest rank.</li>
+<li class="down-only">In India 200, the Down side lists only stocks that have futures and options on the NSE.</li>
+<li class="up-only"><b>Long View</b>: the stock’s 52-week low came after its 52-week high, and the price is within 5% of its 5, 20, 50, 100 and 200-day averages: a quiet base after a fall.</li>
 </ol>
 <p class="note">Rebuilt after every close from end-of-day prices, which can be late or wrong. India 200 is the Nifty 200; US 200 is the 200 largest S&amp;P 500 companies by market value. Global 200 is a hand-picked list of country benchmarks and sector, industry and theme indices; where Yahoo Finance has no index, an ETF that tracks it stands in. Each is measured in its own currency (the “Country ETFs in USD” group shows the main markets in US dollars). Crypto 50 is a hand-picked list of 50 large crypto assets by market value, without stablecoins, priced in US dollars on weekday closes (crypto trades every day; weekends are left out so look-backs match the other markets). The rank describes past price movement only. It is not a recommendation to buy or sell, not research advice and not a forecast. Read the <a href="#risk">risk disclosure</a>.</p>
 </div>
@@ -108,7 +117,7 @@ into each site's index.html. Edit here, then run the builder. -->
 (function(){
 var SRC="data/stock-rank.json";
 var sec=document.getElementById("rank");if(!sec)return;
-var D=null,S={m:"india",h:"medium",k:"rank",dir:-1,st:"",sector:"",q:"",a200:false,all:false},LIMIT=50;
+var D=null,S={m:"india",h:"medium",d:"up",k:"rank",dir:-1,st:"",sector:"",q:"",a200:false,all:false},LIMIT=50;
 var $=function(id){return document.getElementById(id)};
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function disp(s){return String(s).replace(/^\^/,"").replace(/\d*-USD$/,"")}
@@ -119,36 +128,50 @@ function spark(h){var v=h.slice().reverse(),w=84,ht=24,n=v.length,p=[];
  return '<svg class="sp" viewBox="0 0 '+w+' '+ht+'" aria-label="Rank over the last '+n+' weeks: '+v.map(function(x){return x==null?"none":x}).join(", ")+'"><line x1="0" x2="'+w+'" y1="'+y80+'" y2="'+y80+'" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="2 3"/><polyline fill="none" stroke="var(--sage)" stroke-width="1.6" points="'+p.join(" ")+'"/></svg>'}
 function cur(){return D&&D.markets[S.m]?D.markets[S.m].horizons[S.h]:null}
 function tvUrl(r){return "https://www.tradingview.com/chart/?symbol="+encodeURIComponent(r.tv)}
+function dn(){return S.d==="down"}
+function stOf(x){return dn()?x.dstatus:x.status}
+function fnoOnly(){return dn()&&S.m==="india"}
+function pool(){var H=cur();if(!H)return[];return fnoOnly()?H.rows.filter(function(x){return x.fno!==false}):H.rows}
 function rows(){var H=cur();if(!H)return[];var q=S.q.trim().toLowerCase();
- var r=H.rows.filter(function(x){
-  if(S.st==="lv"){if(!x.longView)return false}else if(S.st&&x.status!==S.st)return false;
-  if(S.sector&&x.sec!==S.sector)return false;if(S.a200&&!x.above200)return false;
+ var r=pool().filter(function(x){
+  if(S.st==="lv"){if(!x.longView)return false}else if(S.st&&stOf(x)!==S.st)return false;
+  if(S.sector&&x.sec!==S.sector)return false;if(S.a200&&(dn()?x.above200!==false:!x.above200))return false;
   if(q&&x.s.toLowerCase().indexOf(q)<0&&x.n.toLowerCase().indexOf(q)<0)return false;return true});
- var ord={Leading:3,Emerging:2,Fading:1,"":0};
- r.sort(function(a,b){var k=S.k,x=k==="st"?ord[a.status]:a[k],y=k==="st"?ord[b.status]:b[k];
+ var ord=dn()?{Lagging:3,Weakening:2,Recovering:1,"":0}:{Leading:3,Emerging:2,Fading:1,"":0};
+ r.sort(function(a,b){var k=S.k,x=k==="st"?ord[stOf(a)]:a[k],y=k==="st"?ord[stOf(b)]:b[k];
   if(x==null)x=-1e9;if(y==null)y=-1e9;if(typeof x==="boolean"){x=+x;y=+y}
-  var c=typeof x==="string"?x.localeCompare(y):x-y;return c*S.dir||(b.rank-a.rank)});
+  var c=typeof x==="string"?x.localeCompare(y):x-y;return c*S.dir||(dn()?a.rank-b.rank:b.rank-a.rank)});
  return r}
+function wk(x){return dn()?x.dweeks:x.weeks}
 function drawTable(){var r=rows(),body=$("rk-body"),show=S.all?r:r.slice(0,LIMIT);
  if(!r.length){body.innerHTML='<tr><td colspan="9" class="rk-empty">Nothing matches these filters.</td></tr>';$("rk-more").hidden=true;return}
  body.innerHTML=show.map(function(x,i){var c=x.chg==null?"–":(x.chg>0?'<span class="up">▲ '+x.chg+'</span>':x.chg<0?'<span class="dn">▼ '+(-x.chg)+'</span>':"0");
-  return '<tr><td class="num c-pos">'+(i+1)+'</td><td class="c-stk"><span class="sym">'+esc(disp(x.s))+'</span>'+(x.longView?'<span class="lv" title="Long View setup">LV</span>':'')+'<span class="nm">'+esc(x.n)+'</span></td><td class="c-sec">'+esc(x.sec)+'</td><td class="c-rank"><span class="rb"><b>'+x.rank+'</b><i style="--w:'+x.rank+'%"></i></span></td><td class="num c-chg">'+c+'</td><td class="c-sp">'+spark(x.hist)+'</td><td class="c-st">'+(x.status?'<span class="st '+x.status+'">'+x.status+(x.weeks>=3?' · '+x.weeks+(x.weeks>=x.hist.length?'w+':'w'):'')+'</span>':'')+'</td><td class="c-200">'+(x.above200==null?'–':x.above200?'<span class="ok">Above</span>':'<span class="no">Below</span>')+'</td><td class="c-tv"><a href="'+tvUrl(x)+'" target="_blank" rel="noopener" aria-label="Chart of '+esc(x.s)+' on TradingView">Chart ↗</a></td></tr>'}).join("");
+  return '<tr><td class="num c-pos">'+(i+1)+'</td><td class="c-stk"><span class="sym">'+esc(disp(x.s))+'</span>'+(x.longView&&!dn()?'<span class="lv" title="Long View setup">LV</span>':'')+'<span class="nm">'+esc(x.n)+'</span></td><td class="c-sec">'+esc(x.sec)+'</td><td class="c-rank"><span class="rb"><b>'+x.rank+'</b><i style="--w:'+x.rank+'%"></i></span></td><td class="num c-chg">'+c+'</td><td class="c-sp">'+spark(x.hist)+'</td><td class="c-st">'+(stOf(x)?'<span class="st '+stOf(x)+'">'+stOf(x)+(wk(x)>=3?' · '+wk(x)+(wk(x)>=x.hist.length?'w+':'w'):'')+'</span>':'')+'</td><td class="c-200">'+(x.above200==null?'–':x.above200?'<span class="ok">Above</span>':'<span class="no">Below</span>')+'</td><td class="c-tv"><a href="'+tvUrl(x)+'" target="_blank" rel="noopener" aria-label="Chart of '+esc(x.s)+' on TradingView">Chart ↗</a></td></tr>'}).join("");
  var more=$("rk-more");more.hidden=r.length<=LIMIT;more.textContent=S.all?"Show top "+LIMIT:"Show all "+r.length}
 var WORDS={global:["Index","Group","indices","All groups","Search symbol or index"],crypto:["Asset","Category","assets","All categories","Search symbol or coin"]},WD=["Stock","Sector","stocks","All sectors","Search symbol or name"];
 function drawSide(){var M=D.markets[S.m],H=cur();if(!H)return;var W=WORDS[S.m]||WD;
  $("rk-sec-h").textContent=W[1];$("rk-th-sec").textContent=W[1];$("rk-th-s").textContent=W[0];$("rk-q").placeholder=W[4];
- var lead=H.rows.filter(function(x){return x.status==="Leading"}).length,emer=H.rows.filter(function(x){return x.status==="Emerging"}).length,lv=H.rows.filter(function(x){return x.longView}).length;
- $("rk-sum").innerHTML='<div><b>'+H.rows.length+'</b><span>'+W[2]+' ranked</span></div><div><b>'+lead+'</b><span>Leading</span></div><div><b>'+emer+'</b><span>Emerging</span></div><div><b>'+lv+'</b><span>Long View setups</span></div>';
- function chips(a){return a.length?a.map(function(s){return '<button class="chip" data-s="'+esc(s)+'">'+esc(disp(s))+'</button>'}).join(""):'<span class="none">None this week</span>'}
- $("rk-in").innerHTML=chips(H.entered);$("rk-out").innerHTML=chips(H.exited);
- $("rk-secs").innerHTML=H.sectors.map(function(s){return '<button class="sec-row" data-sec="'+esc(s.sec)+'" title="'+s.count+' '+W[2]+', '+s.leading+' Leading"><span>'+esc(s.sec)+'</span><span class="t"><i style="width:'+s.avg+'%"></i></span><em>'+Math.round(s.avg)+'</em></button>'}).join("");
+ var P=pool(),cnt=function(f){return P.filter(f).length},tiles=dn()?[[P.length,W[2]+(fnoOnly()?" with F&amp;O":" ranked")],[cnt(function(x){return x.dstatus==="Lagging"}),"Lagging"],[cnt(function(x){return x.dstatus==="Weakening"}),"Weakening"],[cnt(function(x){return x.above200===false}),"below the 200-day average"]]
+  :[[P.length,W[2]+" ranked"],[cnt(function(x){return x.status==="Leading"}),"Leading"],[cnt(function(x){return x.status==="Emerging"}),"Emerging"],[cnt(function(x){return x.longView}),"Long View setups"]];
+ $("rk-sum").innerHTML=tiles.map(function(t){return '<div><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join("");
+ var fn=$("rk-fno");fn.hidden=!fnoOnly();if(fnoOnly())fn.textContent="Down side in India: only the "+P.length+" of "+H.rows.length+" stocks that have futures and options on the NSE.";
+ var keepS={};P.forEach(function(x){keepS[x.s]=1});
+ function chips(a){a=(a||[]).filter(function(s){return keepS[s]});return a.length?a.map(function(s){return '<button class="chip" data-s="'+esc(s)+'">'+esc(disp(s))+'</button>'}).join(""):'<span class="none">None this week</span>'}
+ $("rk-in").innerHTML=chips(dn()?H.dentered:H.entered);$("rk-out").innerHTML=chips(dn()?H.dexited:H.exited);
+ $("rk-secs").innerHTML=(dn()?H.sectors.slice().reverse():H.sectors).map(function(s){return '<button class="sec-row" data-sec="'+esc(s.sec)+'" title="'+s.count+' '+W[2]+(dn()?'':', '+s.leading+' Leading')+'"><span>'+esc(s.sec)+'</span><span class="t"><i style="width:'+s.avg+'%"></i></span><em>'+Math.round(s.avg)+'</em></button>'}).join("");
  var sel=$("rk-sector"),keep=S.sector;sel.innerHTML='<option value="">'+W[3]+'</option>'+H.sectors.slice().sort(function(a,b){return a.sec.localeCompare(b.sec)}).map(function(s){return '<option>'+esc(s.sec)+'</option>'}).join("");
  if(H.sectors.some(function(s){return s.sec===keep}))sel.value=keep;else S.sector="";
+ var st=$("rk-st"),o=dn()?[["Lagging","Lagging"],["Weakening","Weakening"],["Recovering","Recovering"]]:[["Leading","Leading"],["Emerging","Emerging"],["Fading","Fading"],["lv","Long View setups"]];
+ if(!o.some(function(x){return x[0]===S.st}))S.st="";st.innerHTML='<option value="">Any status</option>'+o.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join("");st.value=S.st;
  var L=H.lookbacks;$("rk-asof").textContent="Prices to "+fmtDate(M.asOf)+" · "+M.index+" · look-backs "+(S.h==="short"?L.join(", ")+" sessions":"3, 6, 9 and 12 months")+" · updated "+new Date(D.generated).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}
 function draw(){if(!D)return;drawSide();drawTable()}
 function seg(id,key){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S[key]=b.getAttribute("data-v");S.all=false;if(key==="m")try{sessionStorage.setItem("sr_mkt",S.m)}catch(_){}
  [].forEach.call(this.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});draw()})}
 seg("rk-mkt","m");seg("rk-hz","h");
+function setDir(d){S.d=d;S.all=false;S.st="";S.k="rank";S.dir=d==="down"?1:-1;sec.setAttribute("data-dir",d);
+ [].forEach.call($("rk-dir").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x.getAttribute("data-v")===d)});
+ [].forEach.call(sec.querySelectorAll("thead th"),function(x){x.removeAttribute("aria-sort")});sec.querySelector('th[data-k="rank"]').setAttribute("aria-sort",S.dir>0?"ascending":"descending")}
+$("rk-dir").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;setDir(b.getAttribute("data-v"));try{sessionStorage.setItem("sr_dir",S.d)}catch(_){}draw()});
 $("rk-st").onchange=function(){S.st=this.value;S.all=false;drawTable()};
 $("rk-sector").onchange=function(){S.sector=this.value;S.all=false;drawTable()};
 $("rk-q").oninput=function(){S.q=this.value;drawTable()};
@@ -162,7 +185,8 @@ sec.querySelector("thead").addEventListener("click",function(e){var th=e.target.
 var loading=false;function load(){if(D||loading)return;loading=true;$("rk-body").innerHTML='<tr><td colspan="9" class="rk-empty">Loading the latest ranking…</td></tr>';
  fetch(SRC,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;draw()})
  .catch(function(){loading=false;$("rk-body").innerHTML='<tr><td colspan="9" class="rk-empty">The ranking could not be loaded. Please try again later.</td></tr>'})}
-function sync(){var m;try{m=sessionStorage.getItem("sr_mkt")}catch(_){}
+function sync(){var m,d;try{m=sessionStorage.getItem("sr_mkt");d=sessionStorage.getItem("sr_dir")}catch(_){}
+ if((d==="up"||d==="down")&&d!==S.d){setDir(d);draw()}
  if(!m||m===S.m||!$("rk-mkt").querySelector('[data-v="'+m+'"]'))return;S.m=m;S.all=false;
  [].forEach.call($("rk-mkt").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x.getAttribute("data-v")===m)});draw()}
 function maybe(){if(location.hash==="#rank"){sync();load()}}addEventListener("hashchange",maybe);maybe();
