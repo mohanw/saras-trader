@@ -105,6 +105,10 @@ def main():
     if START.format(part="setups-section") not in html:
         for old, new in setups_menu:
             html = once(html, old, new)
+    # one menu item, Asset Ranking, for the three views (13 Dec 2026)
+    html = html.replace(RANK + NEW_LINKS, '<a href="#rank">Asset Ranking</a>')
+    for lab in ("Stock Rank", "Consolidation", "Smart Trigger"):
+        html = html.replace(f'"Saras-Trader · {lab}"', '"Saras-Trader · Asset Ranking"')
     sec_anchor = ANCHOR[a.site]
 
     html = put(html, "css", css, "</head>")

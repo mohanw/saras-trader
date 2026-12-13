@@ -70,8 +70,9 @@ into each site's index.html. Edit here, then run the builder. -->
 <!--/CSS-->
 <!--SECTION-->
 <section class="pg" id="rank">
-<h1>Stock Rank</h1>
+<h1>Asset Ranking</h1>
 <p class="lead">Momentum ranking of the 200 largest Indian and US stocks, 200 world, sector and theme indices, and 50 large crypto assets. Each one’s recent returns are compared with every other in its market and given a relative strength rank from 1 to 99.</p>
+<nav class="ar-views" aria-label="Asset Ranking views"><a href="#rank" aria-current="page">Stock Rank</a><a href="#consolidation">Consolidation</a><a href="#trigger">Smart Trigger</a></nav>
 <div class="rk-bar">
 <div class="seg" role="group" aria-label="Market" id="rk-mkt"><button data-v="india" aria-pressed="true">India 200</button><button data-v="us" aria-pressed="false">US 200</button><button data-v="global" aria-pressed="false">Global 200</button><button data-v="crypto" aria-pressed="false">Crypto 50</button></div>
 <div class="seg" role="group" aria-label="Time frame" id="rk-hz"><button data-v="short" aria-pressed="false">Short term</button><button data-v="medium" aria-pressed="true">Medium term</button></div>
@@ -145,7 +146,7 @@ function drawSide(){var M=D.markets[S.m],H=cur();if(!H)return;var W=WORDS[S.m]||
  if(H.sectors.some(function(s){return s.sec===keep}))sel.value=keep;else S.sector="";
  var L=H.lookbacks;$("rk-asof").textContent="Prices to "+fmtDate(M.asOf)+" · "+M.index+" · look-backs "+(S.h==="short"?L.join(", ")+" sessions":"3, 6, 9 and 12 months")+" · updated "+new Date(D.generated).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}
 function draw(){if(!D)return;drawSide();drawTable()}
-function seg(id,key){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S[key]=b.getAttribute("data-v");S.all=false;
+function seg(id,key){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S[key]=b.getAttribute("data-v");S.all=false;if(key==="m")try{sessionStorage.setItem("sr_mkt",S.m)}catch(_){}
  [].forEach.call(this.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});draw()})}
 seg("rk-mkt","m");seg("rk-hz","h");
 $("rk-st").onchange=function(){S.st=this.value;S.all=false;drawTable()};
@@ -161,7 +162,10 @@ sec.querySelector("thead").addEventListener("click",function(e){var th=e.target.
 var loading=false;function load(){if(D||loading)return;loading=true;$("rk-body").innerHTML='<tr><td colspan="9" class="rk-empty">Loading the latest ranking…</td></tr>';
  fetch(SRC,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;draw()})
  .catch(function(){loading=false;$("rk-body").innerHTML='<tr><td colspan="9" class="rk-empty">The ranking could not be loaded. Please try again later.</td></tr>'})}
-function maybe(){if(location.hash==="#rank")load()}addEventListener("hashchange",maybe);maybe();
+function sync(){var m;try{m=sessionStorage.getItem("sr_mkt")}catch(_){}
+ if(!m||m===S.m||!$("rk-mkt").querySelector('[data-v="'+m+'"]'))return;S.m=m;S.all=false;
+ [].forEach.call($("rk-mkt").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x.getAttribute("data-v")===m)});draw()}
+function maybe(){if(location.hash==="#rank"){sync();load()}}addEventListener("hashchange",maybe);maybe();
 })();
 </script>
 <!--/SCRIPT-->
