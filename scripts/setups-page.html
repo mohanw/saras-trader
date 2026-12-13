@@ -1,0 +1,192 @@
+<!-- Consolidation and Smart Trigger pages. Source of the #consolidation and
+#trigger sections on saras-trader.com and saras-global.com:
+scripts/build_rank_page.py copies the parts below into each site's
+index.html, next to Stock Rank. Edit here, then run the builder. -->
+<!--CSS-->
+<style>
+.cx .cx-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 14px}
+.cx .seg{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.cx .seg button{padding:7px 14px;border:0;border-radius:7px;background:transparent;font:500 14px "IBM Plex Sans",sans-serif;color:var(--mute);cursor:pointer}
+.cx .seg button[aria-pressed=true]{background:var(--sage);color:var(--bg)}
+.cx .cx-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 18px}
+.cx .cx-sum button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.cx .cx-sum button[aria-pressed=true]{border-color:var(--sage);box-shadow:inset 0 0 0 1px var(--sage)}
+.cx .cx-sum button:focus-visible{outline:2px solid var(--sage)}
+.cx .cx-sum b{display:block;font:500 26px/1.1 "IBM Plex Mono",monospace;color:var(--ink)}
+.cx .cx-sum span{font-size:13px;color:var(--mute)}
+.cx .cx-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.cx .cx-tools select,.cx .cx-tools input[type=search]{font:14px "IBM Plex Sans",sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-width:0;width:auto;margin:0}
+.cx .cx-tools input[type=search]{flex:1 1 180px;max-width:280px}
+.cx .cx-tools label{font:14px "IBM Plex Sans",sans-serif;letter-spacing:0;text-transform:none;color:var(--mute);display:inline-flex;gap:6px;align-items:center}
+.cx .cx-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.cx table{width:100%;border-collapse:collapse;font-size:14px}
+.cx th{font:500 12px "IBM Plex Mono",monospace;color:var(--mute);text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel)}
+.cx th.num{text-align:right}
+.cx th button{all:unset;cursor:pointer}.cx th button:focus-visible{outline:2px solid var(--sage)}
+.cx th[aria-sort] button::after{content:" ↓"}.cx th[aria-sort=ascending] button::after{content:" ↑"}
+.cx td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cx tr:last-child td{border-bottom:0}
+.cx td.num{font-family:"IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+.cx .sym{font:600 14px "IBM Plex Mono",monospace;white-space:nowrap}
+.cx td.sec{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+.cx .nm{display:block;font-size:12.5px;color:var(--mute);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx .sc{display:flex;align-items:center;gap:8px}
+.cx .sc b{font:600 15px "IBM Plex Mono",monospace;width:12px;text-align:right}
+.cx .pips{display:inline-flex;gap:2px}.cx .pips i{width:9px;height:9px;border-radius:2px;background:var(--soft)}.cx .pips i.on{background:var(--sage)}
+.cx .tag{font:500 11px "IBM Plex Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-left:6px;white-space:nowrap}
+.cx .dt{font:12.5px "IBM Plex Mono",monospace;color:var(--mute);white-space:nowrap}
+.cx svg.cx-avg{width:96px;height:22px;display:block}
+.cx .st{font:500 12px "IBM Plex Sans",sans-serif;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);color:var(--mute)}
+.cx .st.Triggered{background:var(--sage);border-color:var(--sage);color:var(--bg)}
+.cx .st.Unconfirmed,.cx .st.Near{color:var(--sage);border-color:var(--sage)}
+.cx .up{color:var(--sage)}.cx .dn{color:var(--mute)}
+.cx .cx-more{display:block;margin:14px auto 0}.cx .cx-more[hidden]{display:none}
+.cx .cx-empty{padding:28px;text-align:center;color:var(--mute)}
+.cx .how{margin-top:34px}.cx .how ol{margin:0 0 12px;padding-left:20px}.cx .how li{margin:0 0 6px}
+.cx .how dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0 0 12px}.cx .how dt{font-weight:500}.cx .how dd{margin:0}
+@media (max-width:820px){
+.cx .cx-sum{grid-template-columns:1fr 1fr}
+.cx .cx-wrap{border:0;background:none;overflow:visible}
+.cx table,.cx tbody{display:block}.cx thead{display:none}
+.cx tr{display:grid;grid-template-columns:1fr auto;gap:5px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.cx td{border:0;padding:0}.cx td.num{text-align:left}
+.cx td.m-hide{display:none}.cx td.m-r{text-align:right;justify-self:end}
+.cx td[data-l]::before{content:attr(data-l) " ";font:12px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.cx .nm{max-width:55vw}.cx .how dl{grid-template-columns:1fr}.cx .how dd{margin:0 0 6px}
+}
+</style>
+<!--/CSS-->
+<!--SECTION-consolidation-->
+<section class="pg cx" id="consolidation">
+<h1>Consolidation</h1>
+<p class="lead">Stocks that fell from their 52-week high and have since gone quiet: the price sits within 5% of its 5, 20, 50, 100 and 200-day averages. Each one gets a score from 0 to 6, as in the Saras-Trader consolidation study.</p>
+<div class="cx-bar"><div class="seg" role="group" aria-label="Market" data-mkt><button data-v="india" aria-pressed="true">India 200</button><button data-v="us" aria-pressed="false">US 200</button></div></div>
+<div class="cx-sum" id="cn-sum"></div>
+<div class="cx-tools">
+<select id="cn-min" aria-label="Score"><option value="0">Any score</option><option value="4">Score 4 and above</option><option value="5">Score 5 and above</option></select>
+<select id="cn-sector" aria-label="Sector"><option value="">All sectors</option></select>
+<input type="search" id="cn-q" placeholder="Search symbol or name" aria-label="Search symbol or name">
+<label><input type="checkbox" id="cn-boh" checked> Fell first only</label>
+</div>
+<div class="cx-wrap"><table><thead><tr>
+<th class="num">#</th><th data-k="s"><button>Stock</button></th><th data-k="sec"><button>Sector</button></th><th data-k="score" aria-sort="descending"><button>Score</button></th><th data-k="px" class="num"><button>Price</button></th><th data-k="off" class="num"><button>From high</button></th><th title="Dates of the 52-week high and the 52-week low">High → low</th><th data-k="days" class="num"><button>Days quiet</button></th><th title="Each dot is one average (5, 20, 50, 100, 200 days, top to bottom); the line is the price; left means below the price">Averages</th><th data-k="rank" class="num"><button>RS Rank</button></th><th>Chart</th>
+</tr></thead><tbody id="cn-body"></tbody></table></div>
+<button class="btn cx-more" id="cn-more" hidden>Show all</button>
+<p class="note" id="cn-asof"></p>
+<div class="panel how"><h3>How the screen works</h3>
+<ol>
+<li><b>Fell first</b>: the stock’s 52-week low came after its 52-week high, so it has already had a fall.</li>
+<li><b>Quiet</b>: the 5, 20, 50, 100 and 200-day averages all sit within 5% of the price. When short and long averages bunch together like this, the stock has been moving sideways for months.</li>
+<li><b>Score</b>: one point for falling first, plus one point for each of the five averages the price is above, so 0 to 6.</li>
+<li>The list is sorted by score, then by the distance from the 52-week high (the largest fall first), then by price, as in the original study.</li>
+</ol>
+<p>A quiet base is a setup, not a signal: price can leave it in either direction. The <a href="#trigger">Smart Trigger</a> page adds a confirmation step.</p>
+<p class="note">Rebuilt after every close from end-of-day prices, which can be late or wrong. India 200 is the Nifty 200; US 200 is the 200 largest S&amp;P 500 companies by market value. This screen describes past price movement only. It is not a recommendation to buy or sell, not research advice and not a forecast. Read the <a href="#risk">risk disclosure</a>.</p>
+</div>
+</section>
+<!--/SECTION-consolidation-->
+<!--SECTION-trigger-->
+<section class="pg cx" id="trigger">
+<h1>Smart Trigger</h1>
+<p class="lead">The consolidation setup with a confirmation step: the price has to close above the top of its quiet base, and the stock’s relative strength has to be improving.</p>
+<div class="cx-bar"><div class="seg" role="group" aria-label="Market" data-mkt><button data-v="india" aria-pressed="true">India 200</button><button data-v="us" aria-pressed="false">US 200</button></div></div>
+<div class="cx-sum" id="tg-sum"></div>
+<div class="cx-tools">
+<select id="tg-sector" aria-label="Sector"><option value="">All sectors</option></select>
+<input type="search" id="tg-q" placeholder="Search symbol or name" aria-label="Search symbol or name">
+</div>
+<div class="cx-wrap"><table><thead><tr>
+<th data-k="s"><button>Stock</button></th><th data-k="state" aria-sort="ascending"><button>State</button></th><th data-k="date"><button>Breakout</button></th><th data-k="level" class="num"><button>Base top</button></th><th data-k="dist" class="num"><button>Price vs top</button></th><th data-k="baseLow" class="num"><button>Base low</button></th><th data-k="vol" class="num"><button>Volume</button></th><th data-k="rank" class="num"><button>RS Rank</button></th><th data-k="srank" class="num"><button>Short rank</button></th><th>Chart</th>
+</tr></thead><tbody id="tg-body"></tbody></table></div>
+<p class="note" id="tg-asof"></p>
+<div class="panel how"><h3>How the trigger works</h3>
+<ol>
+<li><b>Base</b>: in the 20 sessions before the breakout, the stock passed the <a href="#consolidation">Consolidation</a> test (all five averages within 5% of the price) on at least 10, and its 52-week low came after its 52-week high.</li>
+<li><b>Breakout</b>: a close above the highest price of those 20 sessions (the base top), in the last 5 sessions.</li>
+<li><b>Relative strength</b>: the medium-term <a href="#rank">Stock Rank</a> is 50 or more and higher than last week, or the short-term rank is above 80.</li>
+</ol>
+<dl>
+<dt>Triggered</dt><dd>All three are met and the price is still above the base top.</dd>
+<dt>Unconfirmed</dt><dd>A breakout from a base, but the rank does not confirm it yet.</dd>
+<dt>Near trigger</dt><dd>Still in the base, within 3% of the base top.</dd>
+<dt>Back in base</dt><dd>Broke out in the last 5 sessions, then closed back below the base top.</dd>
+</dl>
+<p>The base low is the lowest price of the base: a close below it means the setup has failed. Volume shows the breakout day’s volume as a multiple of the 50-session average.</p>
+<p class="note">Rebuilt after every close from end-of-day prices, which can be late or wrong. These states describe past price movement only. They are not a recommendation to buy or sell, not research advice and not a forecast. Read the <a href="#risk">risk disclosure</a>.</p>
+</div>
+</section>
+<!--/SECTION-trigger-->
+<!--SCRIPT-->
+<script>
+(function(){
+var SRC="data/setups.json";
+var cn=document.getElementById("consolidation"),tg=document.getElementById("trigger");if(!cn||!tg)return;
+var D=null,M="india",LIMIT=50;
+var C={k:"score",dir:-1,min:0,sector:"",q:"",boh:true,all:false,tile:""},T={k:"state",dir:1,sector:"",q:"",st:""};
+var $=function(id){return document.getElementById(id)};
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fd(iso,y){if(!iso)return"–";var d=new Date(iso+"T12:00:00Z");return d.toLocaleDateString("en-GB",y?{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}:{day:"numeric",month:"short",timeZone:"UTC"})}
+function px(v){return v==null?"–":v>=1000?v.toLocaleString("en-GB",{maximumFractionDigits:0}):v.toFixed(2)}
+function pct(v){return v==null?"–":(v>0?"+":"")+v.toFixed(1)+"%"}
+function tv(r){return '<a href="https://www.tradingview.com/chart/?symbol='+encodeURIComponent(r.tv)+'" target="_blank" rel="noopener" aria-label="Chart of '+esc(r.s)+' on TradingView">Chart ↗</a>'}
+function stock(r,extra){return '<span class="sym">'+esc(r.s)+'</span>'+(extra||"")+'<span class="nm">'+esc(r.n)+'</span>'}
+function mk(){return D&&D.markets[M]}
+function band(r){var w=96,h=22,mid=w/2,s=(w/2-6)/5,names=[5,20,50,100,200];
+ var t='<line x1="'+mid+'" x2="'+mid+'" y1="2" y2="'+(h-2)+'" stroke="currentColor" stroke-opacity=".5"/><line x1="6" x2="'+(w-6)+'" y1="'+h/2+'" y2="'+h/2+'" stroke="currentColor" stroke-opacity=".15"/>';
+ var lab=[];r.sma.forEach(function(a,i){if(a==null)return;var d=(a/r.px-1)*100;lab.push(names[i]+"-day "+pct(d));
+  t+='<circle cx="'+(mid+Math.max(-5,Math.min(5,d))*s).toFixed(1)+'" cy="'+(4+i*3.5).toFixed(1)+'" r="2.6" fill="var(--sage)"/>'});
+ return '<svg class="cx-avg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Averages against price: '+lab.join(", ")+'"><title>'+lab.join(" · ")+'</title>'+t+'</svg>'}
+function sortBy(a,S,key){a.sort(function(x,y){var k=S.k,p=key?key(x):x[k],q=key?key(y):y[k];
+ if(p==null)p=S.dir>0?1e12:-1e12;if(q==null)q=S.dir>0?1e12:-1e12;var c=typeof p==="string"?p.localeCompare(q):p-q;return c*S.dir});return a}
+function sectors(sel,rows,S){var keep=S.sector,l={};rows.forEach(function(r){l[r.sec]=1});var k=Object.keys(l).sort();
+ sel.innerHTML='<option value="">All sectors</option>'+k.map(function(s){return '<option>'+esc(s)+'</option>'}).join("");if(l[keep])sel.value=keep;else S.sector=""}
+function match(r,S){var q=S.q.trim().toLowerCase();if(S.sector&&r.sec!==S.sector)return false;
+ return!q||r.s.toLowerCase().indexOf(q)>=0||r.n.toLowerCase().indexOf(q)>=0}
+function asof(id,m,txt){$(id).textContent="Prices to "+fd(m.asOf,1)+" · "+m.index+" · "+txt+" · updated "+new Date(D.generated).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}
+/* Consolidation */
+function cnRows(){var m=mk();return m?m.consolidation.filter(function(r){
+ if(C.boh&&!r.boh)return false;if(r.score<C.min)return false;return match(r,C)}):[]}
+function cnDraw(){var m=mk();if(!m)return;var all=m.consolidation,boh=all.filter(function(r){return r.boh});
+ var t=[["",boh.length,"fell first and quiet"],["4",boh.filter(function(r){return r.score>=4}).length,"score 4 and above"],["5",boh.filter(function(r){return r.score>=5}).length,"score 5 or 6"],["all",all.length,"quiet, any history"]];
+ $("cn-sum").innerHTML=t.map(function(x){return '<button data-t="'+x[0]+'" aria-pressed="'+(C.tile===x[0])+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'}).join("");
+ sectors($("cn-sector"),all,C);asof("cn-asof",m,"stocks ranked "+m.count);cnTable()}
+function cnTable(){var r=sortBy(cnRows(),C),body=$("cn-body"),show=C.all?r:r.slice(0,LIMIT),more=$("cn-more");
+ if(!r.length){body.innerHTML='<tr><td colspan="11" class="cx-empty">No stocks match these filters.</td></tr>';more.hidden=true;return}
+ body.innerHTML=show.map(function(x,i){var pips="";for(var j=0;j<6;j++)pips+='<i class="'+(j<x.score?"on":"")+'"></i>';
+  return '<tr><td class="num m-hide">'+(i+1)+'</td><td>'+stock(x,x.boh?'':'<span class="tag" title="The 52-week low came before the high">not fell first</span>')+'</td><td class="m-hide sec" title="'+esc(x.sec)+'">'+esc(x.sec)+'</td><td class="m-r"><span class="sc" aria-label="Score '+x.score+' of 6"><b>'+x.score+'</b><span class="pips">'+pips+'</span></span></td><td class="num" data-l="Price">'+px(x.px)+'</td><td class="num m-r" data-l="From high">'+pct(x.off)+'</td><td class="m-hide"><span class="dt">'+fd(x.hiD)+' → '+fd(x.loD)+'</span></td><td class="num" data-l="Days quiet">'+x.days+'</td><td class="m-r">'+band(x)+'</td><td class="num" data-l="RS Rank">'+(x.rank==null?"–":x.rank)+'</td><td class="m-r">'+tv(x)+'</td></tr>'}).join("");
+ more.hidden=r.length<=LIMIT;more.textContent=C.all?"Show top "+LIMIT:"Show all "+r.length}
+/* Smart Trigger */
+var ORD={"Triggered":0,"Unconfirmed":1,"Near trigger":2,"Back in base":3};
+function tgRows(){var m=mk();return m?m.trigger.filter(function(r){if(T.st&&r.state!==T.st)return false;return match(r,T)}):[]}
+function tgDraw(){var m=mk();if(!m)return;var a=m.trigger;
+ $("tg-sum").innerHTML=Object.keys(ORD).map(function(s){return '<button data-t="'+s+'" aria-pressed="'+(T.st===s)+'"><b>'+a.filter(function(r){return r.state===s}).length+'</b><span>'+s+'</span></button>'}).join("");
+ sectors($("tg-sector"),a,T);asof("tg-asof",m,"base of 20 sessions, breakouts in the last 5");tgTable()}
+function tgTable(){var r=sortBy(tgRows(),T,T.k==="state"?function(x){return ORD[x.state]*1000-(x.rank||0)}:null),body=$("tg-body");
+ if(!r.length){body.innerHTML='<tr><td colspan="10" class="cx-empty">'+(T.st||T.q||T.sector?"No stocks match these filters.":"No stock is at or near a trigger today.")+'</td></tr>';return}
+ body.innerHTML=r.map(function(x){var cls=x.state.split(" ")[0],c=x.chg==null?"":x.chg>0?' <span class="up">▲'+x.chg+'</span>':x.chg<0?' <span class="dn">▼'+(-x.chg)+'</span>':"";
+  return '<tr><td>'+stock(x)+'</td><td class="m-r"><span class="st '+cls+'">'+esc(x.state)+'</span></td><td data-l="Breakout"><span class="dt">'+(x.date?fd(x.date):"–")+'</span></td><td class="num m-r" data-l="Base top">'+px(x.level)+'</td><td class="num" data-l="Price vs top">'+pct(x.dist)+'</td><td class="num m-r" data-l="Base low">'+px(x.baseLow)+'</td><td class="num" data-l="Volume">'+(x.vol==null?"–":x.vol.toFixed(1)+"×")+'</td><td class="num m-r" data-l="RS Rank">'+(x.rank==null?"–":x.rank)+c+'</td><td class="num" data-l="Short rank">'+(x.srank==null?"–":x.srank)+'</td><td class="m-r">'+tv(x)+'</td></tr>'}).join("")}
+function draw(){if(!D)return;cnDraw();tgDraw()}
+[].forEach.call(document.querySelectorAll(".cx [data-mkt]"),function(g){g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;M=b.getAttribute("data-v");C.all=false;
+ [].forEach.call(document.querySelectorAll(".cx [data-mkt] button"),function(x){x.setAttribute("aria-pressed",x.getAttribute("data-v")===M)});draw()})});
+function heads(sec,S,fn){sec.querySelector("thead").addEventListener("click",function(e){var th=e.target.closest("th[data-k]");if(!th)return;var k=th.getAttribute("data-k");
+ if(S.k===k)S.dir=-S.dir;else{S.k=k;S.dir=(k==="s"||k==="sec"||k==="state"||k==="off"||k==="dist")?1:-1}
+ [].forEach.call(this.querySelectorAll("th"),function(x){x.removeAttribute("aria-sort")});th.setAttribute("aria-sort",S.dir>0?"ascending":"descending");fn()})}
+heads(cn,C,cnTable);heads(tg,T,tgTable);
+$("cn-min").onchange=function(){C.min=+this.value;C.all=false;C.tile="";cnDraw()};
+$("cn-sector").onchange=function(){C.sector=this.value;C.all=false;cnTable()};
+$("cn-q").oninput=function(){C.q=this.value;cnTable()};
+$("cn-boh").onchange=function(){C.boh=this.checked;C.tile="";cnDraw()};
+$("cn-more").onclick=function(){C.all=!C.all;cnTable()};
+$("cn-sum").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=b.getAttribute("data-t");
+ C.tile=C.tile===t?"":t;C.boh=C.tile!=="all";C.min=C.tile==="4"?4:C.tile==="5"?5:0;$("cn-boh").checked=C.boh;$("cn-min").value=String(C.min);C.all=false;cnDraw()});
+$("tg-sector").onchange=function(){T.sector=this.value;tgTable()};
+$("tg-q").oninput=function(){T.q=this.value;tgTable()};
+$("tg-sum").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=b.getAttribute("data-t");T.st=T.st===t?"":t;tgDraw()});
+var loading=false;function load(){if(D||loading)return;loading=true;
+ ["cn-body","tg-body"].forEach(function(id){$(id).innerHTML='<tr><td colspan="11" class="cx-empty">Loading the latest screen…</td></tr>'});
+ fetch(SRC,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;draw()})
+ .catch(function(){loading=false;["cn-body","tg-body"].forEach(function(id){$(id).innerHTML='<tr><td colspan="11" class="cx-empty">The screen could not be loaded. Please try again later.</td></tr>'})})}
+function maybe(){if(location.hash==="#consolidation"||location.hash==="#trigger")load()}addEventListener("hashchange",maybe);maybe();
+})();
+</script>
+<!--/SCRIPT-->
