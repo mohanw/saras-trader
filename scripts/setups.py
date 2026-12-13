@@ -129,8 +129,9 @@ def rank_confirms(m_rank, m_chg, s_rank) -> bool:
     return m_rank is not None and m_rank >= RANK_MIN and m_chg is not None and m_chg > 0
 
 
-def build_setups(universe: pd.DataFrame, bars: dict[str, pd.DataFrame], ranked: dict, tv_prefix: str) -> dict:
-    """`ranked` is the market's Stock Rank result (build_market output)."""
+def build_setups(universe: pd.DataFrame, bars: dict[str, pd.DataFrame], ranked: dict, tv) -> dict:
+    """`ranked` is the market's Stock Rank result (build_market output);
+    `tv` is a TradingView prefix, or a function (symbol, info) -> symbol."""
     info = universe.set_index("symbol")
     med = {r["s"]: r for r in ranked["horizons"]["medium"]["rows"]}
     sho = {r["s"]: r for r in ranked["horizons"]["short"]["rows"]}
@@ -142,7 +143,7 @@ def build_setups(universe: pd.DataFrame, bars: dict[str, pd.DataFrame], ranked: 
         if a is None:
             continue
         base = {"s": s, "n": str(info.at[s, "name"]), "sec": str(info.at[s, "sector"]),
-                "tv": tv_prefix + s.replace("-", "."), "px": a["px"], "off": a["off"]}
+                "tv": tv(s, info) if callable(tv) else tv + s.replace("-", "."), "px": a["px"], "off": a["off"]}
         m, sh = med.get(s, {}), sho.get(s, {})
         if a["cons"]:
             cons_rows.append({**base, "sma": a["sma"], "hi": a["hi"], "hiD": a["hiD"], "lo": a["lo"],

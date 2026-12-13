@@ -65,7 +65,26 @@ MARKETS = {
         "yahoo_suffix": "",
         "tv_prefix": "",
     },
+    "global": {
+        "name": "Global 200",
+        "index": "Hand-picked world, sector and theme indices (ETFs where Yahoo has no index)",
+        "universe": DATA / "universe-global.csv",
+        "yahoo_suffix": "",
+        "tv_prefix": "",
+        # markets keep different holidays: carry a close over a few
+        # missing sessions so returns compare the same dates
+        "ffill": 5,
+        # the list is chosen by hand, never downloaded
+        "curated": True,
+    },
 }
+
+
+def tv_symbol(cfg: dict, info: pd.DataFrame, s: str) -> str:
+    """TradingView symbol: the universe file's `tv` column when it has one."""
+    if "tv" in info.columns and isinstance(info.at[s, "tv"], str) and info.at[s, "tv"]:
+        return info.at[s, "tv"]
+    return cfg["tv_prefix"] + s.replace("-", ".")
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; saras-trader-stock-rank/1.0)"}
 
@@ -176,6 +195,8 @@ def build_market(key: str, universe: pd.DataFrame, bars: dict[str, pd.DataFrame]
     cfg = MARKETS[key]
     close = pd.DataFrame({s: b["Close"] for s, b in bars.items()}).sort_index()
     close = close.dropna(how="all")
+    if cfg.get("ffill"):
+        close = close.ffill(limit=cfg["ffill"])
     # a stock missing the latest session would get a stale rank: drop it
     fresh = close.iloc[-1].notna()
     close = close.loc[:, fresh]
@@ -213,7 +234,7 @@ def build_market(key: str, universe: pd.DataFrame, bars: dict[str, pd.DataFrame]
                 "hist": hist,
                 "status": status,
                 "weeks": weeks,
-                "tv": cfg["tv_prefix"] + s.replace("-", "."),
+                "tv": tv_symbol(cfg, info, s),
                 **extras[s],
             })
         rows.sort(key=lambda r: (-r["rank"], r["s"]))
@@ -328,7 +349,7 @@ def download_bars(symbols: list[str], suffix: str) -> dict[str, pd.DataFrame]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh-universe", action="store_true")
-    ap.add_argument("--markets", default="india,us")
+    ap.add_argument("--markets", default="india,us,global")
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--setups-out", default=str(SETUPS_OUT))
     args = ap.parse_args(argv)
@@ -343,7 +364,7 @@ def main(argv=None) -> int:
     for key in args.markets.split(","):
         cfg = MARKETS[key]
         path = cfg["universe"]
-        if args.refresh_universe or not path.exists():
+        if not cfg.get("curated") and (args.refresh_universe or not path.exists()):
             uni = refresh_universe_india() if key == "india" else refresh_universe_us()
             uni.to_csv(path, index=False)
         uni = pd.read_csv(path)
@@ -353,7 +374,7 @@ def main(argv=None) -> int:
         result["markets"][key] = build_market(key, uni, bars)
         m = result["markets"][key]
         print(f"{key}: {m['count']} stocks as of {m['asOf']}")
-        found = setups.build_setups(uni, bars, m, cfg["tv_prefix"])
+        found = setups.build_setups(uni, bars, m, lambda s, info: tv_symbol(cfg, info, s))
         screens["markets"][key] = {"name": m["name"], "index": m["index"], "asOf": m["asOf"],
                                    "count": m["count"], **found}
         print(f"{key}: {len(found['consolidation'])} consolidating, {len(found['trigger'])} on Smart Trigger")
