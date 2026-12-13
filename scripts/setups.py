@@ -1,0 +1,167 @@
+"""Saras-Trader Consolidation and Smart Trigger screens.
+
+Consolidation follows Mohan's "SP500 Consolidated Breakout Strategy" sheet
+as it is:
+
+* BOH: the 52-week low came after the 52-week high (the stock fell first)
+* consolidating: the 5, 20, 50, 100 and 200-day averages all sit within 5%
+  of the price (sheet: price*0.95 < average < price*1.05)
+* DMA score: how many of those five averages are below the price (0..5)
+* score = BOH (0 or 1) + DMA score, so 0..6; the sheet lists consolidating
+  stocks sorted by score, then by distance from the 52-week high (largest
+  fall first), then by price
+
+Smart Trigger adds the confirmation the sheet does not have (review of
+13 Dec 2026):
+
+* base: at least BASE_MIN_DAYS of the BASE_WINDOW sessions before the
+  breakout day passed the consolidation test, and the stock fell first
+* breakout: a close above the highest high of that base window, within the
+  last FRESH_DAYS sessions, and the price is still above that level
+* rank: the Stock Rank confirms (medium-term rank at least 50 and up on the
+  week, or short-term rank above 80)
+
+Run through stock_rank.py, which already has every stock's prices.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pandas as pd
+
+SMAS = (5, 20, 50, 100, 200)
+BAND = 0.05
+BASE_WINDOW = 20
+BASE_MIN_DAYS = 10
+FRESH_DAYS = 5
+NEAR_PCT = 3.0
+RANK_MIN = 50
+SHORT_RANK_ABOVE = 80
+MIN_SESSIONS = 200 + BASE_WINDOW + FRESH_DAYS
+
+
+def _r(x, nd=2):
+    return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(float(x), nd)
+
+
+def consolidating(close: pd.Series) -> pd.Series:
+    """True on each session where all five averages are within 5% of the close."""
+    ok = pd.Series(True, index=close.index)
+    for n in SMAS:
+        a = close.rolling(n).mean()
+        ok &= (close * (1 - BAND) < a) & (close * (1 + BAND) > a)
+    return ok
+
+
+def year_extremes(high: pd.Series, low: pd.Series):
+    """52-week high and low with their dates (the sheet looks back 52*7 days)."""
+    start = high.index[-1] - pd.Timedelta(days=52 * 7)
+    h, lo = high.loc[start:].dropna(), low.loc[start:].dropna()
+    return h.max(), h.idxmax(), lo.min(), lo.idxmin()
+
+
+def analyse(bars: pd.DataFrame) -> dict | None:
+    """Consolidation figures and Smart Trigger state for one stock."""
+    b = bars.sort_index()
+    c = b["Close"].dropna()
+    if len(c) < MIN_SESSIONS:
+        return None
+    b = b.loc[c.index]
+    h = b["High"] if "High" in b else c
+    lo = b["Low"] if "Low" in b else c
+    v = b["Volume"] if "Volume" in b else pd.Series(np.nan, index=c.index)
+    px = float(c.iloc[-1])
+    smas = [float(c.iloc[-n:].mean()) for n in SMAS]
+    hi, hi_d, lw, lw_d = year_extremes(h, lo)
+    boh = bool(lw_d > hi_d)
+    cons = consolidating(c)
+    now = bool(cons.iloc[-1])
+    dma = sum(a < px for a in smas)
+    days = 0
+    for x in cons.iloc[::-1]:
+        if not x:
+            break
+        days += 1
+
+    out = {
+        "px": _r(px), "sma": [_r(a) for a in smas],
+        "hi": _r(hi), "hiD": hi_d.date().isoformat(), "lo": _r(lw), "loD": lw_d.date().isoformat(),
+        "boh": boh, "cons": now, "dma": dma, "score": (int(boh) + dma) if now else None,
+        "off": _r((px / hi - 1) * 100, 1), "days": days,
+        "trig": None,
+    }
+    if not boh:
+        return out
+
+    t = len(c) - 1
+    found = None
+    for d in range(t - FRESH_DAYS + 1, t + 1):  # earliest breakout in the fresh window
+        win = slice(d - BASE_WINDOW, d)
+        level = float(h.iloc[win].max())
+        if int(cons.iloc[win].sum()) >= BASE_MIN_DAYS and float(c.iloc[d]) > level:
+            found = (d, level, float(lo.iloc[win].min()))
+            break
+    if found:
+        d, level, base_low = found
+        vol_avg = v.iloc[max(0, d - 50):d].mean()
+        out["trig"] = {
+            "kind": "breakout" if px > level else "failed",
+            "date": c.index[d].date().isoformat(),
+            "level": _r(level), "baseLow": _r(base_low),
+            "vol": _r(v.iloc[d] / vol_avg, 1) if vol_avg and not math.isnan(vol_avg) and vol_avg > 0 else None,
+            "dist": _r((px / level - 1) * 100, 1),
+        }
+        return out
+    win = slice(t - BASE_WINDOW + 1, t + 1)
+    level = float(h.iloc[win].max())
+    if now and int(cons.iloc[win].sum()) >= BASE_MIN_DAYS and (level / px - 1) * 100 <= NEAR_PCT:
+        out["trig"] = {
+            "kind": "near", "date": None, "level": _r(level), "baseLow": _r(float(lo.iloc[win].min())),
+            "vol": None, "dist": _r((px / level - 1) * 100, 1),
+        }
+    return out
+
+
+def rank_confirms(m_rank, m_chg, s_rank) -> bool:
+    if s_rank is not None and s_rank > SHORT_RANK_ABOVE:
+        return True
+    return m_rank is not None and m_rank >= RANK_MIN and m_chg is not None and m_chg > 0
+
+
+def build_setups(universe: pd.DataFrame, bars: dict[str, pd.DataFrame], ranked: dict, tv_prefix: str) -> dict:
+    """`ranked` is the market's Stock Rank result (build_market output)."""
+    info = universe.set_index("symbol")
+    med = {r["s"]: r for r in ranked["horizons"]["medium"]["rows"]}
+    sho = {r["s"]: r for r in ranked["horizons"]["short"]["rows"]}
+    cons_rows, trig_rows = [], []
+    for s, b in bars.items():
+        if s not in med and s not in sho:
+            continue  # not in today's ranking (stale price)
+        a = analyse(b)
+        if a is None:
+            continue
+        base = {"s": s, "n": str(info.at[s, "name"]), "sec": str(info.at[s, "sector"]),
+                "tv": tv_prefix + s.replace("-", "."), "px": a["px"], "off": a["off"]}
+        m, sh = med.get(s, {}), sho.get(s, {})
+        if a["cons"]:
+            cons_rows.append({**base, "sma": a["sma"], "hi": a["hi"], "hiD": a["hiD"], "lo": a["lo"],
+                              "loD": a["loD"], "boh": a["boh"], "dma": a["dma"], "score": a["score"],
+                              "days": a["days"], "rank": m.get("rank")})
+        tg = a["trig"]
+        if tg:
+            ok = rank_confirms(m.get("rank"), m.get("chg"), sh.get("rank"))
+            state = {"breakout": "Triggered" if ok else "Unconfirmed", "failed": "Back in base",
+                     "near": "Near trigger"}[tg["kind"]]
+            trig_rows.append({**base, **tg, "state": state, "rank": m.get("rank"), "chg": m.get("chg"),
+                              "srank": sh.get("rank"), "confirm": ok, "score": a["score"]})
+    cons_rows.sort(key=lambda r: (-r["score"], r["off"], r["px"]))
+    order = {"Triggered": 0, "Unconfirmed": 1, "Near trigger": 2, "Back in base": 3}
+    trig_rows.sort(key=lambda r: (order[r["state"]], -(r["rank"] or 0), r["s"]))
+    return {"consolidation": cons_rows, "trigger": trig_rows}
+
+
+METHOD = {
+    "smas": list(SMAS), "band": BAND, "baseWindow": BASE_WINDOW, "baseMinDays": BASE_MIN_DAYS,
+    "freshDays": FRESH_DAYS, "nearPct": NEAR_PCT, "rankMin": RANK_MIN, "shortRankAbove": SHORT_RANK_ABOVE,
+}

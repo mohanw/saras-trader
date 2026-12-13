@@ -43,8 +43,8 @@ Push to `main` = live in about a minute once Pages is switched on.
 **Structure:** one self-contained `index.html` (includes base64 images), no build step. It was
 split out of `mohanw/saras-global-site` on 7 December 2026, with that repository's history kept.
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
-  time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#rank` (Stock Rank), `#suite` (Trader Suite overview and plans), `#simulator`, `#trader`, `#prism`, `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
-- Sub-menus: Indicators (`#sub`: frameworks, markets, observatory, rank) and Trader Suite (`#sub2`: suite, simulator, trader, prism). The `G` list in the script says which pages belong to which sub-menu.
+  time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#rank` (Stock Rank), `#consolidation`, `#trigger` (Smart Trigger), `#suite` (Trader Suite overview and plans), `#simulator`, `#trader`, `#prism`, `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
+- Sub-menus: Indicators (`#sub`: frameworks, markets, observatory, rank, consolidation, trigger) and Trader Suite (`#sub2`: suite, simulator, trader, prism). The `G` list in the script says which pages belong to which sub-menu.
 - Each page except home gets a dark "band" header automatically; its eyebrow text comes from the
   `labels` map in the script.
 - Sign-in, sign-up and the products themselves are on the app at `https://app.saras-global.com`.
@@ -72,6 +72,16 @@ the stock lists (`data/universe-*.csv`) on the 1st of each month. The page itsel
 (and `--site saras-global` into saras-global.com, which reads `https://saras-trader.com/data/stock-rank.json`).
 Tests: `python -m pytest scripts/tests` (the rank is checked against the sheet's own numbers).
 Labels stay neutral (Leading, Emerging, Fading): no buy or sell wording.
+
+**Consolidation (`#consolidation`) and Smart Trigger (`#trigger`):** the same job also writes
+`data/setups.json` (`scripts/setups.py`, same India 200 / US 200 prices). Consolidation is Mohan's
+"SP500 Consolidated Breakout Strategy" sheet as it is: 52-week low after the 52-week high, all five
+averages (5/20/50/100/200) within 5% of the price, score = that + averages below the price (0..6), sorted
+by score, then largest fall, then price. The sheet's trade rules (5% target, monthly top-ups below -20%)
+are not on the public page. Smart Trigger (review of 13 Dec 2026) adds a breakout and a rank check: a base
+(10 of 20 sessions passing the test), a close above the base top in the last 5 sessions, and medium rank
+>= 50 and rising or short rank > 80. States: Triggered, Unconfirmed, Near trigger, Back in base. Both pages
+live in `scripts/setups-page.html`, copied in by the same `build_rank_page.py`.
 
 **Security tags:** the `<head>` starts with a Content-Security-Policy meta tag, a referrer policy and a
 small script that hides the page when another site puts it in a frame (GitHub Pages can't send headers).

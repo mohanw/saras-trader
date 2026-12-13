@@ -15,7 +15,8 @@ Differences from the sheet, on purpose:
 * past weekly ranks are recomputed from the price history every run, so
   nothing is pasted by hand
 
-Run:  python scripts/stock_rank.py            (downloads, writes data/stock-rank.json)
+Run:  python scripts/stock_rank.py            (downloads, writes data/stock-rank.json
+                                               and data/setups.json, see setups.py)
       python scripts/stock_rank.py --refresh-universe
 The download needs `yfinance`; the ranking functions only need pandas/numpy.
 """
@@ -36,6 +37,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = DATA / "stock-rank.json"
+SETUPS_OUT = DATA / "setups.json"
 
 WEIGHTS = (0.4, 0.2, 0.2, 0.2)
 HORIZONS = {
@@ -328,13 +330,16 @@ def main(argv=None) -> int:
     ap.add_argument("--refresh-universe", action="store_true")
     ap.add_argument("--markets", default="india,us")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--setups-out", default=str(SETUPS_OUT))
     args = ap.parse_args(argv)
+    import setups
 
     DATA.mkdir(exist_ok=True)
     result = {"generated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
               "method": {"weights": list(WEIGHTS), "leadingAbove": LEADING_ABOVE,
                          "horizons": {k: list(v["lookbacks"]) for k, v in HORIZONS.items()}},
               "markets": {}}
+    screens = {"generated": result["generated"], "method": setups.METHOD, "markets": {}}
     for key in args.markets.split(","):
         cfg = MARKETS[key]
         path = cfg["universe"]
@@ -346,9 +351,15 @@ def main(argv=None) -> int:
         if len(bars) < 0.8 * len(uni):
             raise RuntimeError(f"{key}: only {len(bars)} of {len(uni)} symbols downloaded")
         result["markets"][key] = build_market(key, uni, bars)
-        print(f"{key}: {result['markets'][key]['count']} stocks as of {result['markets'][key]['asOf']}")
+        m = result["markets"][key]
+        print(f"{key}: {m['count']} stocks as of {m['asOf']}")
+        found = setups.build_setups(uni, bars, m, cfg["tv_prefix"])
+        screens["markets"][key] = {"name": m["name"], "index": m["index"], "asOf": m["asOf"],
+                                   "count": m["count"], **found}
+        print(f"{key}: {len(found['consolidation'])} consolidating, {len(found['trigger'])} on Smart Trigger")
 
     Path(args.out).write_text(json.dumps(result, separators=(",", ":"), allow_nan=False))
+    Path(args.setups_out).write_text(json.dumps(screens, separators=(",", ":"), allow_nan=False))
     return 0
 
 
