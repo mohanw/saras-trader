@@ -73,7 +73,7 @@ the stock lists (`data/universe-*.csv`) on the 1st of each month. The page itsel
 Tests: `python -m pytest scripts/tests` (the rank is checked against the sheet's own numbers).
 Labels stay neutral (Leading, Emerging, Fading): no buy or sell wording.
 
-**Global 200** (third market tab on all three pages, 13 Dec 2026): about 200 (199 on 13 Dec) hand-picked world, sector,
+**Global 200** (third market tab on all three pages, 13 Dec 2026): about 200 (198 on 13 Dec) hand-picked world, sector,
 industry and theme indices in `data/universe-global.csv` (columns symbol, name, group in `sector`, TradingView
 symbol in `tv`). Yahoo index tickers where they exist, otherwise an ETF that tracks the index. Each is measured
 in its own currency; the "Country ETFs in USD" group shows the main markets in dollars. The list is edited by
