@@ -43,8 +43,8 @@ Push to `main` = live in about a minute once Pages is switched on.
 **Structure:** one self-contained `index.html` (includes base64 images), no build step. It was
 split out of `mohanw/saras-global-site` on 7 December 2026, with that repository's history kept.
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
-  time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#rank` (Stock Rank), `#consolidation`, `#trigger` (Smart Trigger), `#suite` (Trader Suite overview and plans), `#simulator`, `#trader`, `#prism`, `#portfolio` (MagixPortfolio, the fourth product since 13 Dec 2026), `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
-- Sub-menus: Indicators (`#sub`: frameworks, markets, observatory, rank, consolidation, trigger; the menu shows one "Asset Ranking" link to `#rank`, and the three pages share a view tab bar `.ar-views` and remember the chosen market in `sessionStorage` `sr_mkt`) and Trader Suite (`#sub2`: suite, simulator, trader, prism, portfolio). The `G` list in the script says which pages belong to which sub-menu.
+  time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#rank` (Asset Ranking: description and sign-in button; the tool itself is in the app), `#suite` (Trader Suite overview and plans), `#simulator`, `#trader`, `#prism`, `#portfolio` (MagixPortfolio, the fourth product since 13 Dec 2026), `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
+- Sub-menus: Indicators (`#sub`: frameworks, markets, observatory, rank; the menu shows one "Asset Ranking" link to `#rank`) and Trader Suite (`#sub2`: suite, simulator, trader, prism, portfolio). The `G` list in the script says which pages belong to which sub-menu.
 - Each page except home gets a dark "band" header automatically; its eyebrow text comes from the
   `labels` map in the script.
 - Sign-in, sign-up and the products themselves are on the app at `https://app.saras-trader.com`.
@@ -66,10 +66,17 @@ split out of `mohanw/saras-global-site` on 7 December 2026, with that repository
 companies), ported from Mohan's "Research Ranking v7" sheets: returns over 4 look-backs blended 40/20/20/20,
 percentile rank 1–99, rank above 80 now and at the last two week ends = "Leading". `scripts/stock_rank.py`
 builds `data/stock-rank.json` (prices from Yahoo Finance via `yfinance`); the "Stock Rank data" workflow
-(`.github/workflows/stock-rank.yml`) runs it after the NSE and US closes and commits the file, and refreshes
-the stock lists (`data/universe-*.csv`) on the 1st of each month. The page itself lives in
-`scripts/stock-rank-page.html`; `python scripts/build_rank_page.py index.html --site saras-trader` copies it in
-(and `--site saras-global` into saras-global.com, which reads `https://saras-trader.com/data/stock-rank.json`).
+(`.github/workflows/stock-rank.yml`) runs it after the NSE and US closes and refreshes the stock lists
+(`data/universe-*.csv`) on the 1st of each month.
+
+**Login only since 15 Dec 2026 (Mohan):** Asset Ranking is a supporting tool of the Saras Trader Suite, open to
+every signed-in member at `https://app.saras-trader.com/asset-ranking` (pages and data API in `mohanw/saras-magix`).
+The workflow sends `data/stock-rank.json` and `data/setups.json` to `POST /api/asset-ranking?set=rank|setups` with the
+`ASSET_RANKING_TOKEN` secret (same value as the app's Vercel setting) and never commits or uploads them (both are in
+`.gitignore`; this repository is public). Only changed stock lists are committed. The websites show a short description
+with "Sign in to view": `scripts/asset-ranking-teaser.html`, copied in by
+`python scripts/build_rank_page.py index.html --site saras-trader` (and `--site saras-global` into saras-global.com).
+Old `#consolidation` and `#trigger` links open `#rank`.
 Tests: `python -m pytest scripts/tests` (the rank is checked against the sheet's own numbers).
 Labels stay neutral (Leading, Emerging, Fading): no buy or sell wording.
 
@@ -93,15 +100,15 @@ in `data/universe-crypto.csv` (chosen by hand, Yahoo `XXX-USD` tickers, TradingV
 weekday closes are kept, so look-backs count the same sessions as the other markets. Prices below 1 keep 4
 significant digits.
 
-**Consolidation (`#consolidation`) and Smart Trigger (`#trigger`):** the same job also writes
+**Consolidation and Smart Trigger:** the same job also writes
 `data/setups.json` (`scripts/setups.py`, same India 200 / US 200 prices). Consolidation is Mohan's
 "SP500 Consolidated Breakout Strategy" sheet as it is: 52-week low after the 52-week high, all five
 averages (5/20/50/100/200) within 5% of the price, score = that + averages below the price (0..6), sorted
 by score, then largest fall, then price. The sheet's trade rules (5% target, monthly top-ups below -20%)
-are not on the public page. Smart Trigger (review of 13 Dec 2026) adds a breakout and a rank check: a base
+are not shown. Smart Trigger (review of 13 Dec 2026) adds a breakout and a rank check: a base
 (10 of 20 sessions passing the test), a close above the base top in the last 5 sessions, and medium rank
->= 50 and rising or short rank > 80. States: Triggered, Unconfirmed, Near trigger, Back in base. Both pages
-live in `scripts/setups-page.html`, copied in by the same `build_rank_page.py`.
+>= 50 and rising or short rank > 80. States: Triggered, Unconfirmed, Near trigger, Back in base. Both views
+are in the app with Stock Rank (see above).
 
 **Security tags:** the `<head>` starts with a Content-Security-Policy meta tag, a referrer policy and a
 small script that hides the page when another site puts it in a frame (GitHub Pages can't send headers).
