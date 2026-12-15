@@ -47,7 +47,7 @@ split out of `mohanw/saras-global-site` on 7 December 2026, with that repository
 - Sub-menus: Indicators (`#sub`: frameworks, markets, observatory, rank, consolidation, trigger; the menu shows one "Asset Ranking" link to `#rank`, and the three pages share a view tab bar `.ar-views` and remember the chosen market in `sessionStorage` `sr_mkt`) and Trader Suite (`#sub2`: suite, simulator, trader, prism, portfolio). The `G` list in the script says which pages belong to which sub-menu.
 - Each page except home gets a dark "band" header automatically; its eyebrow text comes from the
   `labels` map in the script.
-- Sign-in, sign-up and the products themselves are on the app at `https://app.saras-global.com`.
+- Sign-in, sign-up and the products themselves are on the app at `https://app.saras-trader.com`.
 - CSS tokens on `:root`, dark mode via `prefers-color-scheme` and `data-theme`. Building blocks:
   `.panel`, `.two`, `.cols`, `.btn` / `.btn.pri`, `.eyebrow`, `.lead`, `.note`, `ol.flow`, `.rs`
   (red first letter "S"), `.plans` cards and the `#suite-calc` price calculator (prices in the script).
@@ -55,7 +55,7 @@ split out of `mohanw/saras-global-site` on 7 December 2026, with that repository
   default denied, banner `#sgck` stores the choice in `localStorage` `sg_consent`; `route()` sends one
   `page_view` per section (`sgPV`).
 - **Visit counter:** footer `#vc`; POSTs once per session (`sessionStorage` `sg_v`) to
-  `https://app.saras-global.com/api/visits`, otherwise GETs; hidden if the call fails. The app keeps a
+  `https://app.saras-trader.com/api/visits`, otherwise GETs; hidden if the call fails. The app keeps a
   separate count for each site, picked from the request's Origin.
 - **Contact:** email only for now. The app's contact endpoint accepts saras-global.com only
   (`CONTACT_ALLOWED_ORIGINS`) and replies from info@saras-global.com.
