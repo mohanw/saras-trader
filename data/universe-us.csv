@@ -2,7 +2,6 @@ symbol,name,sector
 AAPL,Apple Inc.,Information Technology
 GOOGL,Alphabet Inc. (Class A),Communication Services
 MSFT,Microsoft,Information Technology
-GOOG,Alphabet Inc. (Class C),Communication Services
 NVDA,Nvidia,Information Technology
 AMZN,Amazon,Consumer Discretionary
 META,Meta Platforms,Communication Services
@@ -12,190 +11,191 @@ LLY,Lilly (Eli),Health Care
 BRK-B,Berkshire Hathaway,Financials
 WMT,Walmart,Consumer Staples
 MU,Micron Technology,Information Technology
-JPM,JPMorgan Chase,Financials
 V,Visa Inc.,Financials
+JPM,JPMorgan Chase,Financials
 AMD,Advanced Micro Devices,Information Technology
-XOM,ExxonMobil,Energy
 JNJ,Johnson & Johnson,Health Care
+XOM,ExxonMobil,Energy
 MA,Mastercard,Financials
 ABBV,AbbVie,Health Care
-COST,Costco,Consumer Staples
 CSCO,Cisco,Information Technology
+COST,Costco,Consumer Staples
 PLTR,Palantir Technologies,Information Technology
 KO,Coca-Cola Company (The),Consumer Staples
 PG,Procter & Gamble,Consumer Staples
 CVX,Chevron Corporation,Energy
 PANW,Palo Alto Networks,Information Technology
 GE,GE Aerospace,Industrials
-HD,Home Depot (The),Consumer Discretionary
 MRK,Merck & Co.,Health Care
+HD,Home Depot (The),Consumer Discretionary
+ORCL,Oracle Corporation,Information Technology
 BAC,Bank of America,Financials
 UNH,UnitedHealth Group,Health Care
-ORCL,Oracle Corporation,Information Technology
-INTC,Intel,Information Technology
 PM,Philip Morris International,Consumer Staples
 RTX,RTX Corporation,Industrials
-IBM,IBM,Information Technology
+INTC,Intel,Information Technology
 AMGN,Amgen,Health Care
-NFLX,Netflix,Communication Services
+IBM,IBM,Information Technology
 MS,Morgan Stanley,Financials
-TXN,Texas Instruments,Information Technology
 TMO,Thermo Fisher Scientific,Health Care
-AMAT,Applied Materials,Information Technology
+NFLX,Netflix,Communication Services
 CAT,Caterpillar Inc.,Industrials
+TXN,Texas Instruments,Information Technology
 ANET,Arista Networks,Information Technology
 CRWD,CrowdStrike,Information Technology
+AMAT,Applied Materials,Information Technology
 LIN,Linde plc,Materials
-GS,Goldman Sachs,Financials
-LRCX,Lam Research,Information Technology
-WFC,Wells Fargo,Financials
 DIS,Walt Disney Company (The),Communication Services
-GILD,Gilead Sciences,Health Care
-AXP,American Express,Financials
+GS,Goldman Sachs,Financials
+WFC,Wells Fargo,Financials
+LRCX,Lam Research,Information Technology
 MCD,McDonald's,Consumer Discretionary
+AXP,American Express,Financials
 VZ,Verizon,Communication Services
-DELL,Dell Technologies,Information Technology
-KLAC,KLA Corporation,Information Technology
-WELL,Welltower,Real Estate
-APH,Amphenol,Information Technology
+GILD,Gilead Sciences,Health Care
 PEP,PepsiCo,Consumer Staples
 GEV,GE Vernova,Industrials
+WELL,Welltower,Real Estate
+DELL,Dell Technologies,Information Technology
+APH,Amphenol,Information Technology
 ABT,Abbott Laboratories,Health Care
+KLAC,KLA Corporation,Information Technology
 C,Citigroup,Financials
 UNP,Union Pacific Corporation,Industrials
 DE,Deere & Company,Industrials
-BLK,BlackRock,Financials
 NEE,NextEra Energy,Utilities
 TMUS,T-Mobile US,Communication Services
+BLK,BlackRock,Financials
+PFE,Pfizer,Health Care
 QCOM,Qualcomm,Information Technology
 ADI,Analog Devices,Information Technology
-PFE,Pfizer,Health Care
 DHR,Danaher Corporation,Health Care
 SCHW,Charles Schwab Corporation,Financials
-COP,ConocoPhillips,Energy
 T,AT&T,Communication Services
-APP,AppLovin,Communication Services
 TJX,TJX Companies,Consumer Discretionary
-ACN,Accenture,Information Technology
-LMT,Lockheed Martin,Industrials
+COP,ConocoPhillips,Energy
+APP,AppLovin,Communication Services
 ISRG,Intuitive Surgical,Health Care
+LMT,Lockheed Martin,Industrials
+ACN,Accenture,Information Technology
 CB,Chubb Limited,Financials
-MRVL,Marvell Technology,Information Technology
-SPGI,S&P Global,Financials
 VRTX,Vertex Pharmaceuticals,Health Care
+MRVL,Marvell Technology,Information Technology
 CRM,Salesforce,Information Technology
+SPGI,S&P Global,Financials
 PGR,Progressive Corporation,Financials
 LOW,Lowe's,Consumer Discretionary
-FTNT,Fortinet,Information Technology
-BA,Boeing,Industrials
 MO,Altria,Consumer Staples
+FTNT,Fortinet,Information Technology
 ETN,Eaton Corporation,Industrials
-MCK,McKesson,Health Care
 UBER,Uber,Industrials
+MCK,McKesson,Health Care
 ADP,Automatic Data Processing,Industrials
-BMY,Bristol Myers Squibb,Health Care
 PLD,Prologis,Real Estate
-PH,Parker Hannifin,Industrials
-SBUX,Starbucks,Consumer Discretionary
 STX,Seagate Technology,Information Technology
-BKNG,Booking Holdings,Consumer Discretionary
-SYK,Stryker Corporation,Health Care
+BA,Boeing,Industrials
+SBUX,Starbucks,Consumer Discretionary
 WDC,Western Digital,Information Technology
-CME,CME Group,Financials
-NEM,Newmont,Materials
+PH,Parker Hannifin,Industrials
 MDT,Medtronic,Health Care
+CME,CME Group,Financials
+BKNG,Booking Holdings,Consumer Discretionary
+BMY,Bristol Myers Squibb,Health Care
+SYK,Stryker Corporation,Health Care
 ABNB,Airbnb,Consumer Discretionary
-REGN,Regeneron Pharmaceuticals,Health Care
 SO,Southern Company,Utilities
+NEM,Newmont,Materials
+REGN,Regeneron Pharmaceuticals,Health Care
 MAR,Marriott International,Consumer Discretionary
 CVS,CVS Health,Health Care
 COF,Capital One,Financials
-ICE,Intercontinental Exchange,Financials
 GD,General Dynamics,Industrials
 HCA,HCA Healthcare,Health Care
+ICE,Intercontinental Exchange,Financials
 MRSH,Marsh McLennan,Financials
 DUK,Duke Energy,Utilities
-EQIX,Equinix,Real Estate
 SNDK,Sandisk,Information Technology
-MMM,3M,Industrials
+EQIX,Equinix,Real Estate
 WM,Waste Management,Industrials
-MRNA,Moderna,Health Care
+HWM,Howmet Aerospace,Industrials
+MMM,3M,Industrials
 MPC,Marathon Petroleum,Energy
 CMCSA,Comcast,Communication Services
 UPS,United Parcel Service,Industrials
-HWM,Howmet Aerospace,Industrials
-BNY,BNY Mellon,Financials
 VLO,Valero Energy,Energy
-PSX,Phillips 66,Energy
+MRNA,Moderna,Health Care
 MSI,Motorola Solutions,Information Technology
+BNY,BNY Mellon,Financials
+PSX,Phillips 66,Energy
 PWR,Quanta Services,Industrials
-BX,Blackstone Inc.,Financials
 CSX,CSX Corporation,Industrials
-CTAS,Cintas,Industrials
-RCL,Royal Caribbean Group,Consumer Discretionary
-GLW,Corning Inc.,Information Technology
 AMT,American Tower,Real Estate
-TT,Trane Technologies,Industrials
+BX,Blackstone Inc.,Financials
+CTAS,Cintas,Industrials
 WMB,Williams Companies,Energy
-SHW,Sherwin-Williams,Materials
-ECL,Ecolab,Materials
-EMR,Emerson Electric,Industrials
-MNST,Monster Beverage,Consumer Staples
+TT,Trane Technologies,Industrials
 SNPS,Synopsys,Information Technology
+GLW,Corning Inc.,Information Technology
+EMR,Emerson Electric,Industrials
+ECL,Ecolab,Materials
+RCL,Royal Caribbean Group,Consumer Discretionary
+MNST,Monster Beverage,Consumer Staples
 CDNS,Cadence Design Systems,Information Technology
-MCO,Moody's Corporation,Financials
-USB,U.S. Bancorp,Financials
-MDLZ,Mondelez International,Consumer Staples
-HLT,Hilton Worldwide,Consumer Discretionary
-ADBE,Adobe Inc.,Information Technology
-NOC,Northrop Grumman,Industrials
-JCI,Johnson Controls,Industrials
-KKR,KKR & Co.,Financials
-ELV,Elevance Health,Health Care
+SHW,Sherwin-Williams,Materials
 CEG,Constellation Energy,Utilities
+NOC,Northrop Grumman,Industrials
 NOW,ServiceNow,Information Technology
-PNC,PNC Financial Services,Financials
+MCO,Moody's Corporation,Financials
+JCI,Johnson Controls,Industrials
+HLT,Hilton Worldwide,Consumer Discretionary
+USB,U.S. Bancorp,Financials
+ADBE,Adobe Inc.,Information Technology
+MDLZ,Mondelez International,Consumer Staples
+ELV,Elevance Health,Health Care
+KKR,KKR & Co.,Financials
 ITW,Illinois Tool Works,Industrials
 TRV,Travelers Companies (The),Financials
+PNC,PNC Financial Services,Financials
 CL,Colgate-Palmolive,Consumer Staples
 DASH,DoorDash,Consumer Discretionary
 RSG,Republic Services,Industrials
 TGT,Target Corporation,Consumer Staples
 SPG,Simon Property Group,Real Estate
-FCX,Freeport-McMoRan,Materials
 INTU,Intuit,Information Technology
 ORLY,O'Reilly Automotive,Consumer Discretionary
 EOG,EOG Resources,Energy
-HON,Honeywell Technologies,Industrials
 NSC,Norfolk Southern,Industrials
+HON,Honeywell Technologies,Industrials
 GM,General Motors,Consumer Discretionary
 AJG,Arthur J. Gallagher & Co.,Financials
-TDG,TransDigm Group,Industrials
-FDX,FedEx,Industrials
+FCX,Freeport-McMoRan,Materials
 KMI,Kinder Morgan,Energy
+FDX,FedEx,Industrials
+TDG,TransDigm Group,Industrials
 COR,Cencora,Health Care
-CI,Cigna,Health Care
 AON,Aon plc,Financials
-GWW,W. W. Grainger,Industrials
-MPWR,Monolithic Power Systems,Information Technology
-VRT,Vertiv,Industrials
+CI,Cigna,Health Care
 AEP,American Electric Power,Utilities
-APD,Air Products,Materials
-APO,Apollo Global Management,Financials
-URI,United Rentals,Industrials
-SLB,Schlumberger,Energy
-KMB,Kimberly-Clark,Consumer Staples
+GWW,W. W. Grainger,Industrials
+VRT,Vertiv,Industrials
 BSX,Boston Scientific,Health Care
-NXPI,NXP Semiconductors,Information Technology
-TRGP,Targa Resources,Energy
-ALL,Allstate,Financials
-NDAQ,"Nasdaq, Inc.",Financials
-CAH,Cardinal Health,Health Care
-PSA,Public Storage,Real Estate
-DLR,Digital Realty,Real Estate
-EW,Edwards Lifesciences,Health Care
-ROST,Ross Stores,Consumer Discretionary
-HOOD,Robinhood Markets,Financials
-CRH,CRH plc,Materials
-FAST,Fastenal,Industrials
+APD,Air Products,Materials
+KMB,Kimberly-Clark,Consumer Staples
+URI,United Rentals,Industrials
 DDOG,Datadog,Information Technology
+TRGP,Targa Resources,Energy
+SLB,Schlumberger,Energy
+APO,Apollo Global Management,Financials
+MPWR,Monolithic Power Systems,Information Technology
+ALL,Allstate,Financials
+ROST,Ross Stores,Consumer Discretionary
+CAH,Cardinal Health,Health Care
+DLR,Digital Realty,Real Estate
+NDAQ,"Nasdaq, Inc.",Financials
+EW,Edwards Lifesciences,Health Care
+PSA,Public Storage,Real Estate
+NXPI,NXP Semiconductors,Information Technology
+HOOD,Robinhood Markets,Financials
+FAST,Fastenal,Industrials
+CRH,CRH plc,Materials
+TEL,TE Connectivity,Information Technology
