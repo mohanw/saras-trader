@@ -1,2 +1,5 @@
 __pycache__/
 .pytest_cache/
+# Asset Ranking results: sent to the app by the workflow, never published here (15 Dec 2026)
+data/stock-rank.json
+data/setups.json

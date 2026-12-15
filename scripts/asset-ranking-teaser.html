@@ -1,0 +1,35 @@
+<!-- Asset Ranking page on saras-trader.com and saras-global.com (since 15 Dec 2026).
+Asset Ranking is now part of the Saras Trader Suite, for signed-in members only, at
+https://app.saras-trader.com/asset-ranking (mohanw/saras-magix). The websites show this
+short description and a sign-in button; the results are no longer published here.
+scripts/build_rank_page.py copies the parts below into each site's index.html. -->
+<!--CSS-->
+<style>
+#rank .ar-list{margin:0 0 6px;padding-left:20px}#rank .ar-list li{margin:0 0 6px}
+#rank .ar-cta{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:26px 0 8px}
+</style>
+<!--/CSS-->
+<!--SECTION-->
+<section class="pg" id="rank">
+<h1>Asset Ranking</h1>
+<p class="lead">Momentum ranking and base screens for the 200 largest Indian and US stocks, 200 world, sector and theme indices, and 50 large crypto assets. Part of the Saras Trader Suite, open to every signed-in member.</p>
+<div class="cols">
+<div class="panel"><h3>Stock Rank</h3><p>Each asset’s recent returns compared with every other in its market, as a relative strength rank from 1 to 99. Leading, Emerging and Fading on the Up side; Lagging, Weakening and Recovering on the Down side.</p></div>
+<div class="panel"><h3>Consolidation</h3><p>Assets that fell from their 52-week high and went quiet, with the price close to its 5, 20, 50, 100 and 200-day averages, scored from 0 to 6. The Down side shows the mirror case, Topping.</p></div>
+<div class="panel"><h3>Smart Trigger</h3><p>The quiet base with a confirmation step: a close outside the base and relative strength moving the same way. Triggered, Unconfirmed, Near trigger and Back in base.</p></div>
+</div>
+<ul class="ar-list">
+<li>Four markets: India 200, US 200, Global 200 and Crypto 50.</li>
+<li>An Up / Down switch on every view, and a short or medium time frame for Stock Rank.</li>
+<li>Rebuilt after every market close from end-of-day prices.</li>
+</ul>
+<div class="ar-cta"><a class="btn pri" href="https://app.saras-trader.com/asset-ranking" target="_blank" rel="noopener">Sign in to view</a><a class="btn" href="https://app.saras-trader.com/register" target="_blank" rel="noopener">Create a free account</a></div>
+<p class="note">Free with any Saras Trader Suite account, including after the trial. The screens describe past price movement only. They are not a recommendation to buy or sell, not research advice and not a forecast. Read the <a href="#risk">risk disclosure</a>.</p>
+</section>
+<!--/SECTION-->
+<!--SCRIPT-->
+<script>
+/* The old Consolidation and Smart Trigger addresses open the Asset Ranking page. */
+(function(){function go(){if(location.hash==="#consolidation"||location.hash==="#trigger")location.replace("#rank")}addEventListener("hashchange",go);go()})();
+</script>
+<!--/SCRIPT-->
