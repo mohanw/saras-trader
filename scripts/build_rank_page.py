@@ -20,8 +20,7 @@ START = "<!-- stock-rank:{part} -->"
 END = "<!-- /stock-rank:{part} -->"
 OLD_PARTS = ("setups-css", "setups-section", "setups-script")
 # saras-global.com read the old data files from saras-trader.com; the page no longer loads anything.
-CSP = {"saras-global": ("connect-src 'self' https://app.saras-global.com https://saras-trader.com",
-                        "connect-src 'self' https://app.saras-global.com")}
+OLD_HOST = re.compile(r"(connect-src[^;\"]*?) https://saras-trader\.com(?=[ ;\"])")
 
 
 def part(text, name):
@@ -61,9 +60,8 @@ def main():
     html = put(html, "script", part(src, "SCRIPT"))
     for name in OLD_PARTS:
         html = drop(html, name)
-    if a.site in CSP:
-        old, new = CSP[a.site]
-        html = html.replace(old, new)
+    if a.site == "saras-global":
+        html = OLD_HOST.sub(r"\1", html)
     path.write_text(html, encoding="utf-8")
     print(f"{path}: Asset Ranking sign-in page written for {a.site}")
 
