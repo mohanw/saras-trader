@@ -43,14 +43,17 @@ Push to `main` = live in about a minute once Pages is switched on.
 **Structure:** one self-contained `index.html` (includes base64 images), no build step. It was
 split out of `mohanw/saras-global-site` on 7 December 2026, with that repository's history kept.
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
-  time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#rank` (Asset Ranking: description and sign-in button; the tool itself is in the app), `#suite` (Trader Suite overview and plans), `#simulator`, `#trader`, `#prism`, `#portfolio` (MagixPortfolio, the fourth product since 13 Dec 2026), `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
+  time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#rank` (Asset Ranking: description and sign-in button; the tool itself is in the app), `#suite` (Trader Suite overview, free trial and price line), `#simulator`, `#trader`, `#prism`, `#portfolio` (MagixPortfolio, the fourth product since 13 Dec 2026), `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
 - Sub-menus: Indicators (`#sub`: frameworks, markets, observatory, rank; the menu shows one "Asset Ranking" link to `#rank`) and Trader Suite (`#sub2`: suite, simulator, trader, prism, portfolio). The `G` list in the script says which pages belong to which sub-menu.
 - Each page except home gets a dark "band" header automatically; its eyebrow text comes from the
   `labels` map in the script.
 - Sign-in, sign-up and the products themselves are on the app at `https://app.saras-trader.com`.
 - CSS tokens on `:root`, dark mode via `prefers-color-scheme` and `data-theme`. Building blocks:
   `.panel`, `.two`, `.cols`, `.btn` / `.btn.pri`, `.eyebrow`, `.lead`, `.note`, `ol.flow`, `.rs`
-  (red first letter "S"), `.plans` cards and the `#suite-calc` price calculator (prices in the script).
+  (red first letter "S"), and `.tryit`, the free trial and price panel.
+- **Prices (Mohan, 22 Dec 2026):** the site shows one line only, "Free for 14 days, then from $9 a month (₹499 in India)", in the
+  `.tryit` panel on `#suite` and each product page and in the FAQ. Plan cards and all other prices are in the app, for signed-in members.
+  Buttons that lead to the app are teal.
 - **Analytics:** Google Analytics 4 (`G-XQ0J9GGQZE`, shared with saras-global.com) with Consent Mode;
   default denied, banner `#sgck` stores the choice in `localStorage` `sg_consent`; `route()` sends one
   `page_view` per section (`sgPV`).
