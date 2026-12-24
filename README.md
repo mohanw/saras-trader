@@ -51,7 +51,7 @@ split out of `mohanw/saras-global-site` on 7 December 2026, with that repository
 - CSS tokens on `:root`, dark mode via `prefers-color-scheme` and `data-theme`. Building blocks:
   `.panel`, `.two`, `.cols`, `.btn` / `.btn.pri`, `.eyebrow`, `.lead`, `.note`, `ol.flow`, `.rs`
   (red first letter "S"), and `.tryit`, the free trial and price panel.
-- **Prices (Mohan, 22 Dec 2026):** the site shows one line only, "Free for 14 days, then from $9 a month (₹499 in India)", in the
+- **Prices (Mohan, 22 Dec 2026; rupees at ₹94 per dollar since 24 Dec):** the site shows one line only, "Free for 14 days, then from $9 a month (₹849 in India)", in the
   `.tryit` panel on `#suite` and each product page and in the FAQ. Plan cards and all other prices are in the app, for signed-in members.
   Buttons that lead to the app are teal.
 - **Analytics:** Google Analytics 4 (`G-XQ0J9GGQZE`, shared with saras-global.com) with Consent Mode;
