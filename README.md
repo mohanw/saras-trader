@@ -76,7 +76,8 @@ builds `data/stock-rank.json` (prices from Yahoo Finance via `yfinance`); the "S
 every signed-in member at `https://app.saras-trader.com/asset-ranking` (pages and data API in `mohanw/saras-magix`).
 The workflow sends `data/stock-rank.json` and `data/setups.json` to `POST /api/asset-ranking?set=rank|setups` with the
 `ASSET_RANKING_TOKEN` secret (same value as the app's Vercel setting) and never commits or uploads them (both are in
-`.gitignore`; this repository is public). Only changed stock lists are committed. The websites show a short description
+`.gitignore`; this repository is public). When more than 5% of a market's stocks have no latest close yet (usual for India in the early-morning run), that market is
+left out of the upload and the app keeps its last ranking (`MIN_LATEST_SHARE`). Only changed stock lists are committed. The websites show a short description
 with "Sign in to view": `scripts/asset-ranking-teaser.html`, copied in by
 `python scripts/build_rank_page.py index.html --site saras-trader` (and `--site saras-global` into saras-global.com).
 Old `#consolidation` and `#trigger` links open `#rank`.

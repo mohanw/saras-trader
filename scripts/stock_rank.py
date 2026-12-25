@@ -51,6 +51,10 @@ LAGGING_BELOW = 20
 FNO = DATA / "fno-india.csv"
 HISTORY_WEEKS = 8
 MIN_SESSIONS = 60
+# Early in the morning (IST) Yahoo often has no close yet for many NSE stocks.
+# Below this share of stocks with the latest close, the market is left out of
+# the upload and the app keeps the ranking it has.
+MIN_LATEST_SHARE = 0.95
 
 MARKETS = {
     "india": {
@@ -227,12 +231,23 @@ def rank_market(close: pd.DataFrame, lookbacks, weeks: int = HISTORY_WEEKS):
     return [d.date().isoformat() for d in ranks.columns], ranks
 
 
-def build_market(key: str, universe: pd.DataFrame, bars: dict[str, pd.DataFrame]) -> dict:
-    cfg = MARKETS[key]
+def closes(key: str, bars: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Closing prices of a market, one column per symbol."""
     close = pd.DataFrame({s: b["Close"] for s, b in bars.items()}).sort_index()
     close = close.dropna(how="all")
-    if cfg.get("ffill"):
-        close = close.ffill(limit=cfg["ffill"])
+    if MARKETS[key].get("ffill"):
+        close = close.ffill(limit=MARKETS[key]["ffill"])
+    return close
+
+
+def latest_missing(key: str, bars: dict[str, pd.DataFrame]) -> int:
+    """How many symbols have no close for the market's latest session."""
+    return int(closes(key, bars).iloc[-1].isna().sum())
+
+
+def build_market(key: str, universe: pd.DataFrame, bars: dict[str, pd.DataFrame]) -> dict:
+    cfg = MARKETS[key]
+    close = closes(key, bars)
     # a stock missing the latest session would get a stale rank: drop it
     fresh = close.iloc[-1].notna()
     close = close.loc[:, fresh]
@@ -464,6 +479,11 @@ def main(argv=None) -> int:
             bars = {s: b[b.index.dayofweek < 5] for s, b in bars.items()}
         if len(bars) < 0.8 * len(uni):
             raise RuntimeError(f"{key}: only {len(bars)} of {len(uni)} symbols downloaded")
+        missing = latest_missing(key, bars)
+        if missing > (1 - MIN_LATEST_SHARE) * len(bars):
+            print(f"::warning::{key}: {missing} of {len(bars)} stocks have no latest close yet, "
+                  "so this market is left out and the app keeps its last ranking")
+            continue
         result["markets"][key] = build_market(key, uni, bars)
         m = result["markets"][key]
         print(f"{key}: {m['count']} stocks as of {m['asOf']}")
@@ -472,6 +492,8 @@ def main(argv=None) -> int:
                                    "count": m["count"], **found}
         print(f"{key}: {len(found['consolidation'])} consolidating, {len(found['trigger'])} on Smart Trigger")
 
+    if not result["markets"]:
+        raise RuntimeError("no market has complete prices")
     Path(args.out).write_text(json.dumps(result, separators=(",", ":"), allow_nan=False))
     Path(args.setups_out).write_text(json.dumps(screens, separators=(",", ":"), allow_nan=False))
     return 0
