@@ -95,3 +95,22 @@ def test_down_status():
     assert sr.down_status_for([10, 50], False) == ("Weakening", 1)
     assert sr.down_status_for([40, 10], False) == ("Recovering", 0)
     assert sr.down_status_for([40, 60], False) == ("", 0)
+
+
+def test_zero_prices_from_yahoo_count_as_missing(capsys):
+    import json
+
+    import setups as su
+
+    # a flat year, so the stock consolidates and its rise from the low is shown
+    idx = pd.bdate_range("2024-01-01", periods=480)
+    c = 80 + np.random.default_rng(1).normal(0, 0.15, len(idx))
+    b = pd.DataFrame({"Open": c, "Close": c, "High": c * 1.004, "Low": c * 0.996, "Volume": 1e6}, index=idx)
+    b.iloc[-30, b.columns.get_loc("Low")] = 0.0
+    fixed = sr.drop_bad_prices(b, "AAA")
+    assert "AAA" in capsys.readouterr().err
+    assert b["Low"].min() == 0 and fixed["Low"].min() > 75  # the input is left alone
+    assert fixed["Low"].isna().sum() == 1 and (fixed["Volume"] == b["Volume"]).all()
+    a = su.analyse(fixed)
+    assert a["cons"] and a["lo"] > 75 and a["up"] < 5
+    json.dumps(a, allow_nan=False)
