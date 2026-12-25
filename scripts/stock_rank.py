@@ -385,6 +385,23 @@ def refresh_universe_us() -> pd.DataFrame:
     return pd.DataFrame({"symbol": df["symbol"], "name": df["Security"], "sector": df["GICS Sector"]})
 
 
+def drop_bad_prices(b: pd.DataFrame, name: str) -> pd.DataFrame:
+    """Yahoo sometimes sends a price of 0 for one session (25 Dec 2026: a low
+    of 0, so the rise from the 52-week low became infinite and the whole
+    update failed). A price that is not above zero counts as missing."""
+    b = b.copy()
+    for col in ("Open", "High", "Low", "Close"):
+        if col not in b:
+            continue
+        bad = b[col].notna() & ~((b[col] > 0) & np.isfinite(b[col]))
+        if bad.any():
+            days = ", ".join(d.date().isoformat() for d in b.index[bad][:5])
+            print(f"bad price {name}: {col} not above zero on {int(bad.sum())} session(s) ({days}), ignored",
+                  file=sys.stderr)
+            b[col] = b[col].where(~bad)
+    return b
+
+
 def download_bars(symbols: list[str], suffix: str) -> dict[str, pd.DataFrame]:
     import yfinance as yf
 
@@ -406,6 +423,7 @@ def download_bars(symbols: list[str], suffix: str) -> dict[str, pd.DataFrame]:
             except Exception as e:  # noqa: BLE001
                 print(f"retry {t} failed: {e}", file=sys.stderr)
                 continue
+        b = drop_bad_prices(b, t)
         # recent listings still get a short-term rank; the medium-term
         # rank needs a year of prices and is left empty until then
         if len(b) >= MIN_SESSIONS:
