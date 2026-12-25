@@ -114,3 +114,36 @@ def test_zero_prices_from_yahoo_count_as_missing(capsys):
     a = su.analyse(fixed)
     assert a["cons"] and a["lo"] > 75 and a["up"] < 5
     json.dumps(a, allow_nan=False)
+
+
+def test_market_with_too_many_missing_closes_is_left_out(tmp_path, monkeypatch, capsys):
+    import json
+
+    idx = pd.bdate_range("2023-01-02", periods=400)
+    lacking = {"india": 0, "us": 0}
+
+    def fake_download(symbols, suffix):
+        key = "india" if suffix == ".NS" else "us"
+        out = {}
+        for i, s in enumerate(symbols):
+            c = 100 + np.sin(np.arange(len(idx)) / (5 + i)) + i / 10
+            b = pd.DataFrame({"Close": c, "High": c + 1, "Low": c - 1, "Volume": 1e5}, index=idx)
+            out[s] = b.iloc[:-1] if i < lacking[key] else b
+        return out
+
+    monkeypatch.setattr(sr, "download_bars", fake_download)
+    monkeypatch.setattr(sr, "fno_symbols", set)
+
+    def run():
+        out, setups_out = tmp_path / "rank.json", tmp_path / "setups.json"
+        sr.main(["--markets", "india,us", "--out", str(out), "--setups-out", str(setups_out)])
+        a, b = (json.loads(p.read_text())["markets"] for p in (out, setups_out))
+        assert set(a) == set(b)
+        return a
+
+    n = len(pd.read_csv(sr.MARKETS["india"]["universe"]))
+    lacking["india"] = int(n * 0.05)  # a few missing: ranked without them, as before
+    assert run()["india"]["count"] == n - lacking["india"]
+    lacking["india"] += 1
+    assert set(run()) == {"us"}
+    assert "::warning::india" in capsys.readouterr().out
