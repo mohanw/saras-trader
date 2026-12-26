@@ -477,6 +477,7 @@ def main(argv=None) -> int:
             uni["fno"] = uni["symbol"].isin(fno)
             print(f"india: {int(uni['fno'].sum())} of {len(uni)} stocks have F&O")
         bars = download_bars(uni["symbol"].tolist(), cfg["yahoo_suffix"])
+        all_days = bars  # Zone Reclaim needs crypto's weekends for its weekly candles
         if cfg.get("weekdays"):
             bars = {s: b[b.index.dayofweek < 5] for s, b in bars.items()}
         if len(bars) < 0.8 * len(uni):
@@ -493,10 +494,10 @@ def main(argv=None) -> int:
         screens["markets"][key] = {"name": m["name"], "index": m["index"], "asOf": m["asOf"],
                                    "count": m["count"], **found}
         print(f"{key}: {len(found['consolidation'])} consolidating, {len(found['trigger'])} on Smart Trigger")
-        if key == "india":  # Zone Reclaim was tested on NSE stocks only
-            zone = zone_reclaim.build_zone(uni, bars, m, lambda s, info: tv_symbol(cfg, info, s))
-            screens["markets"][key]["zone"] = zone
-            print(f"{key}: {len(zone)} on Zone Reclaim")
+        zone = zone_reclaim.build_zone(uni, all_days, m, lambda s, info: tv_symbol(cfg, info, s),
+                                       ends=zone_reclaim.WEEK_ENDS.get(key))
+        screens["markets"][key]["zone"] = zone
+        print(f"{key}: {len(zone)} on Zone Reclaim")
 
     if not result["markets"]:
         raise RuntimeError("no market has complete prices")
