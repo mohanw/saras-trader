@@ -16,7 +16,8 @@ Differences from the sheet, on purpose:
   nothing is pasted by hand
 
 Run:  python scripts/stock_rank.py            (downloads, writes data/stock-rank.json
-                                               and data/setups.json, see setups.py)
+                                               and data/setups.json, see setups.py
+                                               and zone_reclaim.py)
       python scripts/stock_rank.py --refresh-universe
 The download needs `yfinance`; the ranking functions only need pandas/numpy.
 """
@@ -456,6 +457,7 @@ def main(argv=None) -> int:
     ap.add_argument("--setups-out", default=str(SETUPS_OUT))
     args = ap.parse_args(argv)
     import setups
+    import zone_reclaim
 
     DATA.mkdir(exist_ok=True)
     result = {"generated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
@@ -491,6 +493,10 @@ def main(argv=None) -> int:
         screens["markets"][key] = {"name": m["name"], "index": m["index"], "asOf": m["asOf"],
                                    "count": m["count"], **found}
         print(f"{key}: {len(found['consolidation'])} consolidating, {len(found['trigger'])} on Smart Trigger")
+        if key == "india":  # Zone Reclaim was tested on NSE stocks only
+            zone = zone_reclaim.build_zone(uni, bars, m, lambda s, info: tv_symbol(cfg, info, s))
+            screens["markets"][key]["zone"] = zone
+            print(f"{key}: {len(zone)} on Zone Reclaim")
 
     if not result["markets"]:
         raise RuntimeError("no market has complete prices")

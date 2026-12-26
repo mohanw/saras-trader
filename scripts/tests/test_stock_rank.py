@@ -127,7 +127,7 @@ def test_market_with_too_many_missing_closes_is_left_out(tmp_path, monkeypatch, 
         out = {}
         for i, s in enumerate(symbols):
             c = 100 + np.sin(np.arange(len(idx)) / (5 + i)) + i / 10
-            b = pd.DataFrame({"Close": c, "High": c + 1, "Low": c - 1, "Volume": 1e5}, index=idx)
+            b = pd.DataFrame({"Open": c, "Close": c, "High": c + 1, "Low": c - 1, "Volume": 1e5}, index=idx)
             out[s] = b.iloc[:-1] if i < lacking[key] else b
         return out
 

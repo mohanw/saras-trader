@@ -117,6 +117,15 @@ are not shown. Smart Trigger (review of 13 Dec 2026) adds a breakout and a rank 
 >= 50 and rising or short rank > 80. States: Triggered, Unconfirmed, Near trigger, Back in base. Both views
 are in the app with Stock Rank (see above).
 
+**Zone Reclaim** (India 200 and Up side only, experimental, 27 Dec 2026): `scripts/zone_reclaim.py`, run by the same job,
+adds a `zone` list to `markets.india` in `data/setups.json`. Weekly candles, finished weeks only. Zone = the body of a
+green week at least 1x ATR(14) of the week before, valid for 26 weeks; broken = a weekly close below the zone low;
+reclaim = a green week that closes back inside the zone with Stochastic (5,3,3) crossing up from below 25 in that week
+or the one before; the price then has 2 weeks to return to the zone low; it ends at the zone top, at the low of the
+reclaim week or after 12 weeks. States: Reclaimed, Retested, Zone broken, Reached zone top, Failed, No retest, Timed out
+(ended ones stay 2 weeks). The rules are frozen (Mohan): do not tune them. The edge is not proven, so the page shows no
+win rates or returns.
+
 **Security tags:** the `<head>` starts with a Content-Security-Policy meta tag, a referrer policy and a
 small script that hides the page when another site puts it in a frame (GitHub Pages can't send headers).
 A new outside script, font, frame or API host must be added to that policy, or the browser blocks it.
