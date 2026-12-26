@@ -40,7 +40,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 **Hosting:** GitHub Pages from `main`, custom domain via `CNAME` (`saras-trader.com`), `.nojekyll` present.
 Push to `main` = live in about a minute once Pages is switched on.
 
-**Structure:** one self-contained `index.html` (includes base64 images), no build step. It was
+**Structure:** one `index.html` (page, styles and script) plus the pictures in `images/`, no build step. It was
 split out of `mohanw/saras-global-site` on 7 December 2026, with that repository's history kept.
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
   time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#rank` (Asset Ranking: description and sign-in button; the tool itself is in the app), `#suite` (Trader Suite overview, free trial and price line), `#simulator`, `#trader`, `#prism`, `#portfolio` (MagixPortfolio, the fourth product since 13 Dec 2026), `#academy` (Trading Academy, free for members in the app; since 24 Dec 2026), `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
@@ -48,6 +48,9 @@ split out of `mohanw/saras-global-site` on 7 December 2026, with that repository
 - Each page except home gets a dark "band" header automatically; its eyebrow text comes from the
   `labels` map in the script.
 - Sign-in, sign-up and the products themselves are on the app at `https://app.saras-trader.com`.
+- **Pictures:** separate files in `images/`, never base64 inside the page (26 Dec 2026). Below the first screen use `loading="lazy"`
+  (written before `src`) with `width` and `height`; big ones also get a 900 px wide copy (`<name>-900.webp`) in `srcset`. Indicator screenshots
+  are in `images/indicators/` and listed in `IMG` in the script as `[name, width, height]`.
 - CSS tokens on `:root`, dark mode via `prefers-color-scheme` and `data-theme`. Building blocks:
   `.panel`, `.two`, `.cols`, `.btn` / `.btn.pri`, `.eyebrow`, `.lead`, `.note`, `ol.flow`, `.rs`
   (red first letter "S"), and `.tryit`, the free trial and price panel.
