@@ -34,7 +34,8 @@ SHOW_ENDED_WEEKS = 2      # keep a finished setup on the page this long
 MIN_WEEKS = 60
 MIN_PRICE = 0.0001         # coins below this have prices of only 1 to 3 digits, too coarse for weekly levels
 WEEK_ENDS = {"us": pd.Timedelta(days=4, hours=22), "global": pd.Timedelta(days=4, hours=22),
-             "crypto": pd.Timedelta(days=7)}
+             "crypto": pd.Timedelta(days=7), "ai": pd.Timedelta(days=4, hours=22),
+             "commodities": pd.Timedelta(days=4, hours=22), "indices": pd.Timedelta(days=4, hours=22)}
 STATES = ("Reclaimed", "Retested", "Zone broken", "Reached zone top", "Failed", "No retest", "Timed out")
 
 
