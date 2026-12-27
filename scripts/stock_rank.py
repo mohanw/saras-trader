@@ -56,6 +56,9 @@ MIN_SESSIONS = 60
 # Below this share of stocks with the latest close, the market is left out of
 # the upload and the app keeps the ranking it has.
 MIN_LATEST_SHARE = 0.95
+# Yahoo rounds coin prices to 6 decimals. Below this price that leaves only one
+# or two digits, so these coins take their prices from Binance (8 decimals).
+TINY_PRICE = 0.0001
 
 MARKETS = {
     "india": {
@@ -449,6 +452,38 @@ def download_bars(symbols: list[str], suffix: str) -> dict[str, pd.DataFrame]:
     return out
 
 
+def binance_bars(symbol: str) -> pd.DataFrame:
+    """Two years of daily candles (UTC days, like Yahoo's) from Binance's
+    public market data."""
+    raw = json.loads(fetch(f"https://data-api.binance.vision/api/v3/klines?symbol={symbol}&interval=1d&limit=731"))
+    b = pd.DataFrame([r[1:6] for r in raw], columns=["Open", "High", "Low", "Close", "Volume"], dtype=float)
+    b.index = pd.to_datetime([r[0] for r in raw], unit="ms")
+    return b
+
+
+def fix_tiny_prices(universe: pd.DataFrame, bars: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    """Replace the candles of coins under TINY_PRICE with Binance's. A coin
+    Binance can't give is left out: no rank is better than one made from
+    rounded prices."""
+    tv = universe.set_index("symbol")["tv"]
+    out = {}
+    for s, b in bars.items():
+        if b["Close"].dropna().iloc[-1] < TINY_PRICE:
+            pair = tv[s].split(":")[1] + "T"  # CRYPTO:SHIBUSD -> SHIBUSDT
+            try:
+                # never a day newer than Yahoo's last one: that day would be
+                # missing for every other coin
+                b = drop_bad_prices(binance_bars(pair), pair).loc[:b.index[-1]]
+                if len(b) < MIN_SESSIONS:
+                    raise ValueError(f"only {len(b)} sessions")
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::{s}: no Binance prices ({e}), so this coin is left out")
+                continue
+            print(f"{s}: prices from Binance ({pair}), {len(b)} days")
+        out[s] = b
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh-universe", action="store_true")
@@ -477,6 +512,8 @@ def main(argv=None) -> int:
             uni["fno"] = uni["symbol"].isin(fno)
             print(f"india: {int(uni['fno'].sum())} of {len(uni)} stocks have F&O")
         bars = download_bars(uni["symbol"].tolist(), cfg["yahoo_suffix"])
+        if key == "crypto":
+            bars = fix_tiny_prices(uni, bars)
         all_days = bars  # Zone Reclaim needs crypto's weekends for its weekly candles
         if cfg.get("weekdays"):
             bars = {s: b[b.index.dayofweek < 5] for s, b in bars.items()}

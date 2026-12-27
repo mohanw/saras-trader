@@ -32,7 +32,7 @@ ZONE_LIFE, RETEST_WEEKS, HOLD_WEEKS = 26, 2, 12
 STOCH, OVERSOLD, CROSS_WEEKS = (5, 3, 3), 25, 2
 SHOW_ENDED_WEEKS = 2      # keep a finished setup on the page this long
 MIN_WEEKS = 60
-MIN_PRICE = 0.0001         # Yahoo rounds to 6 decimals: below this a weekly candle is mostly rounding
+MIN_PRICE = 0.0001         # coins below this have prices of only 1 to 3 digits, too coarse for weekly levels
 WEEK_ENDS = {"us": pd.Timedelta(days=4, hours=22), "global": pd.Timedelta(days=4, hours=22),
              "crypto": pd.Timedelta(days=7)}
 STATES = ("Reclaimed", "Retested", "Zone broken", "Reached zone top", "Failed", "No retest", "Timed out")
