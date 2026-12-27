@@ -59,6 +59,10 @@ MIN_LATEST_SHARE = 0.95
 # Yahoo rounds coin prices to 6 decimals. Below this price that leaves only one
 # or two digits, so these coins take their prices from Binance (8 decimals).
 TINY_PRICE = 0.0001
+# A close this many times higher or lower than the one before, back near the
+# old level within SPIKE_DAYS sessions, is a data error (see drop_spikes).
+SPIKE_FACTOR = 3
+SPIKE_DAYS = 5
 
 MARKETS = {
     "india": {
@@ -97,6 +101,34 @@ MARKETS = {
         # crypto trades every day: keep weekday closes so look-backs count
         # the same sessions (and months) as the other markets
         "weekdays": True,
+    },
+    "ai": {
+        "name": "AI 100",
+        "index": "100 large companies behind AI, from chips to robots (chosen by hand)",
+        "universe": DATA / "universe-ai.csv",
+        "yahoo_suffix": "",
+        "tv_prefix": "",
+        "ffill": 5,  # listed in several countries, each with its own holidays
+        "curated": True,
+    },
+    "commodities": {
+        "name": "Commodities",
+        "index": "Single-commodity funds in US dollars (chosen by hand)",
+        # funds, not futures: a continuous future jumps when the contract changes
+        "universe": DATA / "universe-commodities.csv",
+        "yahoo_suffix": "",
+        "tv_prefix": "",
+        "ffill": 5,
+        "curated": True,
+    },
+    "indices": {
+        "name": "World Indices 50",
+        "index": "50 stock market indices (funds where Yahoo has no index), each in its own currency",
+        "universe": DATA / "universe-indices.csv",
+        "yahoo_suffix": "",
+        "tv_prefix": "",
+        "ffill": 5,
+        "curated": True,
     },
 }
 
@@ -421,6 +453,35 @@ def drop_bad_prices(b: pd.DataFrame, name: str) -> pd.DataFrame:
     return b
 
 
+def drop_spikes(b: pd.DataFrame, name: str) -> pd.DataFrame:
+    """Yahoo sometimes gets a few sessions wrong by a whole factor. The TOPIX
+    ETF (1306.T) showed a tenth of its price on 30 and 31 March 2026, around a
+    10:1 split, which gave it false ranks and a false 52-week low. Such
+    sessions count as missing."""
+    c = b["Close"].dropna()
+    v = c.to_numpy()
+    bad: list[int] = []
+    i = 1
+    while i < len(v):
+        if 1 / SPIKE_FACTOR <= v[i] / v[i - 1] <= SPIKE_FACTOR:
+            i += 1
+            continue
+        back = next((j for j in range(i + 1, min(i + SPIKE_DAYS, len(v) - 1) + 1)
+                     if 0.75 <= v[j] / v[i - 1] <= 1 / 0.75), None)
+        if back is None:
+            i += 1  # the new level holds: a real move, left alone
+            continue
+        bad += range(i, back)
+        i = back + 1
+    if not bad:
+        return b
+    days = c.index[bad]
+    print(f"price spike {name}: {len(days)} session(s) from {days[0].date().isoformat()} ignored", file=sys.stderr)
+    b = b.copy()
+    b.loc[days, [x for x in ("Open", "High", "Low", "Close") if x in b]] = np.nan
+    return b
+
+
 def download_bars(symbols: list[str], suffix: str) -> dict[str, pd.DataFrame]:
     import yfinance as yf
 
@@ -442,7 +503,7 @@ def download_bars(symbols: list[str], suffix: str) -> dict[str, pd.DataFrame]:
             except Exception as e:  # noqa: BLE001
                 print(f"retry {t} failed: {e}", file=sys.stderr)
                 continue
-        b = drop_bad_prices(b, t)
+        b = drop_spikes(drop_bad_prices(b, t), t)
         # recent listings still get a short-term rank; the medium-term
         # rank needs a year of prices and is left empty until then
         if len(b) >= MIN_SESSIONS:
@@ -487,7 +548,7 @@ def fix_tiny_prices(universe: pd.DataFrame, bars: dict[str, pd.DataFrame]) -> di
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh-universe", action="store_true")
-    ap.add_argument("--markets", default="india,us,global,crypto")
+    ap.add_argument("--markets", default=",".join(MARKETS))
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--setups-out", default=str(SETUPS_OUT))
     args = ap.parse_args(argv)

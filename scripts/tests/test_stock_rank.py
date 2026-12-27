@@ -169,3 +169,35 @@ def test_tiny_coins_take_binance_prices_or_are_left_out(monkeypatch, capsys):
     assert out["BTC-USD"] is bars["BTC-USD"]
     assert out["SHIB-USD"]["Close"].iloc[-1] == 3.17e-6 and out["SHIB-USD"].index.equals(idx)
     assert "::warning::PEPE24478-USD" in capsys.readouterr().out
+
+
+def test_a_wrong_factor_for_a_few_sessions_is_dropped(capsys):
+    idx = pd.bdate_range("2026-01-05", periods=60)
+    c = pd.Series(380.0, index=idx) + np.arange(60) / 10
+    b = pd.DataFrame({"Open": c, "High": c, "Low": c, "Close": c, "Volume": 1.0})
+    wrong = b.copy()
+    wrong.iloc[30:32, :4] /= 10  # 1306.T, 30 and 31 March 2026
+    fixed = sr.drop_spikes(wrong, "1306.T")
+    assert fixed["Close"].isna().sum() == 2 and fixed["Low"].min() > 370
+    assert wrong["Close"].min() < 40  # the input is left alone
+    assert "1306.T: 2 session(s)" in capsys.readouterr().err
+    assert sr.drop_spikes(b, "x") is b
+    crash = b.copy()
+    crash.iloc[30:, :4] /= 10  # stays there: a real move, kept
+    assert sr.drop_spikes(crash, "x") is crash
+    late = b.copy()
+    late.iloc[-1:, :4] /= 10  # no later session to compare with
+    assert sr.drop_spikes(late, "x") is late
+
+
+def test_hand_picked_lists_are_complete():
+    import zone_reclaim as zr
+
+    size = {"global": 198, "crypto": 50, "ai": 100, "commodities": 24, "indices": 50}
+    assert {k for k, m in sr.MARKETS.items() if m.get("curated")} == set(size)
+    for key, n in size.items():
+        uni = pd.read_csv(sr.MARKETS[key]["universe"])
+        assert list(uni.columns) == ["symbol", "name", "sector", "tv"] and len(uni) == n, key
+        assert uni["symbol"].is_unique and uni["name"].is_unique and not uni.isna().any().any(), key
+        assert uni["tv"].str.match(r"^[A-Z]+:\S+$").all() and uni["tv"].is_unique, key
+        assert key in zr.WEEK_ENDS, key

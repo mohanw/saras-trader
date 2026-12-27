@@ -1,0 +1,101 @@
+symbol,name,sector,tv
+NVDA,Nvidia,AI chips and memory,NASDAQ:NVDA
+AVGO,Broadcom,AI chips and memory,NASDAQ:AVGO
+TSM,TSMC (Taiwan),AI chips and memory,NYSE:TSM
+AMD,AMD,AI chips and memory,NASDAQ:AMD
+MU,Micron Technology,AI chips and memory,NASDAQ:MU
+005930.KS,Samsung Electronics (South Korea),AI chips and memory,KRX:005930
+000660.KS,SK hynix (South Korea),AI chips and memory,KRX:000660
+INTC,Intel,AI chips and memory,NASDAQ:INTC
+QCOM,Qualcomm,AI chips and memory,NASDAQ:QCOM
+ARM,Arm Holdings (UK),AI chips and memory,NASDAQ:ARM
+MRVL,Marvell Technology,AI chips and memory,NASDAQ:MRVL
+2454.TW,MediaTek (Taiwan),AI chips and memory,TWSE:2454
+688256.SS,Cambricon (China),AI chips and memory,SSE:688256
+688041.SS,Hygon (China),AI chips and memory,SSE:688041
+CBRS,Cerebras Systems,AI chips and memory,NASDAQ:CBRS
+ALAB,Astera Labs,AI chips and memory,NASDAQ:ALAB
+CRDO,Credo Technology,AI chips and memory,NASDAQ:CRDO
+MPWR,Monolithic Power Systems,AI chips and memory,NASDAQ:MPWR
+SNDK,Sandisk,AI chips and memory,NASDAQ:SNDK
+285A.T,Kioxia (Japan),AI chips and memory,TSE:285A
+ASML,ASML (Netherlands),Chip equipment and design,NASDAQ:ASML
+AMAT,Applied Materials,Chip equipment and design,NASDAQ:AMAT
+LRCX,Lam Research,Chip equipment and design,NASDAQ:LRCX
+KLAC,KLA,Chip equipment and design,NASDAQ:KLAC
+8035.T,Tokyo Electron (Japan),Chip equipment and design,TSE:8035
+6857.T,Advantest (Japan),Chip equipment and design,TSE:6857
+6146.T,Disco (Japan),Chip equipment and design,TSE:6146
+TER,Teradyne,Chip equipment and design,NASDAQ:TER
+ASM.AS,ASM International (Netherlands),Chip equipment and design,EURONEXT:ASM
+BESI.AS,BE Semiconductor (Netherlands),Chip equipment and design,EURONEXT:BESI
+042700.KS,Hanmi Semiconductor (South Korea),Chip equipment and design,KRX:042700
+SNPS,Synopsys,Chip equipment and design,NASDAQ:SNPS
+CDNS,Cadence Design Systems,Chip equipment and design,NASDAQ:CDNS
+ANET,Arista Networks,"Servers, networks and storage",NYSE:ANET
+DELL,Dell Technologies,"Servers, networks and storage",NYSE:DELL
+CSCO,Cisco,"Servers, networks and storage",NASDAQ:CSCO
+HPE,Hewlett Packard Enterprise,"Servers, networks and storage",NYSE:HPE
+SMCI,Super Micro Computer,"Servers, networks and storage",NASDAQ:SMCI
+CLS,Celestica (Canada),"Servers, networks and storage",NYSE:CLS
+2317.TW,Hon Hai / Foxconn (Taiwan),"Servers, networks and storage",TWSE:2317
+2382.TW,Quanta Computer (Taiwan),"Servers, networks and storage",TWSE:2382
+6669.TW,Wiwynn (Taiwan),"Servers, networks and storage",TWSE:6669
+3231.TW,Wistron (Taiwan),"Servers, networks and storage",TWSE:3231
+601138.SS,Foxconn Industrial Internet (China),"Servers, networks and storage",SSE:601138
+STX,Seagate,"Servers, networks and storage",NASDAQ:STX
+WDC,Western Digital,"Servers, networks and storage",NASDAQ:WDC
+P,Everpure,"Servers, networks and storage",NYSE:P
+APH,Amphenol,"Servers, networks and storage",NYSE:APH
+GLW,Corning,"Servers, networks and storage",NYSE:GLW
+COHR,Coherent,"Servers, networks and storage",NYSE:COHR
+LITE,Lumentum,"Servers, networks and storage",NASDAQ:LITE
+CIEN,Ciena,"Servers, networks and storage",NYSE:CIEN
+FN,Fabrinet,"Servers, networks and storage",NYSE:FN
+300308.SZ,Zhongji Innolight (China),"Servers, networks and storage",SZSE:300308
+300502.SZ,Eoptolink (China),"Servers, networks and storage",SZSE:300502
+5803.T,Fujikura (Japan),"Servers, networks and storage",TSE:5803
+MSFT,Microsoft,Cloud and data centres,NASDAQ:MSFT
+GOOGL,Alphabet,Cloud and data centres,NASDAQ:GOOGL
+AMZN,Amazon,Cloud and data centres,NASDAQ:AMZN
+ORCL,Oracle,Cloud and data centres,NYSE:ORCL
+META,Meta Platforms,Cloud and data centres,NASDAQ:META
+BABA,Alibaba (China),Cloud and data centres,NYSE:BABA
+0700.HK,Tencent (China),Cloud and data centres,HKEX:700
+BIDU,Baidu (China),Cloud and data centres,NASDAQ:BIDU
+CRWV,CoreWeave,Cloud and data centres,NASDAQ:CRWV
+NBIS,Nebius (Netherlands),Cloud and data centres,NASDAQ:NBIS
+IREN,IREN (Australia),Cloud and data centres,NASDAQ:IREN
+DLR,Digital Realty,Cloud and data centres,NYSE:DLR
+EQIX,Equinix,Cloud and data centres,NASDAQ:EQIX
+VRT,Vertiv,Power and cooling,NYSE:VRT
+ETN,Eaton,Power and cooling,NYSE:ETN
+GEV,GE Vernova,Power and cooling,NYSE:GEV
+SU.PA,Schneider Electric (France),Power and cooling,EURONEXT:SU
+ENR.DE,Siemens Energy (Germany),Power and cooling,XETR:ENR
+2308.TW,Delta Electronics (Taiwan),Power and cooling,TWSE:2308
+CEG,Constellation Energy,Power and cooling,NASDAQ:CEG
+VST,Vistra,Power and cooling,NYSE:VST
+BE,Bloom Energy,Power and cooling,NYSE:BE
+MOD,Modexus Solutions,Power and cooling,NYSE:MOD
+3017.TW,Asia Vital Components (Taiwan),Power and cooling,TWSE:3017
+ANT,Anthropic,AI models and software,NASDAQ:ANT
+SPCX,SpaceX (owns xAI),AI models and software,NASDAQ:SPCX
+PLTR,Palantir,AI models and software,NASDAQ:PLTR
+SNOW,Snowflake,AI models and software,NYSE:SNOW
+NOW,ServiceNow,AI models and software,NYSE:NOW
+CRM,Salesforce,AI models and software,NYSE:CRM
+ADBE,Adobe,AI models and software,NASDAQ:ADBE
+DDOG,Datadog,AI models and software,NASDAQ:DDOG
+APP,AppLovin,AI models and software,NASDAQ:APP
+IBM,IBM,AI models and software,NYSE:IBM
+2513.HK,Z.ai / Zhipu (China),AI models and software,HKEX:2513
+0100.HK,MiniMax (China),AI models and software,HKEX:100
+TSLA,Tesla,Robotics and vehicles,NASDAQ:TSLA
+ISRG,Intuitive Surgical,Robotics and vehicles,NASDAQ:ISRG
+6954.T,Fanuc (Japan),Robotics and vehicles,TSE:6954
+ABBN.SW,ABB (Switzerland),Robotics and vehicles,SIX:ABBN
+ROK,Rockwell Automation,Robotics and vehicles,NYSE:ROK
+9660.HK,Horizon Robotics (China),Robotics and vehicles,HKEX:9660
+AUR,Aurora Innovation,Robotics and vehicles,NASDAQ:AUR
+9880.HK,UBTech Robotics (China),Robotics and vehicles,HKEX:9880

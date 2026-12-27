@@ -108,6 +108,17 @@ weekday closes are kept, so look-backs count the same sessions as the other mark
 significant digits. Coins under $0.0001 (SHIB, PEPE, BONK) take their prices from Binance (`data-api.binance.vision`, USDT pairs), because Yahoo
 rounds to 6 decimals; if Binance can't be reached they are left out of that run (`fix_tiny_prices`, 27 Dec 2026).
 
+**AI 100, World Indices 50 and Commodities** (27 Dec 2026, Mohan): three more markets on all four views, lists edited by hand.
+- `data/universe-ai.csv`: 100 companies from all countries whose products AI runs on, is built with or is sold as, in seven groups; market value of
+  about $5 billion or more when chosen; one listing each. Review every quarter. New listings (Anthropic) start with their 60th session.
+- `data/universe-indices.csv`: 50 stock market indices of 43 countries, a fund where Yahoo has no index history. They stay in Global 200 too.
+- `data/universe-commodities.csv`: 24 single-commodity funds in US dollars, not futures: a continuous future jumps when its contract changes
+  (lean hogs -18% in one day on 15 Aug 2025). KRBN is not used for carbon: Yahoo did not record its yearly payout, which looks like a 12% fall.
+  Commodities without a fund that has a year of prices on Yahoo (heating oil, soybean oil, lumber, orange juice, iron ore, rice) are left out.
+
+**Wrong prices from Yahoo:** a price of zero counts as missing (`drop_bad_prices`), and so do up to 5 sessions that are wrong by a factor of 3 or
+more and then return (`drop_spikes`; the TOPIX ETF on 30 and 31 March 2026, around its 10:1 split).
+
 **Consolidation and Smart Trigger:** the same job also writes
 `data/setups.json` (`scripts/setups.py`, same India 200 / US 200 prices). Consolidation is Mohan's
 "SP500 Consolidated Breakout Strategy" sheet as it is: 52-week low after the 52-week high, all five
@@ -118,14 +129,14 @@ are not shown. Smart Trigger (review of 13 Dec 2026) adds a breakout and a rank 
 >= 50 and rising or short rank > 80. States: Triggered, Unconfirmed, Near trigger, Back in base. Both views
 are in the app with Stock Rank (see above).
 
-**Zone Reclaim** (all four markets, Up side only, experimental, 27 Dec 2026): `scripts/zone_reclaim.py`, run by the same job,
+**Zone Reclaim** (all markets, Up side only, experimental, 27 Dec 2026): `scripts/zone_reclaim.py`, run by the same job,
 adds a `zone` list to each market in `data/setups.json`. Weekly candles, finished weeks only. Zone = the body of a
 green week at least 1x ATR(14) of the week before, valid for 26 weeks; broken = a weekly close below the zone low;
 reclaim = a green week that closes back inside the zone with Stochastic (5,3,3) crossing up from below 25 in that week
 or the one before; the price then has 2 weeks to return to the zone low; it ends at the zone top, at the low of the
 reclaim week or after 12 weeks. States: Reclaimed, Retested, Zone broken, Reached zone top, Failed, No retest, Timed out
 (ended ones stay 2 weeks). The rules are frozen (Mohan): do not tune them. They were tested on NSE stocks only, and the page says so.
-A week is finished after Friday's close in India, on Friday 22:00 UTC for US and Global, and at the end of Sunday (UTC) for Crypto,
+A week is finished after Friday's close in India, on Friday 22:00 UTC for the other markets, and at the end of Sunday (UTC) for Crypto,
 whose weekly candles include the weekend (`WEEK_ENDS`). Coins under $0.0001 (SHIB, PEPE, BONK) are left out: their prices have only 1 to 3 digits, too few for weekly levels. The edge is not proven, so the page shows no
 win rates or returns.
 
