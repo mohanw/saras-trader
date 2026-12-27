@@ -9,7 +9,14 @@
 * it ends at the zone top, at the low of the reclaim week, or after HOLD_WEEKS
 
 Only finished weeks are used. Same rules as the Pine script "Weekly Zone
-Reclaim + Stoch" (retest mode). Tested on NSE stocks only.
+Reclaim + Stoch" (retest mode). The rules were tested on NSE stocks only; the
+other markets use them unchanged (Mohan, 27 Dec 2026).
+
+WEEK_ENDS says when a market's week is over, counted from Monday 00:00 UTC, so
+that the job's Friday 11:30 UTC run never takes a session still trading in
+Europe or the US for a finished week. Crypto weeks run Monday to Sunday and
+need the weekend's bars. India is not listed: its Friday session is over
+before every run, so weekly() goes by the bars.
 """
 from __future__ import annotations
 
@@ -25,11 +32,17 @@ ZONE_LIFE, RETEST_WEEKS, HOLD_WEEKS = 26, 2, 12
 STOCH, OVERSOLD, CROSS_WEEKS = (5, 3, 3), 25, 2
 SHOW_ENDED_WEEKS = 2      # keep a finished setup on the page this long
 MIN_WEEKS = 60
+MIN_PRICE = 0.0001         # Yahoo rounds to 6 decimals: below this a weekly candle is mostly rounding
+WEEK_ENDS = {"us": pd.Timedelta(days=4, hours=22), "global": pd.Timedelta(days=4, hours=22),
+             "crypto": pd.Timedelta(days=7)}
 STATES = ("Reclaimed", "Retested", "Zone broken", "Reached zone top", "Failed", "No retest", "Timed out")
 
 
-def weekly(bars: pd.DataFrame, today: dt.date | None = None) -> pd.DataFrame:
-    """Daily bars to finished Monday-Friday weeks, dated by their first session."""
+def weekly(bars: pd.DataFrame, today: dt.date | None = None, ends: pd.Timedelta | None = None,
+           now: pd.Timestamp | None = None) -> pd.DataFrame:
+    """Daily bars to finished weeks, dated by their first session. `ends` is the
+    market's WEEK_ENDS value (compared with `now`, UTC); without it a week is
+    over with its Friday bar, or from the Saturday on."""
     b = bars.sort_index()
     b = b.dropna(subset=["Open", "High", "Low", "Close"])
     if b.empty:
@@ -42,6 +55,9 @@ def weekly(bars: pd.DataFrame, today: dt.date | None = None) -> pd.DataFrame:
     last = idx[-1]
     today = today or dt.datetime.now(dt.timezone.utc).date()
     week_over = last.dayofweek >= 4 or today > w.index[-1].end_time.date() - dt.timedelta(days=2)
+    if ends is not None:
+        now = now or pd.Timestamp.now(tz="UTC").tz_localize(None)
+        week_over = now >= w.index[-1].start_time + ends
     if not week_over:
         w = w.iloc[:-1]
     return w.set_index("first")
@@ -129,9 +145,10 @@ def run(w: pd.DataFrame) -> tuple[list[dict], dict | None]:
     return setups, (zone if zone and zone["broken"] and cur is None else None)
 
 
-def analyse(bars: pd.DataFrame, today: dt.date | None = None) -> dict | None:
+def analyse(bars: pd.DataFrame, today: dt.date | None = None, ends: pd.Timedelta | None = None,
+            now: pd.Timestamp | None = None) -> dict | None:
     """The stock's row for the page, or None when there is nothing to show."""
-    w = weekly(bars, today)
+    w = weekly(bars, today, ends, now)
     if len(w) < MIN_WEEKS:
         return None
     setups, waiting = run(w)
@@ -152,7 +169,8 @@ def analyse(bars: pd.DataFrame, today: dt.date | None = None) -> dict | None:
 
 
 def build_zone(universe: pd.DataFrame, bars: dict[str, pd.DataFrame], ranked: dict, tv,
-               today: dt.date | None = None) -> list[dict]:
+               today: dt.date | None = None, ends: pd.Timedelta | None = None,
+               now: pd.Timestamp | None = None) -> list[dict]:
     """The page's rows for one market: stocks in today's ranking only, by
     state, then by medium-term Stock Rank (highest first, no rank last).
     `ranked` and `tv` are as in setups.build_setups."""
@@ -163,7 +181,9 @@ def build_zone(universe: pd.DataFrame, bars: dict[str, pd.DataFrame], ranked: di
     for s, b in bars.items():
         if s not in med and s not in sho:
             continue  # not in today's ranking (stale price)
-        a = analyse(b, today)
+        if b["Close"].dropna().iloc[-1] < MIN_PRICE:
+            continue
+        a = analyse(b, today, ends, now)
         if a is None:
             continue
         rows.append({

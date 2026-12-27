@@ -77,3 +77,36 @@ def test_rows_for_the_page():
     assert c["dist"] == 3.4 and c["tv"] == "NSE:C" and c["fno"] is True and c["retest"] is None
     assert b["fail"] is None and b["date"] is None
     json.dumps(rows, allow_nan=False)
+
+
+def test_each_market_has_its_own_week_end():
+    ts = pd.Timestamp
+    idx = pd.bdate_range("2026-12-07", "2026-12-18")  # two weeks, the last bar on a Friday
+    b = pd.DataFrame({"Open": 1.0, "High": 2.0, "Low": 0.5, "Close": 1.5}, index=idx)
+    us = zr.WEEK_ENDS["us"]
+    # Friday 11:30 UTC: Europe is still trading, so the week is not finished; at 22:30 it is
+    assert len(zr.weekly(b, ends=us, now=ts("2026-12-18 11:30"))) == 1
+    assert len(zr.weekly(b, ends=us, now=ts("2026-12-18 22:30"))) == 2
+    # a holiday on the Friday
+    assert len(zr.weekly(b.iloc[:-1], ends=us, now=ts("2026-12-18 22:30"))) == 2
+    assert "india" not in zr.WEEK_ENDS
+
+
+def test_crypto_weeks_end_on_sunday():
+    ts = pd.Timestamp
+    idx = pd.date_range("2026-12-07", "2026-12-20")  # two weeks of seven days
+    b = pd.DataFrame({"Open": 1.0, "High": 2.0, "Low": 0.5, "Close": 1.5}, index=idx)
+    b.loc["2026-12-13", ["Low", "Close"]] = [0.1, 1.9]
+    end = zr.WEEK_ENDS["crypto"]
+    assert len(zr.weekly(b, ends=end, now=ts("2026-12-20 12:00"))) == 1  # Sunday still trading
+    w = zr.weekly(b, ends=end, now=ts("2026-12-21 11:30"))
+    assert len(w) == 2 and w["Close"].iloc[0] == 1.9 and w["Low"].iloc[0] == 0.1  # the weekend counts
+
+
+def test_prices_too_small_for_yahoo_are_left_out():
+    w = weeks()
+    w = pd.concat([w.iloc[:1].set_axis([w.index[0] - pd.Timedelta(weeks=k)]) for k in range(20, 0, -1)] + [w])
+    bars = {"A": daily(w.iloc[:-1]), "PEPE-USD": daily(w.iloc[:-1]) * 1e-9}
+    uni = pd.DataFrame({"symbol": list(bars), "name": "Name", "sector": "Sec"})
+    ranked = {"horizons": {"medium": {"rows": [{"s": s, "rank": 50} for s in bars]}, "short": {"rows": []}}}
+    assert [r["s"] for r in zr.build_zone(uni, bars, ranked, "")] == ["A"]
