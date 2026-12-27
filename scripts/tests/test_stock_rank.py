@@ -147,3 +147,25 @@ def test_market_with_too_many_missing_closes_is_left_out(tmp_path, monkeypatch, 
     lacking["india"] += 1
     assert set(run()) == {"us"}
     assert "::warning::india" in capsys.readouterr().out
+
+
+def test_tiny_coins_take_binance_prices_or_are_left_out(monkeypatch, capsys):
+    import json
+
+    idx = pd.date_range("2026-01-01", periods=100)
+    flat = pd.DataFrame({c: 3e-6 for c in ("Open", "High", "Low", "Close", "Volume")}, index=idx)
+    bars = {"BTC-USD": flat * 1e10, "SHIB-USD": flat, "PEPE24478-USD": flat}
+    uni = pd.DataFrame({"symbol": list(bars), "tv": ["CRYPTO:BTCUSD", "CRYPTO:SHIBUSD", "CRYPTO:PEPEUSD"]})
+
+    def fake_fetch(url):
+        if "symbol=SHIBUSDT" not in url:
+            raise OSError("not reachable")
+        return json.dumps([[int(d.timestamp() * 1000), "0.00000322", "0.00000323", "0.00000313", "0.00000317", "5", 0]
+                           for d in idx.append(idx[-1:] + pd.Timedelta(days=1))]).encode()
+
+    monkeypatch.setattr(sr, "fetch", fake_fetch)
+    out = sr.fix_tiny_prices(uni, bars)
+    assert list(out) == ["BTC-USD", "SHIB-USD"]
+    assert out["BTC-USD"] is bars["BTC-USD"]
+    assert out["SHIB-USD"]["Close"].iloc[-1] == 3.17e-6 and out["SHIB-USD"].index.equals(idx)
+    assert "::warning::PEPE24478-USD" in capsys.readouterr().out

@@ -105,7 +105,8 @@ holidays compare the same dates.
 **Crypto 50** (fourth market tab, 13 Dec 2026): 50 large crypto assets by market value, without stablecoins,
 in `data/universe-crypto.csv` (chosen by hand, Yahoo `XXX-USD` tickers, TradingView `CRYPTO:XXXUSD`). Only
 weekday closes are kept, so look-backs count the same sessions as the other markets. Prices below 1 keep 4
-significant digits.
+significant digits. Coins under $0.0001 (SHIB, PEPE, BONK) take their prices from Binance (`data-api.binance.vision`, USDT pairs), because Yahoo
+rounds to 6 decimals; if Binance can't be reached they are left out of that run (`fix_tiny_prices`, 27 Dec 2026).
 
 **Consolidation and Smart Trigger:** the same job also writes
 `data/setups.json` (`scripts/setups.py`, same India 200 / US 200 prices). Consolidation is Mohan's
@@ -125,7 +126,7 @@ or the one before; the price then has 2 weeks to return to the zone low; it ends
 reclaim week or after 12 weeks. States: Reclaimed, Retested, Zone broken, Reached zone top, Failed, No retest, Timed out
 (ended ones stay 2 weeks). The rules are frozen (Mohan): do not tune them. They were tested on NSE stocks only, and the page says so.
 A week is finished after Friday's close in India, on Friday 22:00 UTC for US and Global, and at the end of Sunday (UTC) for Crypto,
-whose weekly candles include the weekend (`WEEK_ENDS`). Coins under $0.0001 (SHIB, PEPE, BONK) are left out: Yahoo rounds their prices to 6 decimals. The edge is not proven, so the page shows no
+whose weekly candles include the weekend (`WEEK_ENDS`). Coins under $0.0001 (SHIB, PEPE, BONK) are left out: their prices have only 1 to 3 digits, too few for weekly levels. The edge is not proven, so the page shows no
 win rates or returns.
 
 **Security tags:** the `<head>` starts with a Content-Security-Policy meta tag, a referrer policy and a
