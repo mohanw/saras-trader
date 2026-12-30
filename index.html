@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <!-- Security (fix 11, 9 Dec 2026). GitHub Pages cannot send headers, so the policy is set here.
      Add any new outside script, font, frame or API host to this list, or the browser will block it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://app.saras-trader.com https://app.saras-global.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://app.saras-trader.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://app.saras-trader.com https://app.saras-global.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' https://app.saras-trader.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.replace(window.location.href)}catch(e){}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -39,8 +39,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 main{max-width:1160px;margin:auto;padding:0 24px}
 section.pg{display:none;padding:56px 0 88px}section.pg.on{display:block}#home{padding-top:0}
 .heroband{background:var(--navy);color:#fff;box-shadow:0 0 0 100vmax var(--navy);clip-path:inset(0 -100vmax);margin-bottom:64px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:72px 0 40px}
-.hero h1{font-size:clamp(40px,5.4vw,68px);line-height:1.05;color:#fff}.hero .lead{color:#b9c6d4}
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:44px;align-items:center;padding:72px 0 40px}
+.hero h1{font-size:clamp(40px,4.6vw,56px);line-height:1.05;color:#fff}.hero .lead{color:#b9c6d4}
 .viz svg{width:100%;height:auto;display:block}
 .lead{font-size:19px;color:var(--mute);max-width:62ch}
 .btn{display:inline-block;padding:11px 20px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font:500 14.5px "IBM Plex Sans",sans-serif;cursor:pointer;margin:0 10px 10px 0}
@@ -183,7 +183,9 @@ footer a{display:block;color:#b9c6d4;text-decoration:none;font-size:14.5px;paddi
 </style>
 <style>
 .brand.suite span{font-size:27px}
-.hero .viz img{width:100%;max-width:320px;display:block;margin:0 auto;filter:drop-shadow(0 16px 30px rgba(0,0,0,.5))}
+.tour{position:relative;aspect-ratio:16/9;border:1px solid #243447;border-radius:12px;overflow:hidden;background:#0d1722;box-shadow:0 16px 40px rgba(0,0,0,.45)}.tour a,.tour img,.tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+.tour .play{position:absolute;left:83%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#2b7a74;box-shadow:0 0 0 6px rgba(13,23,34,.55);display:grid;place-items:center;transition:transform .15s}.tour a:hover .play{transform:scale(1.07)}.tour .play svg{width:32px;height:32px;margin-left:5px;fill:#fff}
+.tour a:focus-visible{outline:3px solid #6fc3ba;outline-offset:-3px;z-index:1}.hero .eyebrow{font-size:14px}.hero .tourcap{margin:12px 0 0;font-size:14px;color:#9baabb}@media(max-width:900px){.tour .play{width:52px;height:52px;margin:-26px 0 0 -26px;box-shadow:none}.tour .play svg{width:22px;height:22px;margin-left:4px}}
 </style>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -211,7 +213,8 @@ var sgLast="";function sgPV(id,title){if(id===sgLast)return;sgLast=id;gtag("even
 <h1>Read the market. Then practise before you risk it.</h1>
 <p class="lead">Saras-Trader publishes open indicators on TradingView, each with a plain description, how to read it and its limits. The Saras Trader Suite lets you learn on past markets, practise on live prices with virtual money and review your real trades.</p>
 <a class="btn pri" href="#frameworks">Indicator library</a><a class="btn" href="#suite">Saras Trader Suite</a></div>
-<div class="viz"><img src="images/crane-302.webp" alt="The Saras crane"></div></div>
+<div><div class="tour" id="tour"><a href="https://youtu.be/qeulvX5Pg4M" target="_blank" rel="noopener" aria-label="Play the video: full tour of the Saras Trader Suite, 6 minutes"><img src="images/suite-tour.webp" srcset="images/suite-tour-900.webp 900w, images/suite-tour.webp 1280w" sizes="(max-width:900px) 92vw, 560px" width="1280" height="720" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></span></a></div>
+<p class="tourcap">See the whole Saras Trader Suite in 6 minutes. Plays from YouTube.</p></div></div>
 <div class="stats"><div><b>11</b><span>open indicators in the Saras-Trader library</span></div><div><b>4</b><span>products in the Saras Trader Suite</span></div><div><b>14</b><span>day free trial of every suite product</span></div></div></div>
 <div class="cols"><div class="panel"><h3>Indicator library</h3><p>RADIX, Momentify, MSC, TPPQ, GJH and six more. Find the right one with a short quiz, see which suit a market and timeframe, and open them on TradingView.</p><p><a href="#frameworks">Browse the library</a> · <a href="#markets">Instrument</a> · <a href="#observatory">Observatory</a></p></div>
 <div class="panel"><h3>Saras Trader Suite</h3><p>MagixSimulator to learn on past markets, MagixTrader to practise on live markets with the Saras-Trader indicators, MagixPrism to sync and review real MetaTrader trades, and MagixPortfolio to track what you own.</p><p><a href="#suite">Overview and free trial</a> · <a href="https://app.saras-trader.com/register" target="_blank" rel="noopener">Start your free trial</a></p></div>
@@ -462,6 +465,7 @@ var sgLast="";function sgPV(id,title){if(id===sgLast)return;sgLast=id;gtag("even
 <dt>Analytics</dt><dd>We use Google Analytics to count visits and see which sections are read, where visitors come from, and what device and country they use. Google receives this data and its privacy policy applies. Advertising features are switched off.</dd>
 <dt>Cookies</dt><dd>Google Analytics sets cookies only if you choose “Accept analytics”. If you choose “Essential only” or make no choice, no analytics cookies are set; Google may still receive basic, cookie-free signals that a page was viewed. Your choice is remembered in your browser, and you can change it any time with “Cookie settings” at the bottom of every page.</dd>
 <dt>Fonts</dt><dd>The site loads fonts from Google Fonts, so your browser contacts Google when a page loads. Google’s privacy policy applies to that request.</dd>
+<dt>Video</dt><dd>The video on the home page is hosted by YouTube. Nothing is loaded from YouTube until you press play. After that, YouTube (Google) receives your IP address and may store data in your browser, and Google’s privacy policy applies.</dd>
 <dt>Hosting records</dt><dd>Like most websites, the hosting service may keep technical logs, such as your IP address and the pages requested, for security and operation.</dd>
 </dl>
 <h2 class="sec">If you email us</h2>
@@ -506,6 +510,13 @@ function decorate(){
   pg.querySelectorAll("h2:not(.cr-h)").forEach(accent)});
  const hh=document.querySelector(".hero h1");if(hh)accent(hh)}
 decorate();
+/* Home video: nothing is loaded from YouTube until play is pressed; leaving the page stops it */
+(()=>{const box=$("#tour"),link=box.firstElementChild;
+ link.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+  const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/qeulvX5Pg4M?autoplay=1&rel=0&playsinline=1";
+  f.title="Video: full tour of the Saras Trader Suite";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
+  f.referrerPolicy="strict-origin-when-cross-origin";box.replaceChildren(f);f.focus()});
+ addEventListener("hashchange",()=>{if(!$("#home").classList.contains("on")&&!box.contains(link))box.replaceChildren(link)})})();
 /* Observatory */
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647-.5};
 function draw(){

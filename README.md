@@ -51,6 +51,9 @@ split out of `mohanw/saras-global-site` on 7 December 2026, with that repository
 - **Pictures:** separate files in `images/`, never base64 inside the page (26 Dec 2026). Below the first screen use `loading="lazy"`
   (written before `src`) with `width` and `height`; big ones also get a 900 px wide copy (`<name>-900.webp`) in `srcset`. Indicator screenshots
   are in `images/indicators/` and listed in `IMG` in the script as `[name, width, height]`.
+- **Home video (31 Dec 2026):** the hero shows the full tour of the suite (YouTube `qeulvX5Pg4M`) behind our own picture (`images/suite-tour.webp`, `.tour`).
+  The player (youtube-nocookie.com, allowed in the CSP `frame-src`) loads only after play is pressed and stops when another page is opened; `#privacy` says so.
+  For a new video change the id in the link and in the script, and the picture.
 - CSS tokens on `:root`, dark mode via `prefers-color-scheme` and `data-theme`. Building blocks:
   `.panel`, `.two`, `.cols`, `.btn` / `.btn.pri`, `.eyebrow`, `.lead`, `.note`, `ol.flow`, `.rs`
   (red first letter "S"), and `.tryit`, the free trial and price panel.
