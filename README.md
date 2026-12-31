@@ -43,7 +43,7 @@ Push to `main` = live in about a minute once Pages is switched on.
 **Structure:** one `index.html` (page, styles and script) plus the pictures in `images/`, no build step. It was
 split out of `mohanw/saras-global-site` on 7 December 2026, with that repository's history kept.
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
-  time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#rank` (Asset Ranking: description and sign-in button; the tool itself is in the app), `#suite` (Trader Suite overview, free trial and price line), `#simulator`, `#trader`, `#prism`, `#portfolio` (MagixPortfolio, the fourth product since 13 Dec 2026), `#academy` (Trading Academy, free for members in the app; since 24 Dec 2026), `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
+  time: `#home`, `#frameworks` (indicator library), `#markets` (Instrument), `#observatory`, `#rank` (Asset Ranking: description and sign-in button; the tool itself is in the app), `#suite` (Trader Suite overview, free trial and price line), `#simulator`, `#trader`, `#prism`, `#portfolio` (MagixPortfolio, the fourth product since 13 Dec 2026), `#publications` (articles, research papers and videos, since 31 Dec 2026), `#academy` (Trading Academy, free for members in the app; since 24 Dec 2026), `#faq` (suite, indicators and glossary), `#contact`, `#privacy`, `#risk`.
 - Sub-menus: Indicators (`#sub`: frameworks, markets, observatory, rank; the menu shows one "Asset Ranking" link to `#rank`) and Trader Suite (`#sub2`: suite, simulator, trader, prism, portfolio, academy). The `G` list in the script says which pages belong to which sub-menu.
 - Each page except home gets a dark "band" header automatically; its eyebrow text comes from the
   `labels` map in the script.
@@ -76,6 +76,17 @@ split out of `mohanw/saras-global-site` on 7 December 2026, with that repository
 `python scripts/build_rank_page.py index.html --site saras-trader` (and `--site saras-global` into saras-global.com).
 Old `#consolidation` and `#trigger` links open `#rank`. This repository is public: ranking and scan code, rules and lists are
 kept in the private app repository and never go here, branches and pull requests included (Mohan, 27 Dec 2026).
+
+**Publications (`#publications`, 31 Dec 2026):** one list for all three websites, `publications/list.json` in this repository. saras-global.com and
+sarasfintech.com load it from `https://saras-trader.com/publications/list.json`, so a new publication is added once, here.
+- New video: add an entry (`heading`, `kind`, `title`, `summary`, `date`, `url`, `picture`; `length` is optional). `kind` is Article, Research paper or Video and makes the
+  filter buttons. `heading` is the topic; a new topic also goes in `headings`, which sets the order. Newest comes first inside a topic.
+- New article: write `publications/<slug>/article.json` (copy an existing one), run
+  `python -I scripts/build_article.py <file.docx> publications/<slug>/article.json`, then add the list entry. It needs pandoc and Pillow. Never edit the built `index.html`.
+  Articles have their own address, `https://saras-trader.com/publications/<slug>/`, and share `publications/article.css` and `scripts/article-template.html`.
+- Look of the page: edit `scripts/publications-section.html` and copy it into each site with `scripts/build_publications_page.py`.
+- Before publishing look for buttons in pictures that don't work on a page, other people's charts and data, and maps. This repository is public: a pushed branch is already readable, so
+  show Mohan a private preview first.
 
 **Security tags:** the `<head>` starts with a Content-Security-Policy meta tag, a referrer policy and a
 small script that hides the page when another site puts it in a frame (GitHub Pages can't send headers).

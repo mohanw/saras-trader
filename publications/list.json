@@ -1,0 +1,24 @@
+{
+  "headings": ["Crypto"],
+  "items": [
+    {
+      "heading": "Crypto",
+      "kind": "Article",
+      "title": "Crypto: Here to stay",
+      "summary": "Where crypto stands at the end of 2026: what gives a coin its value, wallets and exchanges, how to read the market, the rules in India and elsewhere, and the risks.",
+      "date": "2026-12-31",
+      "length": "40 min",
+      "url": "publications/crypto-here-to-stay/",
+      "picture": "publications/crypto-here-to-stay/img/image6-900.webp"
+    },
+    {
+      "heading": "Crypto",
+      "kind": "Video",
+      "title": "Bitcoin and Ethereum: up or down?",
+      "summary": "How to read the direction of Bitcoin and Ether with the Saras Trend Pulse indicator. It goes with chapter 15 of the article.",
+      "date": "2026-12-31",
+      "url": "https://youtu.be/M0UyGGKQYzM",
+      "picture": "publications/crypto-here-to-stay/img/video-900.webp"
+    }
+  ]
+}

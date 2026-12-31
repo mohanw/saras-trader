@@ -1,0 +1,98 @@
+{
+  "title": "Crypto: Here to stay",
+  "kind": "Article",
+  "heading": "Crypto",
+  "summary": "Where crypto stands at the end of 2026: what gives a coin its value, wallets and exchanges, how to read the market, the rules in India and elsewhere, and the risks.",
+  "date": "2026-12-31",
+  "date_text": "31 December 2026",
+  "cover": "image6",
+  "pictures": {
+    "image1": {
+      "crop": [
+        0,
+        0,
+        1344,
+        515
+      ],
+      "alt": "Four steps of a payment: sign, check, pack into a block, link to the chain"
+    },
+    "image2": {
+      "alt": "Line of Bitcoin's year-end price from 2011 to 2026, from about 5 dollars to about 51,000 dollars",
+      "caption": "Source: TradingView CRYPTO:BTCUSD monthly closes, 2011 to 31 December 2026."
+    },
+    "image10": {
+      "alt": "Four cases of price and open interest: new buyers, short covering, new sellers and buyers leaving"
+    },
+    "image12": {
+      "alt": "Bitcoin's price above daily ETF flows in December 2026",
+      "caption": "Flows: cryptoetf.today. Prices: TradingView CRYPTO:BTCUSD daily closes, 1 to 30 December 2026."
+    },
+    "image26": {
+      "crop": [
+        0,
+        0,
+        1344,
+        445
+      ],
+      "blank": [
+        [
+          40,
+          66,
+          700,
+          102
+        ]
+      ],
+      "alt": "Trend Pulse scale from -100 to +100 with Bitcoin at -71, a strong downtrend",
+      "caption": "Bitcoin's daily reading on 31 December 2026. Ether stood at −41."
+    },
+    "image34": {
+      "alt": "Bitcoin's change in each calendar year from 2018 to 2026",
+      "caption": "Source: TradingView CRYPTO:BTCUSD monthly closes, 2018 to 31 December 2026."
+    },
+    "image36": {
+      "alt": "2027 Bitcoin forecasts of nine firms, from 10,000 to 250,000 dollars"
+    },
+    "image37": {
+      "alt": "Eight dates to watch, from 3 January to 1 July 2027"
+    },
+    "image16": {
+      "drop": true
+    },
+    "image17": {
+      "drop": true
+    },
+    "image18": {
+      "drop": true
+    },
+    "image19": {
+      "drop": true
+    },
+    "image20": {
+      "drop": true
+    },
+    "image21": {
+      "drop": true
+    },
+    "image22": {
+      "drop": true
+    },
+    "image23": {
+      "drop": true
+    },
+    "image33": {
+      "drop": true
+    }
+  },
+  "video": {
+    "id": "M0UyGGKQYzM",
+    "title": "Bitcoin and Ethereum: up or down? Explained with Saras Trend Pulse",
+    "picture": "video.jpg",
+    "before": "<h3 id=\"set-it-up\">"
+  },
+  "replace": [
+    [
+      "In this picture breadth is high at 80, but the trend is still below 50, so the recovery is young.",
+      "On 30 December breadth was high at 80, but the trend was still below 50, so the recovery was young."
+    ]
+  ]
+}
