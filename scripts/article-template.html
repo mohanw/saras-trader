@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<!-- Built by scripts/build_article.py: change the document or article.json, not this file. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.replace(window.location.href)}catch(e){}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}} · Saras-Trader</title>
+<meta name="description" content="{{SUMMARY}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="article"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{SUMMARY}}"><meta property="og:url" content="{{URL}}"><meta property="og:image" content="{{OG}}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../images/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="../article.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+(function(){var c=null;try{c=localStorage.getItem("sg_consent")}catch(e){}
+gtag("consent","default",{analytics_storage:c==="granted"?"granted":"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"})})();
+gtag("js",new Date());gtag("config","G-XQ0J9GGQZE");
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XQ0J9GGQZE"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="../../#home"><img alt="" src="../../images/crane-302.webp" width="52" height="52"><span><i>S</i>aras-Trader</span></a><a class="back" href="../../#publications">All publications</a></div></header>
+<div class="top"><div class="in"><p class="eye">{{KIND}} · {{HEADING}}</p><h1>{{TITLE}}</h1><p class="sum">{{SUMMARY}}</p>
+<p class="meta"><time datetime="{{ISO}}">{{DATE}}</time> · Saras-Trader · about {{MINUTES}} minutes to read</p></div></div>
+<div class="wrap">
+<details class="toc" id="toc" open><summary>Contents</summary><nav aria-label="Contents"><ol>{{TOC}}</ol></nav></details>
+<main>
+{{BODY}}
+</main></div>
+<footer><div class="in"><p><a href="../../#publications">All publications</a> · <a href="../../#risk">Risk disclosure</a> · <a href="../../#privacy">Privacy and cookies</a> · <a href="mailto:support@saras-trader.com">support@saras-trader.com</a></p>
+<p>© 2026 Saras-Trader. All rights reserved.</p><p>Informational content only. Nothing on this site is an offer, solicitation, investment advice or a representation of performance. Trading involves substantial risk of loss.</p></div></footer>
+<script>
+{const toc=document.getElementById("toc"),small=matchMedia("(max-width:1000px)"),fold=()=>{toc.open=!small.matches};fold();small.addEventListener("change",fold);
+const links=[...toc.querySelectorAll("a")];links.forEach(a=>a.addEventListener("click",()=>{if(small.matches)toc.open=false}));
+const mark=()=>{let now=null;for(const a of links){const h=document.getElementById(decodeURIComponent(a.hash.slice(1)));if(h&&h.getBoundingClientRect().top<140)now=a}
+links.forEach(a=>a===now?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));
+if(now&&!small.matches){const r=now.getBoundingClientRect(),t=toc.getBoundingClientRect();if(r.bottom>t.bottom-20||r.top<t.top+20)toc.scrollTop+=r.top-t.top-t.height/2}};
+let due=0;addEventListener("scroll",()=>{if(!due)due=requestAnimationFrame(()=>{due=0;mark()})},{passive:true});mark();
+/* Nothing is loaded from YouTube until play is pressed */
+document.querySelectorAll("a[data-yt]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+a.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title=a.getAttribute("aria-label");
+f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";a.replaceWith(f);f.focus()}))}
+</script>
+</body></html>
