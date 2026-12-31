@@ -6,6 +6,7 @@
 .pb-c:hover{box-shadow:0 14px 30px var(--shadow)}.pb-c:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 .pb-p{position:relative;aspect-ratio:16/9;background:#0d1722}.pb-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pb-p i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#2b7a74;box-shadow:0 0 0 5px rgba(13,23,34,.55)}.pb-p i:after{content:"";position:absolute;left:24px;top:18px;border:solid transparent;border-width:12px 0 12px 18px;border-left-color:#fff}
+.pb-c:only-child{grid-column:1/-1}@media(min-width:760px){.pb-c:only-child{flex-direction:row}.pb-c:only-child .pb-p{flex:0 0 52%}.pb-c:only-child .pb-t{padding:30px 34px;justify-content:center}.pb-c:only-child .pb-t h3{font-size:32px}.pb-c:only-child .pb-a{margin-top:4px}}
 .pb-t{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}.pb-m{font:400 13px/1.5 "IBM Plex Mono",monospace;color:var(--mute);margin:0 0 8px}
 .pb-t h3{font:500 25px/1.2 Newsreader,Georgia,serif;margin:0 0 10px}.pb-t p:not(.pb-m){font-size:15.5px;line-height:1.55;color:var(--mute);margin:0 0 16px}.pb-a{margin-top:auto;color:var(--sage);font-weight:500;font-size:15.5px}
 </style>
@@ -26,14 +27,15 @@
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const link=u=>{const a=new URL(u,new URL(BASE||".",location.href));return /^https?:$/.test(a.protocol)?a.href:"#publications"};
 const day=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
-function card(p){const video=p.kind==="Video",a=el("a","pb-c");a.href=link(p.url);if(video||BASE){a.target="_blank";a.rel="noopener"}
- const pic=el("div","pb-p"),im=el("img");im.loading="lazy";im.alt="";im.src=link(p.picture);pic.append(im);if(video)pic.append(el("i"));
- const t=el("div","pb-t");t.append(el("p","pb-m",[p.kind,day(p.date),p.length].filter(Boolean).join(" · ")),el("h3","",p.title),el("p","",p.summary),el("span","pb-a",video?"Watch on YouTube":BASE?"Read on saras-trader.com":"Read"));
+const is=p=>p.video&&p.kind!=="Video"?[p.kind,"Video"]:[p.kind];
+function card(p){const video=p.kind==="Video",both=p.video&&!video,a=el("a","pb-c");a.href=link(p.url);if(video||BASE){a.target="_blank";a.rel="noopener"}
+ const pic=el("div","pb-p"),im=el("img");im.loading="lazy";im.alt="";im.src=link(p.picture);pic.append(im);if(video||both)pic.append(el("i"));
+ const t=el("div","pb-t");t.append(el("p","pb-m",[both?p.kind+" and video":p.kind,day(p.date),p.length].filter(Boolean).join(" · ")),el("h3","",p.title),el("p","",p.summary),el("span","pb-a",video?"Watch on YouTube":(both?"Watch and read":"Read")+(BASE?" on saras-trader.com":"")));
  a.append(pic,t);return a}
-function draw(){box.replaceChildren();const kinds=["All",...new Set(data.items.map(p=>p.kind))];tabs.hidden=kinds.length<3;
+function draw(){box.replaceChildren();const kinds=["All",...new Set(data.items.flatMap(is))];tabs.hidden=kinds.length<3||data.items.length<4;
  tabs.replaceChildren(...kinds.map(k=>{const b=el("button","",k==="All"?"All":k+"s");b.type="button";b.setAttribute("aria-selected",k===kind);b.setAttribute("aria-pressed",k===kind);b.onclick=()=>{kind=k;draw();[...tabs.children][kinds.indexOf(k)].focus()};return b}));
  const seen=[...new Set([...data.headings,...data.items.map(p=>p.heading)])];
- for(const h of seen){const list=data.items.filter(p=>p.heading===h&&(kind==="All"||p.kind===kind)).sort((x,y)=>y.date.localeCompare(x.date));
+ for(const h of seen){const list=data.items.filter(p=>p.heading===h&&(kind==="All"||is(p).includes(kind))).sort((x,y)=>y.date.localeCompare(x.date));
   if(!list.length)continue;const g=el("div","pb-g");g.append(...list.map(card));box.append(el("h2","",h),g)}}
 async function load(){if(asked||!page.classList.contains("on"))return;asked=true;
  try{const r=await fetch(BASE+"publications/list.json");if(!r.ok)throw 0;data=await r.json();draw()}
