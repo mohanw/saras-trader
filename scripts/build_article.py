@@ -47,7 +47,7 @@ def fig(m):
     alt = fix.get("alt", alt)
     if fix.get("caption"): cap = f"<figcaption>{esc(fix['caption'])}</figcaption>"
     return (f'<figure><img loading="lazy" src="img/{src.stem}.webp" srcset="img/{src.stem}-900.webp 900w, img/{src.stem}.webp {im.width}w" '
-            f'sizes="(max-width:900px) 94vw, 760px" width="{im.width}" height="{im.height}" alt="{esc(alt)}">{cap}</figure>')
+            f'sizes="(max-width:900px) 94vw, 848px" width="{im.width}" height="{im.height}" alt="{esc(alt)}">{cap}</figure>')
 body = re.sub(r'<p><img src="([^"]+)"[^>]*?alt="([^"]*)"[^>]*></p>\s*(<figcaption>.*?</figcaption>)?', fig, body, flags=re.S)
 assert body.count("<img") == body.count("<figure>"), "a picture was not converted"
 for old, new in C.get("replace", []):
@@ -65,14 +65,12 @@ def table(m):
 body = re.sub(r"<table[^>]*>(.*?)</table>", table, body, flags=re.S)
 body = re.sub(r'<a href="(https?://[^"]+)"[^>]*>', r'<a href="\1" target="_blank" rel="noopener">', body)
 
-V = C.get("video")
+V, video = C.get("video"), ""
 if V:
     save(Image.open(out / V["picture"]).convert("RGB"), "video")
-    box = (f'<figure class="vid"><a class="play" href="https://youtu.be/{V["id"]}" data-yt="{V["id"]}" target="_blank" rel="noopener" aria-label="Play the video: {esc(V["title"])}">'
-           f'<img loading="lazy" src="img/video.webp" srcset="img/video-900.webp 900w, img/video.webp 1280w" sizes="(max-width:900px) 94vw, 760px" width="1280" height="720" alt="">'
-           f'<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></span></a><figcaption>Video: {esc(V["title"])}. Plays from YouTube.</figcaption></figure>')
-    assert body.count(V["before"]) == 1
-    body = body.replace(V["before"], box + V["before"])
+    video = (f'<figure class="vid"><a class="play" href="https://youtu.be/{V["id"]}" data-yt="{V["id"]}" target="_blank" rel="noopener" aria-label="Play the video: {esc(V["title"])}">'
+             f'<img src="img/video.webp" srcset="img/video-900.webp 900w, img/video.webp 1280w" sizes="(max-width:900px) 94vw, 848px" width="1280" height="720" alt="">'
+             f'<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></span></a><figcaption>{esc(V["note"])}</figcaption></figure>')
 
 heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
 toc = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads)
@@ -81,7 +79,7 @@ minutes = round(words / 230 / 5) * 5 or 5
 og = f"{URL}img/{C['cover']}.webp"
 page = (pathlib.Path(__file__).parent / "article-template.html").read_text()
 for k, v in dict(TITLE=esc(C["title"]), SUMMARY=esc(C["summary"]), URL=URL, OG=og, KIND=esc(C["kind"]), HEADING=esc(C["heading"]),
-                 DATE=esc(C["date_text"]), ISO=C["date"], MINUTES=str(minutes), TOC=toc, BODY=body).items():
+                 DATE=esc(C["date_text"]), ISO=C["date"], MINUTES=str(minutes), TOC=toc, VIDEO=video, PARTS=str(len(heads)), BODY=body).items():
     page = page.replace("{{" + k + "}}", v)
 assert "{{" not in page
 (out / "index.html").write_text(page)

@@ -79,8 +79,10 @@ kept in the private app repository and never go here, branches and pull requests
 
 **Publications (`#publications`, 31 Dec 2026):** one list for all three websites, `publications/list.json` in this repository. saras-global.com and
 sarasfintech.com load it from `https://saras-trader.com/publications/list.json`, so a new publication is added once, here.
-- New video: add an entry (`heading`, `kind`, `title`, `summary`, `date`, `url`, `picture`; `length` is optional). `kind` is Article, Research paper or Video and makes the
-  filter buttons. `heading` is the topic; a new topic also goes in `headings`, which sets the order. Newest comes first inside a topic.
+- One page per topic, in the format of the app's How to guides (Mohan, 31 Dec 2026): title, video, contents, full text. An article and its video are one entry: `video` in `article.json`
+  puts the player at the top, and `"video": true` in the list entry shows it on the card.
+- New video without an article: add an entry (`heading`, `kind`, `title`, `summary`, `date`, `url`, `picture`; `length` is optional). `kind` is Article, Research paper or Video and makes the
+  filter buttons, shown from four entries on. `heading` is the topic; a new topic also goes in `headings`, which sets the order. Newest comes first inside a topic.
 - New article: write `publications/<slug>/article.json` (copy an existing one), run
   `python -I scripts/build_article.py <file.docx> publications/<slug>/article.json`, then add the list entry. It needs pandoc and Pillow. Never edit the built `index.html`.
   Articles have their own address, `https://saras-trader.com/publications/<slug>/`, and share `publications/article.css` and `scripts/article-template.html`.

@@ -22,23 +22,20 @@ gtag("js",new Date());gtag("config","G-XQ0J9GGQZE");
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XQ0J9GGQZE"></script>
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="../../#home"><img alt="" src="../../images/crane-302.webp" width="52" height="52"><span><i>S</i>aras-Trader</span></a><a class="back" href="../../#publications">All publications</a></div></header>
+<header><div class="bar"><a class="brand" href="../../#home"><img alt="" src="../../images/crane-302.webp" width="52" height="52"><span><i>S</i>aras-Trader</span></a><nav class="jump"><a href="#contents">Contents</a><a href="../../#publications">All publications</a></nav></div></header>
 <div class="top"><div class="in"><p class="eye">{{KIND}} · {{HEADING}}</p><h1>{{TITLE}}</h1><p class="sum">{{SUMMARY}}</p>
-<p class="meta"><time datetime="{{ISO}}">{{DATE}}</time> · Saras-Trader · about {{MINUTES}} minutes to read</p></div></div>
+<p class="meta"><time datetime="{{ISO}}">{{DATE}}</time> · Saras-Trader · about {{MINUTES}} minutes to read</p>{{VIDEO}}</div></div>
 <div class="wrap">
-<details class="toc" id="toc" open><summary>Contents</summary><nav aria-label="Contents"><ol>{{TOC}}</ol></nav></details>
+<details class="toc" id="contents" open><summary><h2>Contents</h2><span>{{PARTS}} parts</span></summary><nav aria-label="Contents"><ol>{{TOC}}</ol></nav></details>
 <main>
 {{BODY}}
 </main></div>
 <footer><div class="in"><p><a href="../../#publications">All publications</a> · <a href="../../#risk">Risk disclosure</a> · <a href="../../#privacy">Privacy and cookies</a> · <a href="mailto:support@saras-trader.com">support@saras-trader.com</a></p>
 <p>© 2026 Saras-Trader. All rights reserved.</p><p>Informational content only. Nothing on this site is an offer, solicitation, investment advice or a representation of performance. Trading involves substantial risk of loss.</p></div></footer>
 <script>
-{const toc=document.getElementById("toc"),small=matchMedia("(max-width:1000px)"),fold=()=>{toc.open=!small.matches};fold();small.addEventListener("change",fold);
-const links=[...toc.querySelectorAll("a")];links.forEach(a=>a.addEventListener("click",()=>{if(small.matches)toc.open=false}));
-const mark=()=>{let now=null;for(const a of links){const h=document.getElementById(decodeURIComponent(a.hash.slice(1)));if(h&&h.getBoundingClientRect().top<140)now=a}
-links.forEach(a=>a===now?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));
-if(now&&!small.matches){const r=now.getBoundingClientRect(),t=toc.getBoundingClientRect();if(r.bottom>t.bottom-20||r.top<t.top+20)toc.scrollTop+=r.top-t.top-t.height/2}};
-let due=0;addEventListener("scroll",()=>{if(!due)due=requestAnimationFrame(()=>{due=0;mark()})},{passive:true});mark();
+{/* Contents: open on a computer, folded on a phone; the link in the header always opens it */
+const toc=document.getElementById("contents"),small=matchMedia("(max-width:700px)");if(small.matches&&location.hash!=="#contents")toc.open=false;
+document.querySelector('.jump a[href="#contents"]').addEventListener("click",()=>{toc.open=true});
 /* Nothing is loaded from YouTube until play is pressed */
 document.querySelectorAll("a[data-yt]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
 const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+a.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title=a.getAttribute("aria-label");
