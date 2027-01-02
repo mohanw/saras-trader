@@ -58,7 +58,6 @@ def main():
     html = put(html, "script", part(src, "SCRIPT"))
     for name in OLD_PARTS:
         html = drop(html, name)
-    if a.site == "saras-global":
     path.write_text(html, encoding="utf-8")
     print(f"{path}: Asset Ranking sign-in page written for {a.site}")
 
